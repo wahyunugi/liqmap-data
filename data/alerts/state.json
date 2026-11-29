@@ -1,15 +1,15 @@
 {
  "BTC": {
-  "last_t": 1795928400,
+  "last_t": 1795932000,
   "inep": false,
-  "below": 179,
+  "below": 180,
   "strong": false,
   "lean": -1
  },
  "ETH": {
-  "last_t": 1795928400,
+  "last_t": 1795932000,
   "inep": false,
-  "below": 182,
+  "below": 183,
   "strong": false,
   "lean": 0
  }
