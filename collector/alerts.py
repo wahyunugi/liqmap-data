@@ -7,6 +7,7 @@ Aturan (Principles 14 dan 36, research/big_move_alert.py):
   - pembaruan   = condong kerumunan berbalik di dalam episode (naik <-> turun)
   - ukuran gerakan besar BM = 3x ayunan 6 jam normal; pesan memberi level naik dan turun (harga +/- 1 BM)
   - condong (lemah): rasio akun Binance < 1,5 -> naik, > 2,5 -> turun, di antaranya tidak condong
+  - minat (Principle 39): peringkat open interest 30 hari; minat rendah pada volume >= 2,6x = peluang 67% vs 55%
   - gerakan cepat (Principle 38, research/fast_move_alert.py) = jam lengkap dengan |perubahan 1 jam| >= 0,5 BM, jeda 12 jam
     per koin; tidak bergantung pada volume 24 jam. Memberi tahu gerakan SEDANG terjadi (biasanya sudah hampir selesai), dengan
     level lanjut dan balik +/- 0,5 BM. kolom lean = arah gerakan (+1 naik, -1 turun)
@@ -45,6 +46,14 @@ def lean_of(a):
     return 1 if a < 1.5 else -1 if a > 2.5 else 0
 
 
+def interest_line(x):
+    """Principle 39: at volume >= 2.6x, big move within 24h 67% (low interest), 58% (middle), 55% (high)."""
+    if x != x: return "Interest (open interest vs last 30 days): unknown.\n"
+    lv = "LOW" if x <= 0.2 else "HIGH" if x >= 0.8 else "middle"
+    return (f"Interest (open interest vs last 30 days): {lv}, rank {x:.2f}. At volume 2.6x or more, big move within 24h "
+            f"happened 67% of days with low interest, 58% middle, 55% high.\n")
+
+
 def message(r):
     c = r["coin"]; kind = r["kind"]
     if kind == "fast":
@@ -67,6 +76,7 @@ def message(r):
             f"Up level {fmt(r['up'], c)} / Down level {fmt(r['down'], c)}\n"
             f"Past alerts: one level hit within 24h {chance}; up first 36%, down first 29%, neither 34%.\n"
             f"Direction: {lean}. Weak: right 56 to 60% on 8 coins, about 50% on BTC and ETH in 2024 to 2026.\n"
+            f"{interest_line(r.get('oir', float('nan')))}"
             f"For the full read, ask Claude: big move info. Not financial advice.")
     return f"{c} {head} ({wib(r['t'])} WIB)", body
 
@@ -83,7 +93,8 @@ def series(sym):
     C = h.close.values
     s6 = pd.Series(C).pct_change().rolling(720).std().values * np.sqrt(6)
     v24 = h.vol.rolling(24).sum(); volr = (v24 / v24.rolling(720, min_periods=360).median()).values
-    return h.t.values, C, s6, volr, h.acc_lsr.values
+    oir = h.oi.rolling(720, min_periods=360).rank(pct=True).values      # interest: open interest rank, past 30 days
+    return h.t.values, C, s6, volr, h.acc_lsr.values, oir
 
 
 def run(now=None, topic=None):
@@ -92,7 +103,7 @@ def run(now=None, topic=None):
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     new = []
     for sym in COINS:
-        coin = sym[:3]; t, C, s6, volr, acc = series(sym)
+        coin = sym[:3]; t, C, s6, volr, acc, oir = series(sym)
         st = state.get(coin)
         first = st is None
         if first:
@@ -123,7 +134,8 @@ def run(now=None, topic=None):
                 bm = 3 * s6[k]; p = C[k]; tc = int(t[k]) + 3600          # jam selesai
                 r = dict(t=tc, time_wib=wib(tc), coin=coin, kind=kind, volr=round(float(v), 2), price=float(p),
                          bm_pct=round(100 * bm, 2), up=float(p * (1 + mv)), down=float(p * (1 - mv)),
-                         acc=float(acc[k]) if acc[k] == acc[k] else float("nan"), lean=ln, sent="", r1=100 * r1)
+                         acc=float(acc[k]) if acc[k] == acc[k] else float("nan"), lean=ln, sent="", r1=100 * r1,
+                         oir=float(oir[k]) if oir[k] == oir[k] else float("nan"))
                 if first: r["sent"] = "replay"
                 elif now - tc > 6 * 3600: r["sent"] = "late, not sent"
                 elif not topic: r["sent"] = "no topic"
