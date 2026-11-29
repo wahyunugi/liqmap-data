@@ -16,6 +16,7 @@ import arena  # noqa: E402
 
 WIB = 7 * 3600
 RISK = [[[73, 105], [59, 98], [132, 204]], [[50, 91], [39, 101], [91, 195]], [[19, 45], [8, 53], [27, 103]]]   # site/app.js
+VOL_CUT, VOL_P = [0.6, 0.8, 1.0, 1.3, 1.8, 2.6, 4.0], [6.0, 7.7, 10.0, 12.1, 17.5, 25.4, 31.7, 47.0]   # site/app.js
 HL_EDGES = {"BTC": list(range(52000, 72001, 2000)), "ETH": list(range(1450, 2001, 50))}
 
 
@@ -77,8 +78,19 @@ def coin_block(sym, ref):
     wv = pd.read_csv(sorted(glob.glob(f"{ROOT}/data/hyperliquid/whales/events_*.csv"))[-1])
     wv = wv[(wv.coin == c) & (wv.t >= ref)]; dv = (wv.sz1 - wv.sz0) * wv.mark
     print(f"  large accounts since prev: {len(wv)} changes, toward long ${dv[dv > 0].sum() / 1e6:.0f}M, toward short ${-dv[dv < 0].sum() / 1e6:.0f}M")
-    h = arena.load_live(sym); v24 = h.vol.rolling(24).sum(); volr = (v24 / v24.rolling(720, min_periods=360).median()).iloc[-1]
-    out["volr"] = volr
+    h = arena.load_live(sym); v24 = h.vol.rolling(24).sum(); vr = v24 / v24.rolling(720, min_periods=360).median()
+    volr = vr.iloc[-1]; out["volr"] = volr
+    k = sum(volr >= x for x in VOL_CUT)
+    hm = h.vol.rolling(720, min_periods=360).median()
+    print(f"  VOLUME futures 24h {v24.iloc[-1]:,.0f} coins = {volr:.2f}x 30-day median (7d ago {vr.iloc[-169]:.2f}x)"
+          f" -> big-move chance next day {VOL_P[k]:.0f}% (average day 13%)")
+    hh = h.tail(12); o["th"] = o.t // 3600 * 3600; g = o.groupby("th")[["v", "bv"]].sum()
+    print("  hourly x normal / buy%: " + ", ".join(f"{wib(t)[-5:]} {v / m:.2f}/{100 * g.bv.get(t, np.nan) / g.v.get(t, np.nan):.0f}"
+                                                for t, v, m in zip(hh.t, hh.vol, hm.tail(12))))
+    for ex in ("coinbase", "binance"):
+        sp = rd("spot", sym, "5min", ex); t1 = sp.t.iloc[-1]
+        a = sp[sp.t > t1 - 86400]; prev = [sp[(sp.t > t1 - 86400 * (q + 1)) & (sp.t <= t1 - 86400 * q)].v.sum() for q in range(1, 15)]
+        print(f"  spot {ex} 24h {a.v.sum() / np.median(prev):.2f}x (14-day median), buyers {100 * a.tb.sum() / a.v.sum():.0f}%")
     return out
 
 
