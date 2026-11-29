@@ -7,7 +7,7 @@
    GREAT = score 5, or at least two different tested signals the same way on the same coin, counting trades already open
    in the paper account (the grading used in market updates). A Great message is sent with high priority.
 2. Heads-up: the first hour of a UTC day in which the Binance crowd (accounts long per short) is above 3 while the paper
-   account holds a short on that coin: the crowd-ratio short (method M7, crowd above 3 at the daily close) would then
+   account holds a short on that coin and does not already hold the crowd-ratio short: the crowd-ratio short (method M7, crowd above 3 at the daily close) would then
    make a Great short at the next morning check. Not a signal yet; the value that counts is the last reading before
    07:00 WIB.
 Messages older than 3 hours are only recorded. State in data/alerts/board_state.json, log in data/alerts/board_log.csv.
@@ -69,7 +69,8 @@ def run(now=None, topic=None, PS=None):
             st["day"] = day_close
             msgs += [(day_close, "great" if x["great"] else "signal", *text(x)) for x in morning(P, j, opn)]
         a = P["acc"][-1]; tday = int(P["t"][-1]) // 86400
-        short_open = any(o["coin"] == coin and o["side"] == "Short" for o in opn)
+        short_open = any(o["coin"] == coin and o["side"] == "Short" for o in opn) and \
+            not any(o["coin"] == coin and o["signal"] == board.NAMES["M7"] for o in opn)   # no heads-up once it is held
         if a == a and a > 3 and short_open and st.get("heads_day", -1) < tday:
             st["heads_day"] = tday; tc = int(P["t"][-1]) + 3600
             msgs.append((tc, "heads-up", f"{coin} Great short may form at 07:00 WIB",
