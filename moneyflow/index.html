@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#0b0d11; --panel:#11141a; --raise:#181c24; --fg:#e6e9ef; --muted:#8a92a2; --line:#1e232c;
+  --in:#2fb380; --out:#f2557c; --mid:#b9c1cf; --accent:#3987e5;
+  --font-ui:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-num:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:var(--font-ui);font-size:14px;line-height:1.45}
+.wrap{max-width:1500px;margin:0 auto;padding:14px 16px 40px;display:grid;gap:12px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.brand{display:flex;align-items:baseline;gap:12px;margin-right:auto;flex-wrap:wrap}
+h1{font-size:1.25rem;font-weight:600;margin:0}
+h2{font-size:.78rem;font-weight:600;margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.asof{font:400 .78rem var(--font-num);color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.grp{display:flex;align-items:center;gap:2px}
+.grp .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 6px 0 4px}
+.btn{font:500 .86rem var(--font-ui);color:var(--muted);background:transparent;border:0;border-radius:5px;padding:5px 9px;cursor:pointer}
+.btn:hover{color:var(--fg);background:var(--raise)}
+.btn[aria-pressed="true"]{color:var(--bg);background:var(--fg)}
+.btn:focus-visible,tr.a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.card{background:var(--raise);border-radius:6px;padding:9px 11px}
+.card .k{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.card .v{font:500 1.15rem var(--font-num);margin-top:2px}
+.card .s{font-size:.74rem;color:var(--muted);margin-top:2px}
+.pos{color:var(--in)} .neg{color:var(--out)} .na{color:#5a6170}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:980px}
+th,td{padding:6px 8px;text-align:right;white-space:nowrap}
+th{font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line);vertical-align:bottom}
+th .sub{display:block;text-transform:none;letter-spacing:0;font-weight:400;font-size:.7rem}
+td{font-family:var(--font-num);font-size:.84rem;border-bottom:1px solid #161a21}
+td.n,th.n{text-align:left;font-family:var(--font-ui)}
+td.n{font-size:.9rem}
+td.n .t{font-size:.72rem;color:var(--muted);margin-left:6px}
+tr.cls td{font:600 .72rem var(--font-ui);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;text-align:left;padding-top:14px;border-bottom:1px solid var(--line)}
+tr.a{cursor:pointer}
+tr.a:hover td{background:var(--raise)}
+tr.a.sel td{background:#1b2230}
+.cmfbar{display:inline-block;width:70px;height:8px;background:#1d222b;border-radius:2px;position:relative;vertical-align:middle;margin-right:6px}
+.cmfbar i{position:absolute;top:0;bottom:0;border-radius:2px}
+.cmfbar::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#3a414e}
+.dots{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px}
+.dots b{width:8px;height:8px;border-radius:50%;background:#2a303b}
+.dots b.p{background:var(--in)} .dots b.m{background:var(--out)}
+.star{color:var(--muted);font-size:.7rem}
+.heat{overflow-x:auto}
+.heat table{min-width:900px}
+.heat td{padding:0;height:22px;min-width:26px;border:1px solid var(--bg);font-size:.66rem;text-align:center;color:#0b0d11}
+.heat td.n{padding:0 8px;color:var(--fg);font-size:.82rem;border:0}
+.heat th{font:400 .64rem var(--font-num);text-transform:none;letter-spacing:0;padding:2px;text-align:center}
+#detail svg{width:100%;display:block}
+#detail .head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-bottom:6px}
+#detail .head b{font-size:1rem}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--muted)}
+.lg i{display:inline-block;width:10px;height:3px;margin-right:5px;vertical-align:middle}
+.method{color:#c3c9d4;font-size:.9rem;max-width:1050px}
+.method p,.method li{margin:.35em 0}
+.method code{font-family:var(--font-num);font-size:.82rem;color:var(--fg)}
+.method table{min-width:0;font-size:.8rem}
+.method td{font-family:var(--font-ui);white-space:normal;text-align:left;vertical-align:top;font-size:.8rem}
+.method th{text-align:left}
+.warn{color:#e3b341}
+small.note{color:var(--muted);font-size:.76rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><h1>Money Flow</h1><span class="asof" id="asof">loading...</span></div>
+    <div class="bar">
+      <div class="grp" id="periods"><span class="lbl">Period</span></div>
+      <div class="grp" id="ccys"><span class="lbl">Price in</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Fund flow by asset class <span id="cardp"></span></h2>
+    <div class="cards" id="cards"></div>
+    <small class="note">Money that entered (+) or left (-) funds and stablecoins in the period. These rows can be added because they are different funds. Classes with few tracked funds show only part of the real flow.</small>
+  </div>
+
+  <div class="panel tbl">
+    <h2>25 assets</h2>
+    <table>
+      <thead><tr>
+        <th class="n">Asset</th>
+        <th>Price<span class="sub">change in period</span></th>
+        <th>Value change<span class="sub">USD, size x price change</span></th>
+        <th>Size<span class="sub">USD now</span></th>
+        <th>Buy/sell pressure<span class="sub">CMF20, -1 to +1</span></th>
+        <th>Fund flow<span class="sub">USD in period</span></th>
+        <th>Signals<span class="sub">price, pressure, flow</span></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <small class="note">Click a row for its chart. Hover a fund flow number to see which fund it comes from. <span class="star">*</span> = fund flow history is shorter than the period. Value change rows overlap (Nasdaq 100 is inside S&amp;P 500; Emerging Markets contains China, India and Indonesia), so do not add them together.</small>
+  </div>
+
+  <div class="panel" id="detail" hidden></div>
+
+  <div class="panel heat">
+    <h2>Rotation: weekly change in USD, last 26 weeks (Friday to Friday)</h2>
+    <table><thead id="hh"></thead><tbody id="hb"></tbody></table>
+    <small class="note">Green = rose that week, red = fell. Colour is full at +/-5%. For stablecoins the value is the change in supply. Hover a cell for the exact number.</small>
+  </div>
+
+  <div class="panel method">
+    <h2>How to read this, and its limits</h2>
+    <p>Every trade has a buyer and a seller, so the true "money in" for a market cannot be seen directly. This page shows three measurable signs of it, and they answer different questions:</p>
+    <ol>
+      <li><b>Value change</b> (USD): how much the total market value of the asset rose or fell. Size x price change. This is mostly price, not new money: a market can gain $1T in value with very little cash going in.</li>
+      <li><b>Buy/sell pressure</b>: Chaikin Money Flow over 20 trading days (CMF20) on the proxy ETF's daily candles. Each day's volume counts as buying if the close is near the high and as selling if it is near the low. Above 0 = closes near the highs on heavy volume. It is a volume and price pattern, not a count of money.</li>
+      <li><b>Fund flow</b> (USD): real money that entered or left funds. Spot Bitcoin and Ether ETFs (all US issuers, Farside Investors), net new stablecoins (DefiLlama), and for 10 other assets one State Street SPDR ETF: daily change in shares outstanding x NAV, from the issuer's own file. This is the closest to true money flow, but outside crypto it covers one fund, not the whole market.</li>
+    </ol>
+    <p><b>Signals</b> are three dots: price direction in the period, CMF20 above or below 0, and fund flow sign. Three green = all agree money is coming in. Mixed dots are common and mean the picture is not clear.</p>
+    <p class="warn">Limits to keep in mind:</p>
+    <ul>
+      <li>Only State Street publishes daily ETF share counts free in a file, so fund flow outside crypto comes from one SPDR fund per asset (for example SPY for the S&amp;P 500, GXC for Hong Kong/China, SPTL for long Treasuries). Other big funds (iShares, Vanguard, Invesco) are not included. Assets with no SPDR fund show "n/a".</li>
+      <li>The issuer counts shares created or redeemed on a day; some of that money arrives a day earlier or later than the price move.</li>
+      <li>Sizes based on one dated figure (an anchor) are moved with the index price since that date. They ignore new listings, buybacks and index changes after that date, so they drift over months. Update the figure in <code>moneyflow/assets.json</code> about every quarter.</li>
+      <li>Currencies, oil, copper, corporate bonds, REITs and the Euro Stoxx 50 have no defensible free size figure, so they show no value change. US Treasuries show face value outstanding as size (monthly, US Treasury), but no value change, because their market value is not published free.</li>
+      <li>A daily candle whose close is outside its own high-low range is treated as a bad tick and left out.</li>
+      <li>Prices are daily closes from Yahoo Finance. A trading day still in progress is left out until it closes.</li>
+    </ul>
+    <h2 style="margin-top:14px">Sources and assumptions per asset</h2>
+    <table><thead><tr><th>Asset</th><th>Price</th><th>Size</th><th>Pressure</th><th>Fund flow</th></tr></thead><tbody id="src"></tbody></table>
+  </div>
+</div>
+
+<script>
+"use strict";
+const S = {period: "1M", ccy: "usd", sel: null, data: null};
+const $ = id => document.getElementById(id);
+const PCT = x => x == null ? "" : (x > 0 ? "+" : "") + (x * 100).toFixed(Math.abs(x) < 0.1 ? 2 : 1) + "%";
+function USD(x, sign = true) {
+  if (x == null || !isFinite(x)) return "";
+  const a = Math.abs(x), s = x < 0 ? "-" : (sign && x > 0 ? "+" : "");
+  const [v, u] = a >= 1e12 ? [a / 1e12, "T"] : a >= 1e9 ? [a / 1e9, "B"] : a >= 1e6 ? [a / 1e6, "M"] : a >= 1e3 ? [a / 1e3, "K"] : [a, ""];
+  if (a === 0) return "$0";
+  return s + "$" + (v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2)) + u;
+}
+const cls = x => x == null ? "na" : x > 0 ? "pos" : x < 0 ? "neg" : "";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+function periodStart(asof, p) {
+  const d = new Date(asof + "T00:00:00Z");
+  if (p === "1D") return null;
+  if (p === "1W") d.setUTCDate(d.getUTCDate() - 7);
+  if (p === "1M") d.setUTCMonth(d.getUTCMonth() - 1);
+  if (p === "3M") d.setUTCMonth(d.getUTCMonth() - 3);
+  if (p === "YTD") return d.getUTCFullYear() - 1 + "-12-31";
+  return d.toISOString().slice(0, 10);
+}
+
+function buttons() {
+  const per = $("periods"), cc = $("ccys");
+  for (const p of S.data.periods) {
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = p;
+    b.onclick = () => { S.period = p; render(); }; b.dataset.p = p; per.appendChild(b);
+  }
+  for (const [k, t] of [["usd", "USD"], ["local", "Local"]]) {
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = t;
+    b.onclick = () => { S.ccy = k; render(); }; b.dataset.c = k; cc.appendChild(b);
+  }
+}
+
+function render() {
+  const D = S.data, P = S.period;
+  document.querySelectorAll("#periods .btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === P));
+  document.querySelectorAll("#ccys .btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === S.ccy));
+  $("cardp").textContent = "(" + P + ")";
+  // class cards
+  const cards = $("cards"); cards.innerHTML = "";
+  const order = ["Equities", "Bonds", "Currencies", "Commodities", "Real estate", "Crypto"];
+  for (const c of order) {
+    const f = D.class_flows[c];
+    const n = D.assets.filter(a => a.class === c && a.fund_flow).map(a => a.flow_source && a.flow_source.split(" ")[0]);
+    const div = document.createElement("div"); div.className = "card";
+    div.innerHTML = `<div class="k">${c}</div><div class="v ${cls(f && f[P])}">${f ? USD(f[P]) || "$0" : "no data"}</div>` +
+      `<div class="s">${f ? f.assets.length + " tracked: " + esc(n.join(", ")) : "no fund tracked yet"}</div>`;
+    cards.appendChild(div);
+  }
+  // table
+  const tb = $("rows"); tb.innerHTML = "";
+  let last = null;
+  for (const a of D.assets) {
+    if (a.class !== last) {
+      const tr = document.createElement("tr"); tr.className = "cls"; tr.innerHTML = `<td colspan="7">${a.class}</td>`; tb.appendChild(tr); last = a.class;
+    }
+    const tr = document.createElement("tr"); tr.className = "a" + (S.sel === a.id ? " sel" : ""); tr.tabIndex = 0;
+    tr.onclick = () => { S.sel = S.sel === a.id ? null : a.id; render(); };
+    tr.onkeydown = e => { if (e.key === "Enter") tr.onclick(); };
+    if (a.error) { tr.innerHTML = `<td class="n">${esc(a.name)}</td><td colspan="6" class="na" style="text-align:left">${esc(a.error)}</td>`; tb.appendChild(tr); continue; }
+    const pc = (S.ccy === "usd" ? a.pct_usd : a.pct_local) || {};
+    const px = pc[P];
+    const vc = a.value_change ? a.value_change[P] : null;
+    let cmfHtml = '<span class="na">n/a</span>';
+    if (a.cmf != null) {
+      const w = Math.min(1, Math.abs(a.cmf) / 0.5) * 35;   // bar full at |CMF| = 0.5
+      const st = a.cmf >= 0 ? `left:50%;width:${w}px;background:var(--in)` : `right:50%;width:${w}px;background:var(--out)`;
+      const tr1 = a.cmf_1w_ago == null ? "" : a.cmf > a.cmf_1w_ago ? " rising" : " falling";
+      cmfHtml = `<span class="cmfbar" title="CMF20 on ${esc(a.cmf_source)}, as of ${a.cmf_as_of}; 1 week ago ${a.cmf_1w_ago}"><i style="${st}"></i></span><span class="${cls(a.cmf)}">${a.cmf.toFixed(2)}</span><span class="star">${tr1}</span>`;
+    }
+    let ffHtml = '<span class="na">n/a</span>', ff = null;
+    if (a.fund_flow) {
+      ff = a.fund_flow[P];
+      const st = periodStart(a.flow_as_of, P);
+      const short = st && a.flow_since > st;
+      ffHtml = `<span class="${cls(ff)}" title="${esc(a.flow_source)}; data from ${a.flow_since} to ${a.flow_as_of}">${USD(ff) || "$0"}</span>${short ? '<span class="star">*</span>' : ""}`;
+    } else if (a.flow_source) ffHtml = `<span class="na" title="${esc(a.flow_source)}">pending</span>`;
+    const sig = [px, a.cmf, ff];
+    const dots = `<span class="dots">${sig.map(v => `<b class="${v == null ? "" : v > 0 ? "p" : v < 0 ? "m" : ""}"></b>`).join("")}</span>`;
+    const np = sig.filter(v => v != null && v > 0).length, nm = sig.filter(v => v != null && v < 0).length, nk = sig.filter(v => v != null).length;
+    const read = nk === 0 ? "" : np === nk ? "in" : nm === nk ? "out" : "mixed";
+    tr.innerHTML = `<td class="n">${esc(a.name)}<span class="t">${esc(a.price_symbol || "")}</span></td>` +
+      `<td class="${cls(px)}" title="as of ${a.as_of}">${PCT(px)}</td>` +
+      `<td class="${cls(vc)}">${a.value_change ? USD(vc) : '<span class="na">n/a</span>'}</td>` +
+      `<td title="${esc(a.size_note || "")}">${a.size_usd ? USD(a.size_usd, false) + (a.size_kind ? '<span class="star"> face</span>' : "") : '<span class="na">n/a</span>'}</td>` +
+      `<td>${cmfHtml}</td><td>${ffHtml}</td><td>${dots}<span class="${read === "in" ? "pos" : read === "out" ? "neg" : "na"}">${read}</span></td>`;
+    tb.appendChild(tr);
+  }
+  detail();
+}
+
+function detail() {
+  const box = $("detail"), a = S.data.assets.find(x => x.id === S.sel);
+  if (!a || !a.series) { box.hidden = true; return; }
+  box.hidden = false;
+  const s = a.series, W = Math.max(600, box.clientWidth - 24), H1 = 200, H2 = 90, H3 = 70, padL = 64, padR = 12, gap = 18;
+  const H = H1 + gap + H2 + gap + H3 + 20;
+  const d0 = new Date(s.d[0]).getTime(), d1 = new Date(s.d[s.d.length - 1]).getTime();
+  const X = t => padL + (new Date(t).getTime() - d0) / Math.max(1, d1 - d0) * (W - padL - padR);
+  const pv = s.p.filter(v => v != null), lo = Math.min(...pv), hi = Math.max(...pv);
+  const Y1 = v => 8 + (1 - (v - lo) / ((hi - lo) || 1)) * (H1 - 16);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(a.name)} chart">`;
+  const fmtP = v => Math.abs(v) >= 1e6 ? USD(v, false) : Math.abs(v) >= 1 ? v.toFixed(2) : v.toPrecision(4);
+  for (const v of [lo, (lo + hi) / 2, hi]) svg += `<text x="${padL - 6}" y="${Y1(v) + 4}" fill="#8a92a2" font-size="10" text-anchor="end" font-family="JetBrains Mono">${fmtP(v)}</text><line x1="${padL}" x2="${W - padR}" y1="${Y1(v)}" y2="${Y1(v)}" stroke="#1e232c"/>`;
+  let path = ""; s.d.forEach((d, i) => { if (s.p[i] != null) path += (path ? "L" : "M") + X(d).toFixed(1) + "," + Y1(s.p[i]).toFixed(1); });
+  svg += `<path d="${path}" fill="none" stroke="#e6e9ef" stroke-width="1.5"/>`;
+  // fund flow bars
+  const y2 = H1 + gap;
+  svg += `<text x="4" y="${y2 + 10}" fill="#8a92a2" font-size="10">fund flow</text>`;
+  if (s.f && s.f.length) {
+    const m = Math.max(...s.f.map(v => Math.abs(v || 0))) || 1, z = y2 + H2 / 2, bw = Math.max(1, (W - padL - padR) / s.d.length * 0.8);
+    svg += `<line x1="${padL}" x2="${W - padR}" y1="${z}" y2="${z}" stroke="#2a303b"/>`;
+    svg += `<text x="${padL - 6}" y="${y2 + 10}" fill="#8a92a2" font-size="10" text-anchor="end" font-family="JetBrains Mono">${USD(m)}</text>`;
+    s.fd.forEach((d, i) => { const v = s.f[i] || 0, h = Math.abs(v) / m * (H2 / 2 - 2); svg += `<rect x="${(X(d) - bw / 2).toFixed(1)}" width="${bw.toFixed(1)}" y="${(v >= 0 ? z - h : z).toFixed(1)}" height="${h.toFixed(1)}" fill="${v >= 0 ? "#2fb380" : "#f2557c"}"><title>${d}: ${USD(v)}</title></rect>`; });
+  } else svg += `<text x="${padL}" y="${y2 + H2 / 2}" fill="#5a6170" font-size="11">no fund flow data for this asset yet</text>`;
+  // CMF line
+  const y3 = y2 + H2 + gap;
+  svg += `<text x="4" y="${y3 + 10}" fill="#8a92a2" font-size="10">CMF20</text>`;
+  if (s.cmf) {
+    const Y3 = v => y3 + (1 - (v + 0.5) / 1) * H3;
+    svg += `<line x1="${padL}" x2="${W - padR}" y1="${Y3(0)}" y2="${Y3(0)}" stroke="#2a303b"/>`;
+    for (const v of [-0.5, 0.5]) svg += `<text x="${padL - 6}" y="${Y3(v) + 4}" fill="#8a92a2" font-size="10" text-anchor="end" font-family="JetBrains Mono">${v}</text>`;
+    let pp = ""; s.d.forEach((d, i) => { const v = s.cmf[i]; if (v != null) pp += (pp ? "L" : "M") + X(d).toFixed(1) + "," + Y3(Math.max(-0.5, Math.min(0.5, v))).toFixed(1); });
+    svg += `<path d="${pp}" fill="none" stroke="#3987e5" stroke-width="1.3"/>`;
+  } else svg += `<text x="${padL}" y="${y3 + H3 / 2}" fill="#5a6170" font-size="11">no volume data for this asset</text>`;
+  // x labels
+  const ticks = 6;
+  for (let k = 0; k <= ticks; k++) { const t = d0 + (d1 - d0) * k / ticks, ds = new Date(t).toISOString().slice(0, 7); svg += `<text x="${X(t)}" y="${H - 4}" fill="#8a92a2" font-size="10" text-anchor="middle" font-family="JetBrains Mono">${ds}</text>`; }
+  svg += "</svg>";
+  const stale = "";
+  box.innerHTML = `<div class="head"><b>${esc(a.name)}</b><span class="asof">price ${a.price_symbol ? (a.ccy === "USD" ? "" : "in USD, ") + esc(a.price_symbol) : "= stablecoin supply"}, as of ${a.as_of}</span></div>` +
+    `<div class="lg"><span><i style="background:#e6e9ef"></i>${a.price_symbol ? "price (USD)" : "supply (USD)"}</span><span><i style="background:#2fb380"></i>fund flow per day</span><span><i style="background:#3987e5"></i>CMF20${a.cmf_source ? " on " + esc(a.cmf_source) : ""}</span></div>` +
+    svg + `<small class="note">${esc(a.size_note || "No size figure for this asset.")} ${esc(a.flow_source || "")}.${stale} ${esc((a.notes || []).join(". "))}</small>`;
+}
+
+function heat() {
+  const D = S.data, wk = D.weeks;
+  $("hh").innerHTML = "<tr><th></th>" + wk.map(w => `<th>${w.slice(5)}</th>`).join("") + "</tr>";
+  const col = v => {
+    if (v == null) return "background:#161a21";
+    const t = Math.min(1, Math.abs(v) / 0.05), base = v >= 0 ? [47, 179, 128] : [242, 85, 124], bg = [22, 26, 33];
+    const c = bg.map((b, i) => Math.round(b + (base[i] - b) * t));
+    return `background:rgb(${c.join(",")})`;
+  };
+  $("hb").innerHTML = D.assets.filter(a => D.weekly[a.id]).map(a =>
+    `<tr><td class="n">${esc(a.name)}</td>` + wk.map(w => { const v = D.weekly[a.id][w]; return `<td style="${col(v)}" title="${esc(a.name)}, week to ${w}: ${v == null ? "no data" : PCT(v)}"></td>`; }).join("") + "</tr>").join("");
+}
+
+function sources() {
+  $("src").innerHTML = S.data.assets.map(a => `<tr><td>${esc(a.name)}</td><td>${esc(a.price_symbol ? "Yahoo Finance " + a.price_symbol : "DefiLlama")}</td>` +
+    `<td>${esc(a.size_note || "none")}</td><td>${esc(a.cmf_source ? "CMF20 on " + a.cmf_source : "none (no volume)")}</td><td>${esc(a.flow_source || "none")}</td></tr>`).join("");
+}
+
+fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(d => {
+  S.data = d;
+  const st = d.status || {}, pf = (st.prices || {}).failed || [];
+  $("asof").textContent = `built ${d.built_utc.replace("T", " ")} UTC, data collected ${String(d.collected_utc || "?").replace("T", " ")} UTC` + (pf.length ? `, price download failed: ${pf.join(", ")}` : "");
+  buttons(); render(); heat(); sources();
+  window.addEventListener("resize", () => detail());
+}).catch(e => { $("asof").textContent = "could not load data.json: " + e; });
+</script>
+</body>
+</html>

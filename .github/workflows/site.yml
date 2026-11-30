@@ -6,11 +6,12 @@ name: site
 # Selama GitHub Pages belum aktif, website tetap dibangun dan dicek, tetapi tidak diterbitkan (tidak gagal).
 on:
   workflow_run:
-    workflows: [collect]
+    workflows: [collect, moneyflow]
+    branches: [main]
     types: [completed]
   push:
     branches: [main]
-    paths: ["site/**", "heatmap/**", "history/**", "requirements.txt", ".github/workflows/site.yml"]
+    paths: ["site/**", "heatmap/**", "history/**", "moneyflow/**", "requirements.txt", ".github/workflows/site.yml"]
   workflow_dispatch: {}
 
 permissions:
@@ -55,6 +56,12 @@ jobs:
         run: |
           pip install --quiet -r requirements.txt
           python site/build.py
+
+      - name: Money Flow page (_site/moneyflow/); a failure here does not stop the Liqmap site
+        continue-on-error: true
+        run: |
+          python moneyflow/check.py
+          python moneyflow/build.py
 
       - name: Unduh arsip publik Binance yang belum ada (data.binance.vision)
         run: python history/binance_public.py

@@ -41,6 +41,7 @@ Heatmap bisa dihitung untuk **waktu mana pun sejak 29 Sep 2026** (24 jam setelah
 | `research/` | jejak riset reverse-engineering: screenshot CoinGlass, skrip penilaian, uji Hyperliquid |
 | `tradingview/` | indikator TradingView `liqmap.pine` (model v6 dalam Pine Script v6) |
 | `site/` | website Liqmap Chart: `index.html`, `app.js`, `model.js` (model v6 dalam JavaScript), `build.py` (membangun `_site/`), `check_model.js` (cek JS = Python) |
+| `moneyflow/`, `data/moneyflow/` | Money Flow: pelacak arus uang 25 aset besar (saham, obligasi, mata uang, komoditas, real estat, kripto), halaman `/moneyflow/` di website yang sama; cara kerja, sumber, dan batasannya di `moneyflow/README.md`; data diambil workflow `moneyflow` jam 00:41 dan 10:41 UTC |
 
 ## Website (Liqmap Chart)
 Grafik interaktif ala TradingView: candle BTC/ETH dengan heatmap replika di belakangnya, liquidation map di sisi kanan
