@@ -18,6 +18,8 @@ import json, os, shutil, sys
 from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import accounts  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -319,11 +321,21 @@ def build(data_dir=DATA, out=OUT, root=ROOT):
             c[k] += ff[k] or 0.0
         c["assets"].append(r["id"])
 
+    def price_fn(sym, d):
+        """USD close of a Yahoo symbol on or before date d; '1/SYM' = inverse (e.g. USD per yen)."""
+        inv = sym.startswith("1/")
+        c = load_candles(sym[2:] if inv else sym, meta, data_dir)
+        if c is None:
+            return np.nan
+        v = asof(c["close"], d)
+        return 1.0 / v if inv and np.isfinite(v) and v else v
+
+    acc = accounts.build(data_dir, price_fn)
     all_weeks = sorted({d for w in weekly.values() for d in w})[-WEEKS:]
     out_json = {"built_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
                 "collected_utc": status.get("run_utc"), "status": status,
                 "periods": list(PERIODS), "assets": assets, "class_flows": classes,
-                "weeks": all_weeks, "weekly": weekly}
+                "weeks": all_weeks, "weekly": weekly, "accounts": acc}
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "data.json"), "w") as f:
         json.dump(out_json, f, separators=(",", ":"), allow_nan=False)

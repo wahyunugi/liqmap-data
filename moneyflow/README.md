@@ -34,12 +34,30 @@ Every trade has a buyer and a seller, so "money flowing into a market" cannot be
 - Value change rows overlap (Nasdaq 100 is inside the S&P 500; MSCI EM contains China, India and Indonesia). Do not add them. Fund flow rows are different funds and can be added; the class cards do that.
 - One proxy ETF (for example SPY for the S&P 500) is a small part of all the money in that market. Its flow is a sample, not the total.
 
+## Where the money went (complete published accounts)
+The 25-asset table answers "what moved". This section answers "who bought, who sold, and how much was real money versus price". Each source is complete for what it covers; none covers everything.
+
+| Source | Covers | How often | File |
+|---|---|---|---|
+| Federal Reserve, Financial Accounts of the United States (Z.1) | Every US sector that created or bought US stocks, Treasuries, money market fund shares, and bank deposits and currency. Total created = total bought, apart from the Fed's statistical discrepancy (shown on the page). For stocks, market value change is split into money in and price change. | Quarterly, about 10 weeks after the quarter | `data/moneyflow/z1/` (tables + the Fed's data dictionary); sector groups in `moneyflow/z1_groups.json` |
+| US Treasury, TIC table SLT 1 | Foreign holdings of US Treasuries, agency bonds, corporate bonds and stocks, by country, with net buying (money) and valuation change (price) | Monthly, about 6 weeks after the month | `data/moneyflow/tic.csv` |
+| CFTC Commitments of Traders | Net futures positions of hedge funds and asset managers in gold, silver, WTI oil, copper, euro, yen, S&P 500 e-mini and 10-year Treasury note | Weekly | `data/moneyflow/cftc.csv` |
+
+Not included, and why:
+- ICI (US fund industry association) weekly fund flows and money market fund assets: the site refuses requests from GitHub's servers (HTTP 403, tested 30 Nov 2026).
+- Indonesia Stock Exchange daily foreign net buy and sell: same, HTTP 403 from GitHub's servers.
+- FRED (St. Louis Fed data site): requests time out from GitHub's servers. The same Fed data comes from federalreserve.gov instead (Z.1).
+- Worldwide fund flows across all countries (EPFR): paid only.
+- Money that never passes through a reporting firm (private trades, deposits moved between people, most currency trading between banks) is not published anywhere.
+
 ## Files
 | File | What |
 |---|---|
 | `assets.json` | the 25 assets, their symbols, proxy ETFs, size figures with sources |
 | `collect.py` | downloads data into `data/moneyflow/` (never deletes old rows) |
 | `build.py` | computes the measures, writes `_site/moneyflow/data.json` and copies `index.html` |
+| `accounts.py` | downloads and summarises the Fed Z.1, TIC and CFTC data for the "Where the money went" section |
+| `z1_groups.json` | which Fed Z.1 series make up each sector group (for example pension funds = private + federal + state and local) |
 | `check.py` | checks the formulas on synthetic data with known answers; runs before every collect and build |
 | `index.html` | the page |
 | `../data/moneyflow/` | `prices/<symbol>.csv`, `etf/<TICKER>.csv` (issuer NAV and shares), `etf_meta.json`, `crypto_caps.csv`, `treasury.csv`, `meta.json`, `status.json` |

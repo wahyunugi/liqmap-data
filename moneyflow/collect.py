@@ -18,6 +18,10 @@ What it downloads (all free, no API key):
   4. US Treasury marketable bills and bonds outstanding, monthly, from the US Treasury Fiscal Data API.
      -> data/moneyflow/treasury.csv
 
+  5. "Where the money went" accounts (see accounts.py): Fed Financial Accounts (Z.1, quarterly), US Treasury
+     foreign flows (TIC, monthly), CFTC futures positions (weekly).
+     -> data/moneyflow/z1/, data/moneyflow/tic.csv, data/moneyflow/cftc.csv
+
 Already collected elsewhere in this repo and reused by build.py (not downloaded here):
   data/etf/BTC.csv, data/etf/ETH.csv   spot Bitcoin / Ether ETF daily flows (Farside)
   data/stablecoins/daily.csv           USD stablecoin supply (DefiLlama)
@@ -29,6 +33,7 @@ a quarter of the symbols.
     python moneyflow/collect.py
 """
 import csv, json, os, sys, time, urllib.parse, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -236,6 +241,8 @@ def main():
         except Exception as e:
             status[name] = {"ok": False, "error": repr(e)[:300]}
             print(f"  {name} FAILED {e!r}"[:300])
+    import accounts
+    accounts.collect(OUT, status)
     json.dump(status, open(os.path.join(OUT, "status.json"), "w"), indent=1)
     if len(fails) > len(syms) / 4:
         print(f"::error::price download failed for {len(fails)} of {len(syms)} symbols")

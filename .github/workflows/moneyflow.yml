@@ -9,6 +9,8 @@ on:
     - cron: "41 0 * * *"
     - cron: "41 10 * * *"
   workflow_dispatch: {}
+  push:
+    branches: [moneyflow-accounts]   # TEMPORARY test trigger, removed before merging
 
 permissions:
   contents: write
@@ -34,7 +36,7 @@ jobs:
       - name: Check formulas on synthetic data (stops here if any formula is wrong)
         run: python moneyflow/check.py
 
-      - name: Download data (Yahoo Finance, State Street, CoinGecko, US Treasury)
+      - name: Download data (Yahoo Finance, State Street, CoinGecko, US Treasury, Fed Z.1, TIC, CFTC)
         run: python moneyflow/collect.py
 
       - name: Build page once as a test (the published copy is built by the "site" workflow)
