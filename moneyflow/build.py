@@ -280,6 +280,8 @@ def build(data_dir=DATA, out=OUT, root=ROOT):
             row["flow_since"] = first.strftime("%Y-%m-%d")
             row["flow_as_of"] = end.strftime("%Y-%m-%d")
             row["flow_source"] = flow_src
+            row["flow_label"] = a.get("flow_etf") or {"farside:BTC": "BTC ETFs", "farside:ETH": "ETH ETFs",
+                                                     "stablecoins": "stablecoins"}.get(fspec, fspec)
         elif a.get("flow_etf"):
             row["flow_source"] = f"{a['flow_etf']} issuer file not downloaded yet"
 

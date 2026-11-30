@@ -188,7 +188,7 @@ function render() {
   const order = ["Equities", "Bonds", "Currencies", "Commodities", "Real estate", "Crypto"];
   for (const c of order) {
     const f = D.class_flows[c];
-    const n = D.assets.filter(a => a.class === c && a.fund_flow).map(a => a.flow_source && a.flow_source.split(" ")[0]);
+    const n = D.assets.filter(a => a.class === c && a.fund_flow).map(a => a.flow_label);
     const div = document.createElement("div"); div.className = "card";
     div.innerHTML = `<div class="k">${c}</div><div class="v ${cls(f && f[P])}">${f ? USD(f[P]) || "$0" : "no data"}</div>` +
       `<div class="s">${f ? f.assets.length + " tracked: " + esc(n.join(", ")) : "no fund tracked yet"}</div>`;
