@@ -131,7 +131,8 @@ small.note{color:var(--muted);font-size:.76rem}
     <ul>
       <li>ETF fund flows from Yahoo snapshots started on the first collection day (<span id="snapstart">?</span>). Before that there is no flow history for those ETFs. Yahoo may update shares outstanding late; the share of snapshots that did not change from the previous one is shown in each asset's chart, as a check.</li>
       <li>Sizes based on one dated figure (an anchor) are moved with the index price since that date. They ignore new listings, buybacks and index changes after that date, so they drift over months. Update the figure in <code>moneyflow/assets.json</code> about every quarter.</li>
-      <li>Currencies, oil, copper, corporate bonds, REITs and the Euro Stoxx 50 have no defensible free size figure, so they show no value change.</li>
+      <li>Currencies, oil, copper, corporate bonds, REITs and the Euro Stoxx 50 have no defensible free size figure, so they show no value change. US Treasuries show face value outstanding as size (monthly, US Treasury), but no value change, because their market value is not published free.</li>
+      <li>A daily candle whose close is outside its own high-low range is treated as a bad tick and left out.</li>
       <li>Prices are daily closes from Yahoo Finance. A trading day still in progress is left out until it closes.</li>
     </ul>
     <h2 style="margin-top:14px">Sources and assumptions per asset</h2>
@@ -226,7 +227,7 @@ function render() {
     tr.innerHTML = `<td class="n">${esc(a.name)}<span class="t">${esc(a.price_symbol || "")}</span></td>` +
       `<td class="${cls(px)}" title="as of ${a.as_of}">${PCT(px)}</td>` +
       `<td class="${cls(vc)}">${a.value_change ? USD(vc) : '<span class="na">n/a</span>'}</td>` +
-      `<td>${a.size_usd ? USD(a.size_usd, false) : '<span class="na">n/a</span>'}</td>` +
+      `<td title="${esc(a.size_note || "")}">${a.size_usd ? USD(a.size_usd, false) + (a.size_kind ? '<span class="star"> face</span>' : "") : '<span class="na">n/a</span>'}</td>` +
       `<td>${cmfHtml}</td><td>${ffHtml}</td><td>${dots}<span class="${read === "in" ? "pos" : read === "out" ? "neg" : "na"}">${read}</span></td>`;
     tb.appendChild(tr);
   }
@@ -274,7 +275,7 @@ function detail() {
   const stale = a.flow_stale_share != null ? ` Snapshots unchanged from the previous one: ${(a.flow_stale_share * 100).toFixed(0)}%.` : "";
   box.innerHTML = `<div class="head"><b>${esc(a.name)}</b><span class="asof">price ${a.price_symbol ? (a.ccy === "USD" ? "" : "in USD, ") + esc(a.price_symbol) : "= stablecoin supply"}, as of ${a.as_of}</span></div>` +
     `<div class="lg"><span><i style="background:#e6e9ef"></i>${a.price_symbol ? "price (USD)" : "supply (USD)"}</span><span><i style="background:#2fb380"></i>fund flow per day</span><span><i style="background:#3987e5"></i>CMF20${a.cmf_source ? " on " + esc(a.cmf_source) : ""}</span></div>` +
-    svg + `<small class="note">${esc(a.size_note || "No size figure for this asset.")} ${esc(a.flow_source || "")}.${stale}</small>`;
+    svg + `<small class="note">${esc(a.size_note || "No size figure for this asset.")} ${esc(a.flow_source || "")}.${stale} ${esc((a.notes || []).join(". "))}</small>`;
 }
 
 function heat() {

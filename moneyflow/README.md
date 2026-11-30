@@ -23,8 +23,9 @@ Every trade has a buyer and a seller, so "money flowing into a market" cannot be
   - `stock`: above-ground metal x price. Gold 224,200 tonnes (World Gold Council, end Q3 2026). Silver 19.3 billion oz (Silver Institute, end 2023).
   - `coingecko`: Bitcoin and Ethereum market cap, daily.
   - `stablecoins`: total USD stablecoin supply, daily.
-  - `treasury`: marketable US Treasury bills or bonds outstanding at each month end (US Treasury Fiscal Data, monthly), moved by the ETF price since that month end.
-- Assets with no defensible free size figure show no value change: currencies, oil, copper, corporate and high-yield bonds, REITs, Euro Stoxx 50.
+  - `treasury`: marketable US Treasury bills or bonds outstanding (US Treasury Fiscal Data, monthly). This is face value, not market value (long bonds with old low coupons trade well below face value), so it is shown as size only, with no value change.
+- Assets with no defensible free market value figure show no value change: US Treasuries, currencies, oil, copper, corporate and high-yield bonds, REITs, Euro Stoxx 50.
+- Bad ticks: a daily candle whose close is outside its own high-low range is dropped (Yahoo sometimes reports these on currencies). Dropped dates are listed in the asset's notes in `data.json`.
 
 ## Limits
 - ETF snapshot flows (all proxy ETFs except BTC/ETH) start on the first collection day: Yahoo gives only today's share count. Yahoo may update the count late, so some days show 0 and the next day shows two days of flow. The share of unchanged snapshots is shown under each asset's chart. Plan: compare with the issuers' own pages after 4 weeks before relying on single days.

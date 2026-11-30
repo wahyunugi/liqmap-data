@@ -84,6 +84,12 @@ with tempfile.TemporaryDirectory() as tmp:
     g = candles(list(dates) + [pd.Timestamp("2026-11-30")], list(gold) + [9999.0])
     g.to_csv(os.path.join(data, "prices", "GC_F.csv"), index=False)
     json.dump({"GC=F": {"last_is_partial": True}}, open(os.path.join(data, "meta.json"), "w"))
+    idr = candles(dates, np.full(n, 16000.0), high=np.full(n, 16100.0), low=np.full(n, 15900.0))
+    idr.loc[n - 1, "close"] = 15000.0          # bad tick: close below the day's low
+    idr.to_csv(os.path.join(data, "prices", "IDR_X.csv"), index=False)
+    candles(dates, np.full(n, 90.0)).to_csv(os.path.join(data, "prices", "BIL.csv"), index=False)
+    pd.DataFrame({"date": ["2026-09-30", "2026-10-31"], "bills_musd": [7000000.0, 7381670.6965],
+                  "bonds_musd": [5500000.0, 5562539.833]}).to_csv(os.path.join(data, "treasury.csv"), index=False)
     out = build.build(data_dir=data, out=os.path.join(tmp, "site"), root=tmp)
     A = {a["id"]: a for a in out["assets"]}
     v = cfg["assets"][0]["size"]["value"]
@@ -96,6 +102,10 @@ with tempfile.TemporaryDirectory() as tmp:
     ok("partial gold candle dropped: last price 4000", A["gold"]["last_local"], 4000.0)
     ok("gold size = 224,200 t x 32,150.7466 oz x 4000", A["gold"]["size_usd"], round(224200 * 32150.7466 * 4000), tol=1e-12)
     ok("asset with no data marked, not crashed", 1.0 if A["oil"].get("error") else 0.0, 1.0)
+    ok("bad IDR tick dropped: rupiah 1D change = 0 (not +6.7%)", A["idr"]["pct_usd"]["1D"], 0.0)
+    ok("bad tick reported in notes", 1.0 if any("bad candle" in x for x in A["idr"]["notes"]) else 0.0, 1.0)
+    ok("T-bills size = latest face value 7,381,670.6965 million", A["ust_bills"]["size_usd"], round(7381670.6965e6), tol=1e-12)
+    ok("T-bills: no value change from face value", 0.0 if "value_change" not in A["ust_bills"] else 1.0, 0.0)
 
 if fails:
     print(f"\n{len(fails)} check(s) FAILED: {fails}")

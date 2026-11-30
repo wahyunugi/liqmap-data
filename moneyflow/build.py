@@ -27,6 +27,7 @@ PERIODS = {"1D": None, "1W": pd.DateOffset(weeks=1), "1M": pd.DateOffset(months=
            "3M": pd.DateOffset(months=3), "YTD": "ytd"}
 SERIES_DAYS = 400      # daily history sent to the page per asset
 WEEKS = 26             # columns in the rotation heatmap
+BAD_TICKS = {}         # symbol -> dates of candles dropped by load_candles
 
 
 def safe(sym):
@@ -47,7 +48,12 @@ def load_candles(sym, meta, data_dir=DATA):
     df = df[df["close"].notna() & (df["close"] > 0)]
     if meta.get(sym, {}).get("last_is_partial") and len(df):
         df = df.iloc[:-1]
-    return df
+    # Bad ticks: Yahoo sometimes reports a close outside that day's own high-low range (seen on IDR=X,
+    # 27 Nov 2026: close 17,708 with low 18,286). Such candles are dropped, not repaired.
+    hl = df["high"].notna() & df["low"].notna() & (df["high"] > 0) & (df["low"] > 0)
+    bad = hl & ((df["close"] > df["high"] * 1.001) | (df["close"] < df["low"] * 0.999))
+    BAD_TICKS[sym] = [d.strftime("%Y-%m-%d") for d in df.index[bad]]
+    return df[~bad]
 
 
 def asof(s, d):
@@ -232,15 +238,14 @@ def build(data_dir=DATA, out=OUT, root=ROOT):
                 row["as_of"] = size.index[-1].strftime("%Y-%m-%d")
                 row["pct_usd"] = row["pct_local"] = changes(size)
             elif t == "treasury" and tre is not None:
-                col = size_cfg["class"].lower() + "_musd"
-                o = tre[col].astype(float) * 1e6
-                # size(t) = outstanding at the latest month end m <= t, moved by the ETF price since m
-                m_idx = o.reindex(usd.index.union(o.index)).ffill().reindex(usd.index)
-                m_date = pd.Series(o.index, index=o.index).reindex(usd.index.union(o.index)).ffill().reindex(usd.index)
-                p_m = m_date.map(lambda d: asof(usd, d) if pd.notna(d) else np.nan)
-                size = m_idx * usd / p_m
-                row["size_note"] = (f"{size_cfg['what']}; outstanding at each month end x price change since that "
-                                    f"month end (changes at month ends include new issuance)")
+                # Only the face value outstanding is published (monthly). Market value differs from face value
+                # (long bonds with old low coupons trade well below 100), so no value change is computed.
+                o = (tre[size_cfg["class"].lower() + "_musd"].astype(float) * 1e6).dropna()
+                if len(o):
+                    row["size_usd"] = rnd(o.iloc[-1], 0)
+                    row["size_kind"] = "face value"
+                    row["size_note"] = (f"{size_cfg['what']}: face value {o.iloc[-1] / 1e12:.2f} trillion USD at "
+                                        f"{o.index[-1]:%Y-%m-%d}; market value is not published free, so no value change")
         if size is not None:
             size = size.dropna()
             if len(size):
@@ -305,6 +310,9 @@ def build(data_dir=DATA, out=OUT, root=ROOT):
                 ser["fd"] = [d.strftime("%Y-%m-%d") for d in fl.index]
                 ser["f"] = [rnd(v, 0) for v in fl]
             row["series"] = ser
+        bad = sorted({d for sym in (a.get("price"), a.get("proxy")) if sym for d in BAD_TICKS.get(sym, [])})
+        if bad:
+            row["notes"].append(f"dropped {len(bad)} bad candle(s) (close outside the day's high-low): {', '.join(bad[-5:])}")
         assets.append(row)
 
     # ---- fund flow by class (sums of distinct funds, so they can be added) ----

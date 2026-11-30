@@ -145,7 +145,7 @@ def fetch_etf_snapshots(cfg, status):
         try:
             info = yf.Ticker(t).info
             shares, aum, nav = info.get("sharesOutstanding"), info.get("totalAssets"), info.get("navPrice")
-            price = info.get("regularMarketPreviousClose") if NOW.hour < 21 else info.get("regularMarketPrice")
+            price = info.get("regularMarketPrice")
             if not (shares or aum):
                 raise ValueError("no shares or total assets in Yahoo info")
             k = f"{day}|{t}"
