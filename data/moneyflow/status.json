@@ -1,0 +1,19 @@
+{
+ "run_utc": "2026-11-30T05:50Z",
+ "prices": {
+  "ok": 40,
+  "failed": []
+ },
+ "etf_snapshots": {
+  "ok": 20,
+  "failed": []
+ },
+ "crypto_caps": {
+  "ok": true,
+  "last": "2026-11-30"
+ },
+ "treasury": {
+  "ok": true,
+  "last": "2026-10-31"
+ }
+}
