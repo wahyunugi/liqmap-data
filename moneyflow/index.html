@@ -75,6 +75,19 @@ tr.a.sel td{background:#1b2230}
 .method th{text-align:left}
 .warn{color:#e3b341}
 small.note{color:var(--muted);font-size:.76rem}
+.acc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px}
+.hb{display:grid;grid-template-columns:minmax(150px,1.3fr) 2fr 80px;gap:3px 8px;align-items:center;font-size:.82rem}
+.hb .l{color:#c3c9d4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .b{position:relative;height:12px;background:#161a21;border-radius:2px}
+.hb .b i{position:absolute;top:0;bottom:0;border-radius:2px}
+.hb .b::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#3a414e}
+.hb .v{font-family:var(--font-num);text-align:right;font-size:.8rem}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}
+.sub2{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 4px}
+.answer{background:#141b24;border-left:3px solid var(--accent);padding:8px 12px;border-radius:4px;color:#c3c9d4;font-size:.9rem;margin-bottom:10px}
+table.mini{min-width:0;width:100%}
+table.mini td,table.mini th{padding:4px 6px}
+
 </style>
 </head>
 <body>
@@ -111,6 +124,18 @@ small.note{color:var(--muted);font-size:.76rem}
   </div>
 
   <div class="panel" id="detail" hidden></div>
+
+  <div class="panel" id="acc">
+    <h2>Where the money went: complete published accounts</h2>
+    <div class="answer">Every share or bond that someone bought was sold by someone else or newly created, so in these accounts <b>total created = total bought</b>. Value can rise or fall with very little money moving, because price changes reprice everything that is already held. The three sources below are each complete for what they cover, but none covers everything: they are slower (quarterly, monthly, weekly) and cover the US, foreigners in the US, and US futures.</div>
+    <div class="bar" style="margin-bottom:10px">
+      <div class="grp" id="z1inst"><span class="lbl">US accounts</span></div>
+      <div class="grp" id="z1per"><span class="lbl">Period</span></div>
+    </div>
+    <div id="z1box"></div>
+    <div id="ticbox" style="margin-top:18px"></div>
+    <div id="cftcbox" style="margin-top:18px"></div>
+  </div>
 
   <div class="panel heat">
     <h2>Rotation: weekly change in USD, last 26 weeks (Friday to Friday)</h2>
@@ -298,11 +323,71 @@ function sources() {
     `<td>${esc(a.size_note || "none")}</td><td>${esc(a.cmf_source ? "CMF20 on " + a.cmf_source : "none (no volume)")}</td><td>${esc(a.flow_source || "none")}</td></tr>`).join("");
 }
 
+
+const B = x => x == null || !isFinite(x) ? "" : USD(x * 1e9);
+const BH = x => x == null || !isFinite(x) ? "" : USD(x * 1e9, false);
+const AS = {inst: "stocks", per: "q"};
+function hbars(items, scale) {
+  return '<div class="hb">' + items.map(it => {
+    const w = Math.min(50, Math.abs(it.x) / (scale || 1) * 50);
+    const st = it.x >= 0 ? `left:50%;width:${w}%;background:var(--in)` : `right:50%;width:${w}%;background:var(--out)`;
+    return `<span class="l" title="${esc(it.label)}">${esc(it.label)}</span><span class="b"><i style="${st}"></i></span><span class="v ${cls(it.x)}">${B(it.x)}</span>`;
+  }).join("") + "</div>";
+}
+function accZ1() {
+  const Z = (S.data.accounts || {}).z1, box = $("z1box");
+  if (!Z || Z.error) { box.innerHTML = `<small class="note">US accounts not available yet${Z && Z.error ? ": " + esc(Z.error) : ""}.</small>`; return; }
+  const names = {stocks: "Stocks", treasuries: "Treasuries", mmf: "Money market funds (cash)", deposits: "Bank deposits and currency"};
+  const ib = $("z1inst"); if (!ib.dataset.done) { ib.dataset.done = 1;
+    for (const k of Object.keys(Z)) { const b = document.createElement("button"); b.className = "btn"; b.textContent = names[k] || k; b.dataset.k = k; b.onclick = () => { AS.inst = k; accZ1(); }; ib.appendChild(b); }
+    const pb = $("z1per"); for (const [k, t] of [["q", "Latest quarter"], ["y", "Last 4 quarters"]]) { const b = document.createElement("button"); b.className = "btn"; b.textContent = t; b.dataset.k = k; b.onclick = () => { AS.per = k; accZ1(); }; pb.appendChild(b); } }
+  document.querySelectorAll("#z1inst .btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === AS.inst));
+  document.querySelectorAll("#z1per .btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === AS.per));
+  const z = Z[AS.inst], n = z.quarters.length, take = AS.per === "q" ? 1 : 4;
+  const sum = v => v.slice(n - take).reduce((a, b) => a + (b || 0), 0);
+  const label = take === 1 ? z.quarters[n - 1] : z.quarters[n - 4] + " to " + z.quarters[n - 1];
+  const iss = z.issuers.map(g => ({label: g.label, x: sum(g.v)})).sort((a, b) => b.x - a.x);
+  const hol = z.holders.map(g => ({label: g.label, x: sum(g.v)})).sort((a, b) => b.x - a.x);
+  const scale = Math.max(...iss.concat(hol).map(i => Math.abs(i.x)), 1);
+  const ti = sum(z.issued_total), tb = sum(z.bought_total);
+  let top = "";
+  if (z.value_change) {
+    const vc = sum(z.value_change), mi = sum(z.money_in), pe = sum(z.price_effect);
+    top = `<div class="big3"><div class="card"><div class="k">Market value change</div><div class="v ${cls(vc)}">${B(vc)}</div></div>` +
+      `<div class="card"><div class="k">Money that came in</div><div class="v ${cls(mi)}">${B(mi)}</div><div class="s">net new shares bought</div></div>` +
+      `<div class="card"><div class="k">Price change</div><div class="v ${cls(pe)}">${B(pe)}</div><div class="s">value change minus money in</div></div></div>`;
+  }
+  $("z1box").innerHTML = `<div class="sub2">${esc(z.title)}, ${esc(label)}</div>${top}<div class="acc-grid"><div><div class="sub2">Created (net new units, minus buybacks or redemptions)</div>${hbars(iss, scale)}</div>` +
+    `<div><div class="sub2">Bought (net purchases, minus sales)</div>${hbars(hol, scale)}</div></div>` +
+    `<small class="note">${AS.inst === "stocks" ? "ETF shares count as stocks in the Fed's accounts: when households buy ETF shares, the ETF uses that money to buy the stocks inside it, which shows under Bought as ETFs. " : ""}Total created ${B(ti)} vs total bought ${B(tb)}: difference ${B(ti - tb) || "$0"}, which is the Fed's measurement gap. Source: Federal Reserve, Financial Accounts of the United States (Z.1), transactions not seasonally adjusted, latest data ${esc(z.quarters[n - 1])}. Published about 10 weeks after each quarter.</small>`;
+}
+function accTic() {
+  const T = (S.data.accounts || {}).tic, box = $("ticbox");
+  if (!T || T.error) { box.innerHTML = `<small class="note">Foreign flow data not available yet${T && T.error ? ": " + esc(T.error) : ""}.</small>`; return; }
+  const m = T.months, tot = T.totals["All foreigners"], s12 = a => a.reduce((x, y) => x + (y || 0), 0);
+  let h = `<h2>Foreigners and US securities: last 12 months (${m[0]} to ${m[m.length - 1]})</h2><table class="mini"><thead><tr><th class="n">Security</th><th>Money in<span class="sub">net buying</span></th><th>Price change<span class="sub">valuation</span></th><th>Holdings now</th><th>Latest month<span class="sub">net buying</span></th></tr></thead><tbody>`;
+  for (const [k, lab] of T.categories) { const c = tot[k]; h += `<tr><td class="n">${esc(lab)}</td><td class="${cls(s12(c.net))}">${B(s12(c.net))}</td><td class="${cls(s12(c.valchg))}">${B(s12(c.valchg))}</td><td>${BH(c.holdings)}</td><td class="${cls(c.net[c.net.length - 1])}">${B(c.net[c.net.length - 1])}</td></tr>`; }
+  h += "</tbody></table>";
+  const split = ["Foreign governments and central banks", "Foreign private investors"].filter(k => T.totals[k]);
+  if (split.length) h += '<div class="sub2">Who: all US long-term securities, 12 months</div><table class="mini"><tbody>' + split.map(k => { const c = T.totals[k].total; return `<tr><td class="n">${esc(k)}</td><td class="${cls(s12(c.net))}">${B(s12(c.net))} money in</td><td class="${cls(s12(c.valchg))}">${B(s12(c.valchg))} price</td><td>${BH(c.holdings)} held</td></tr>`; }).join("") + "</tbody></table>";
+  h += '<div class="sub2">By country (largest holders, plus Indonesia), 12 months</div><table class="mini"><thead><tr><th class="n">Country</th><th>Holdings</th><th>Money in, all</th><th>Treasuries</th><th>Stocks</th><th>Price change</th></tr></thead><tbody>' +
+    T.countries.map(c => `<tr><td class="n">${esc(c.country)}</td><td>${BH(c.holdings)}</td><td class="${cls(c.net12.total)}">${B(c.net12.total)}</td><td class="${cls(c.net12.treas)}">${B(c.net12.treas)}</td><td class="${cls(c.net12.eqty)}">${B(c.net12.eqty)}</td><td class="${cls(c.val12.total)}">${B(c.val12.total)}</td></tr>`).join("") + "</tbody></table>";
+  h += '<small class="note">Source: US Treasury, Treasury International Capital (TIC) table SLT 1, monthly, published about 6 weeks after each month. Countries are where the holder is recorded, so funds in the UK, Cayman Islands or Luxembourg often belong to investors elsewhere.</small>';
+  box.innerHTML = h;
+}
+function accCftc() {
+  const C = (S.data.accounts || {}).cftc, box = $("cftcbox");
+  if (!C || C.error || !C.length) { box.innerHTML = `<small class="note">Futures positions not available yet${C && C.error ? ": " + esc(C.error) : ""}.</small>`; return; }
+  box.innerHTML = `<h2>Futures: hedge funds and asset managers, net position (as of ${esc(C[0].date)})</h2><table class="mini"><thead><tr><th class="n">Market</th><th class="n">Who</th><th>Net contracts<span class="sub">long minus short</span></th><th>Net value</th><th>Change 1 week</th><th>Change 4 weeks</th></tr></thead><tbody>` +
+    C.map(r => `<tr><td class="n">${esc(r.market)}</td><td class="n">${esc(r.group)}</td><td class="${cls(r.net)}">${r.net.toLocaleString("en-US")}</td><td class="${cls(r.net_usd_b)}" title="${esc(r.usd_basis)}; ${esc(r.units)}">${B(r.net_usd_b)}</td><td class="${cls(r.chg1w_usd_b)}">${B(r.chg1w_usd_b)}</td><td class="${cls(r.chg4w_usd_b)}">${B(r.chg4w_usd_b)}</td></tr>`).join("") +
+    `</tbody></table><small class="note">Source: CFTC Commitments of Traders, weekly (positions on Tuesday, published Friday). Futures are bets with borrowed exposure, so a change here is positioning, not cash moving into the metal or currency itself. Net value = net contracts x contract size x latest price (10-year note at face value).</small>`;
+}
+
 fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(d => {
   S.data = d;
   const st = d.status || {}, pf = (st.prices || {}).failed || [];
   $("asof").textContent = `built ${d.built_utc.replace("T", " ")} UTC, data collected ${String(d.collected_utc || "?").replace("T", " ")} UTC` + (pf.length ? `, price download failed: ${pf.join(", ")}` : "");
-  buttons(); render(); heat(); sources();
+  buttons(); render(); heat(); sources(); accZ1(); accTic(); accCftc();
   window.addEventListener("resize", () => detail());
 }).catch(e => { $("asof").textContent = "could not load data.json: " + e; });
 </script>

@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-11-30T06:06Z",
+ "run_utc": "2026-11-30T07:32Z",
  "prices": {
   "ok": 40,
   "failed": []
@@ -15,5 +15,37 @@
  "treasury": {
   "ok": true,
   "last": "2026-10-31"
+ },
+ "z1": {
+  "ok": true,
+  "tables": [
+   "F2_t_tu",
+   "F3_2_t_tu",
+   "F51_1_s",
+   "F51_1_t_tu",
+   "F521_t_tu"
+  ],
+  "last_quarter": "2026:Q2"
+ },
+ "tic": {
+  "ok": true,
+  "rows": 9234,
+  "last_month": "2026-09"
+ },
+ "cftc": {
+  "ok": true,
+  "rows": 12804,
+  "last": "2026-11-17",
+  "missing_codes": [],
+  "markets": [
+   "043602 | 10-YEAR U.S. TREASURY NOTES - CHICAGO BOARD OF TRADE | '(CONTRACTS OF $100,000 FACE VALUE)'",
+   "067651 | CRUDE OIL, LIGHT SWEET - NEW YORK MERCANTILE EXCHANGE | (CONTRACTS OF 1,000 BARRELS)",
+   "084691 | SILVER - COMMODITY EXCHANGE INC. | (CONTRACTS OF 5,000 TROY OUNCES)",
+   "085692 | COPPER-GRADE #1 - COMMODITY EXCHANGE INC. | (CONTRACTS OF 25,000 POUNDS)",
+   "088691 | GOLD - COMMODITY EXCHANGE INC. | (CONTRACTS OF 100 TROY OUNCES)",
+   "097741 | JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE | '(CONTRACTS OF JPY 12,500,000)'",
+   "099741 | EURO FX - CHICAGO MERCANTILE EXCHANGE | '(CONTRACTS OF EUR 125,000)'",
+   "13874A | E-MINI S&P 500 STOCK INDEX - CHICAGO MERCANTILE EXCHANGE | '($50 X S&P 500 INDEX)'"
+  ]
  }
 }

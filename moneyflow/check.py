@@ -106,6 +106,50 @@ with tempfile.TemporaryDirectory() as tmp:
     ok("T-bills size = latest face value 7,381,670.6965 million", A["ust_bills"]["size_usd"], round(7381670.6965e6), tol=1e-12)
     ok("T-bills: no value change from face value", 0.0 if "value_change" not in A["ust_bills"] else 1.0, 0.0)
 
+print("5. Where the money went: Fed accounts identity, TIC parsing, futures value")
+import accounts  # noqa: E402
+df = pd.DataFrame({"A": [10.0, 20.0], "B": [3.0, np.nan], "C": [1.0, 2.0]}, index=["2026:Q1", "2026:Q2"])
+ok("group sum A + B - C, missing data counted as 0: 20 + 0 - 2 = 18", accounts._sum(df, ["A", "B", "-C"]).iloc[-1], 18.0)
+with tempfile.TemporaryDirectory() as tmp:
+    z = os.path.join(tmp, "z1"); os.makedirs(z)
+    groups = json.load(open(os.path.join(HERE, "z1_groups.json")))
+    g = groups["stocks"]
+    codes = sorted({c.lstrip("-") for grp in g["issuers"] + g["holders"] for c in grp["codes"]} | {g["total_flow_code"]})
+    rows = {c: [1000.0, 2000.0] for c in codes}
+    pd.DataFrame({"date": ["2026:Q1", "2026:Q2"], **{c + ".Q": v for c, v in rows.items()}}).to_csv(os.path.join(z, g["table"] + ".csv"), index=False)
+    pd.DataFrame({"date": ["2026:Q1", "2026:Q2"], g["level_code"] + ".Q": [100000.0, 110000.0]}).to_csv(os.path.join(z, g["level_table"] + ".csv"), index=False)
+    for k in [k for k in groups if not k.startswith("_") and k != "stocks"]:
+        groups.pop(k)
+    real = accounts.HERE
+    json.dump(groups, open(os.path.join(tmp, "z1_groups.json"), "w"))
+    accounts.HERE = tmp
+    try:
+        st = accounts.build_z1(tmp)["stocks"]
+    finally:
+        accounts.HERE = real
+    ok("stocks value change Q2 = 110,000 - 100,000 million = 10 billion", st["value_change"][-1], 10.0)
+    ok("stocks money in Q2 = total flow 2,000 million = 2 billion", st["money_in"][-1], 2.0)
+    ok("stocks price effect = 10 - 2 = 8 billion", st["price_effect"][-1], 8.0)
+    tic = ("Table 1\n\ncountry\tcountry_code\tdate\tfor_lt_total_pos\tfor_lt_total_net\tfor_lt_total_valchg\n"
+           "Grand Total\t99996\t2026-09\t1000\t50\t-20\nGrand Total\t99996\t2026-08\t970\t10\t5\n").encode()
+    real_get = accounts._get
+    accounts._get = lambda url, timeout=120: tic
+    try:
+        accounts.collect_tic(tmp, {})
+    finally:
+        accounts._get = real_get
+    t = pd.read_csv(os.path.join(tmp, "tic.csv"))
+    ok("TIC: 2 rows parsed", len(t), 2)
+    ok("TIC: Sep 2026 net buying = 50", float(t[t["date"] == "2026-09"]["for_lt_total_net"].iloc[0]), 50.0)
+    pd.DataFrame({"date": ["2026-11-10", "2026-11-17"], "code": ["088691"] * 2, "market": ["GOLD"] * 2, "units": ["100 oz"] * 2,
+                  "oi": [1000, 1000], "group": ["Hedge funds (managed money)"] * 2, "long": [600, 700], "short": [100, 100]}
+                 ).to_csv(os.path.join(tmp, "cftc.csv"), index=False)
+    c = accounts.build_cftc(tmp, lambda sym, d: 4000.0)
+    gold = [r for r in c if r["market"].startswith("Gold")][0]
+    ok("futures net = 700 - 100 = 600 contracts", gold["net"], 600)
+    ok("futures value = 600 x 100 oz x $4,000 = $0.24 billion", gold["net_usd_b"], 0.24)
+    ok("futures 1-week change = +100 contracts = $0.04 billion", gold["chg1w_usd_b"], 0.04)
+
 if fails:
     print(f"\n{len(fails)} check(s) FAILED: {fails}")
     sys.exit(1)

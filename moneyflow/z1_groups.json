@@ -1,0 +1,553 @@
+{
+ "_note": "Sector groups for the Fed Financial Accounts (Z.1) section. Each group lists Z.1 series codes (FU = transactions, not seasonally adjusted, millions of USD per quarter); a leading minus subtracts that series. Codes and descriptions were read from the Z.1 data dictionary of the 2026 Q2 release. issuers = who created new units (new money needed); holders = who bought them. For every table, issuers total = holders total, except a statistical discrepancy. Only FU (transaction) codes are used: the Fed table F.206 also prints a level (FL463034005, interval funds) on a transaction line, and adding it broke the identity by about $12.6 billion in 2026 Q2, so it is left out.",
+ "stocks": {
+  "table": "F51_1_t_tu",
+  "title": "US and foreign company stocks held in the US (corporate equities, Fed table F.224)",
+  "issuers": [
+   {
+    "label": "US companies: new shares minus buybacks",
+    "codes": [
+     "FU103164105"
+    ],
+    "desc": [
+     "Nonfinancial corporate business; corporate equities; liability"
+    ]
+   },
+   {
+    "label": "ETF shares created",
+    "codes": [
+     "FU564090005"
+    ],
+    "desc": [
+     "Exchange-traded funds; total financial assets"
+    ]
+   },
+   {
+    "label": "Other US financial firms",
+    "codes": [
+     "FU793164105",
+     "-FU564090005"
+    ],
+    "desc": [
+     "Domestic financial sectors; corporate equities; liability",
+     "Exchange-traded funds; total financial assets"
+    ]
+   },
+   {
+    "label": "Foreign companies (stocks held by US investors)",
+    "codes": [
+     "FU263164105"
+    ],
+    "desc": [
+     "Rest of the world; foreign corporate equities excluding foreign investment fund shares; liability"
+    ]
+   }
+  ],
+  "holders": [
+   {
+    "label": "Households",
+    "codes": [
+     "FU153064105"
+    ],
+    "desc": [
+     "Households and nonprofit organizations; corporate equities; asset"
+    ]
+   },
+   {
+    "label": "Foreigners (rest of the world)",
+    "codes": [
+     "FU263064105"
+    ],
+    "desc": [
+     "Rest of the world; U.S. corporate equities; asset"
+    ]
+   },
+   {
+    "label": "ETFs",
+    "codes": [
+     "FU563064100"
+    ],
+    "desc": [
+     "Exchange-traded funds; corporate equities; asset"
+    ]
+   },
+   {
+    "label": "Mutual funds",
+    "codes": [
+     "FU653064100"
+    ],
+    "desc": [
+     "Mutual funds; corporate equities; asset"
+    ]
+   },
+   {
+    "label": "Pension funds",
+    "codes": [
+     "FU573064105",
+     "FU343064105",
+     "FU223064145"
+    ],
+    "desc": [
+     "Private pension funds, including 403(b) plans; corporate equities; asset",
+     "Federal government pension funds; corporate equities; asset",
+     "State and local government employee defined benefit pension funds; corporate equities; asset"
+    ]
+   },
+   {
+    "label": "Insurance companies",
+    "codes": [
+     "FU513064105",
+     "FU543064105"
+    ],
+    "desc": [
+     "Property-casualty insurance companies; corporate equities, including those held by U.S. residual market reinsurers; asset",
+     "Life insurance companies; corporate equities; asset"
+    ]
+   },
+   {
+    "label": "Companies (nonfinancial)",
+    "codes": [
+     "FU103064103"
+    ],
+    "desc": [
+     "Nonfinancial corporate business; corporate equities; asset"
+    ]
+   },
+   {
+    "label": "Hedge funds",
+    "codes": [
+     "FU623064105"
+    ],
+    "desc": [
+     "Hedge funds (domestic); corporate equities net of short sales; asset"
+    ]
+   },
+   {
+    "label": "Brokers and dealers",
+    "codes": [
+     "FU663064105"
+    ],
+    "desc": [
+     "Security brokers and dealers; corporate equities (net); asset"
+    ]
+   },
+   {
+    "label": "Banks",
+    "codes": [
+     "FU763064103",
+     "FU753064103"
+    ],
+    "desc": [
+     "U.S.-chartered depository institutions; corporate equities, excluding Federal Reserve stock and equity in GSEs; asset",
+     "Foreign banking offices in the U.S.; corporate equities; asset"
+    ]
+   },
+   {
+    "label": "Governments and the Fed",
+    "codes": [
+     "FU313064105",
+     "FU213064103",
+     "FU713064103"
+    ],
+    "desc": [
+     "Federal government; corporate equities; asset",
+     "State and local governments; corporate equities; asset",
+     "Central bank; corporate equities; asset"
+    ]
+   },
+   {
+    "label": "Other funds",
+    "codes": [
+     "FU553064103",
+     "FU453064103",
+     "FU463064105",
+     "FU443064100",
+     "FU503064105"
+    ],
+    "desc": [
+     "Closed-end funds; corporate equities; asset",
+     "Business development companies; corporate equities; asset",
+     "Interval funds and tender offer funds; corporate equities; asset",
+     "Private debt funds; corporate equities; asset",
+     "Other financial business; corporate equities; asset"
+    ]
+   }
+  ],
+  "level_table": "F51_1_s",
+  "level_code": "LM893064105",
+  "total_flow_code": "FU893064105"
+ },
+ "treasuries": {
+  "table": "F3_2_t_tu",
+  "title": "US Treasury securities (Fed table F.210)",
+  "issuers": [
+   {
+    "label": "US government: new marketable Treasuries",
+    "codes": [
+     "FU313161105"
+    ],
+    "desc": [
+     "Federal government; total marketable Treasury securities; liability"
+    ]
+   }
+  ],
+  "holders": [
+   {
+    "label": "Households",
+    "codes": [
+     "FU153061105"
+    ],
+    "desc": [
+     "Households and nonprofit organizations; Treasury securities; asset"
+    ]
+   },
+   {
+    "label": "Foreigners (rest of the world)",
+    "codes": [
+     "FU263061105"
+    ],
+    "desc": [
+     "Rest of the world; Treasury securities; asset"
+    ]
+   },
+   {
+    "label": "Federal Reserve",
+    "codes": [
+     "FU713061103"
+    ],
+    "desc": [
+     "Central bank; total Treasury securities; asset"
+    ]
+   },
+   {
+    "label": "Money market funds",
+    "codes": [
+     "FU633061105"
+    ],
+    "desc": [
+     "Money market funds; Treasury securities; asset"
+    ]
+   },
+   {
+    "label": "Banks and credit unions",
+    "codes": [
+     "FU763061100",
+     "FU753061103",
+     "FU743061103",
+     "FU473061105"
+    ],
+    "desc": [
+     "U.S.-chartered depository institutions; Treasury securities; asset",
+     "Foreign banking offices in the U.S.; Treasury securities; asset",
+     "Banks in U.S.-affiliated areas; Treasury securities; asset",
+     "Credit unions; Treasury securities; asset"
+    ]
+   },
+   {
+    "label": "Mutual funds",
+    "codes": [
+     "FU653061105"
+    ],
+    "desc": [
+     "Mutual funds; Treasury securities; asset (market value)"
+    ]
+   },
+   {
+    "label": "ETFs",
+    "codes": [
+     "FU563061103"
+    ],
+    "desc": [
+     "Exchange-traded funds; Treasury securities; asset"
+    ]
+   },
+   {
+    "label": "Pension funds",
+    "codes": [
+     "FU573061105",
+     "FU343061105",
+     "FU223061143"
+    ],
+    "desc": [
+     "Private pension funds; Treasury securities; asset",
+     "Federal government pension funds; Treasury securities; asset",
+     "State and local government employee defined benefit pension funds; Treasury securities; asset"
+    ]
+   },
+   {
+    "label": "Insurance companies",
+    "codes": [
+     "FU513061105",
+     "FU543061105"
+    ],
+    "desc": [
+     "Property-casualty insurance companies; Treasury securities, including those held by U.S. residual market reinsurers; asset",
+     "Life insurance companies; Treasury securities; asset"
+    ]
+   },
+   {
+    "label": "State and local governments",
+    "codes": [
+     "FU213061103"
+    ],
+    "desc": [
+     "State and local governments; Treasury securities, excluding SLGS; asset"
+    ]
+   },
+   {
+    "label": "Hedge funds",
+    "codes": [
+     "FU623061103"
+    ],
+    "desc": [
+     "Hedge funds (domestic); Treasury securities net of short sales; asset (market value)"
+    ]
+   },
+   {
+    "label": "Brokers and dealers",
+    "codes": [
+     "FU663061105"
+    ],
+    "desc": [
+     "Security brokers and dealers; Treasury securities (net); asset"
+    ]
+   },
+   {
+    "label": "Companies (nonfinancial)",
+    "codes": [
+     "FU103061103",
+     "FU113061003"
+    ],
+    "desc": [
+     "Nonfinancial corporate business; Treasury securities; asset",
+     "Nonfinancial noncorporate business; total U.S. government securities; asset"
+    ]
+   },
+   {
+    "label": "Other",
+    "codes": [
+     "FU553061103",
+     "FU403061105",
+     "FU673061103",
+     "FU733061103",
+     "FU503061123"
+    ],
+    "desc": [
+     "Closed-end funds; Treasury securities; asset",
+     "Government-sponsored enterprises; Treasury securities; asset",
+     "Issuers of asset-backed securities; Treasury securities; asset",
+     "Holding companies; Treasury securities; asset",
+     "Other financial business; Treasury securities held by central clearing counterparties; asset"
+    ]
+   }
+  ]
+ },
+ "mmf": {
+  "table": "F521_t_tu",
+  "title": "Money market fund shares, the main 'cash' fund (Fed table F.206)",
+  "issuers": [
+   {
+    "label": "Money market funds: new shares",
+    "codes": [
+     "FU634090005"
+    ],
+    "desc": [
+     "Money market funds; total financial assets"
+    ]
+   }
+  ],
+  "holders": [
+   {
+    "label": "Households",
+    "codes": [
+     "FU153034005"
+    ],
+    "desc": [
+     "Households and nonprofit organizations; money market fund shares; asset"
+    ]
+   },
+   {
+    "label": "Companies",
+    "codes": [
+     "FU103034000",
+     "FU113034003"
+    ],
+    "desc": [
+     "Nonfinancial corporate business; money market fund shares; asset",
+     "Nonfinancial noncorporate business; money market fund shares; asset"
+    ]
+   },
+   {
+    "label": "Foreigners (rest of the world)",
+    "codes": [
+     "FU263034003"
+    ],
+    "desc": [
+     "Rest of the world; U.S. money market fund shares; asset"
+    ]
+   },
+   {
+    "label": "Other funds (mutual, ETF, hedge, private debt)",
+    "codes": [
+     "FU653034003",
+     "FU563034003",
+     "FU623034003",
+     "FU443034003"
+    ],
+    "desc": [
+     "Mutual funds; money market fund shares; asset",
+     "Exchange-traded funds; money market fund shares; asset",
+     "Hedge funds (domestic); money market fund shares; assets",
+     "Private debt funds; money market fund shares; asset"
+    ]
+   },
+   {
+    "label": "Other financial firms",
+    "codes": [
+     "FU503034005"
+    ],
+    "desc": [
+     "Other financial business; money market fund shares; asset"
+    ]
+   },
+   {
+    "label": "Pension funds",
+    "codes": [
+     "FU573034005",
+     "FU223034005"
+    ],
+    "desc": [
+     "Private pension funds; money market fund shares; asset",
+     "State and local government employee pension funds; money market fund shares; asset"
+    ]
+   },
+   {
+    "label": "Insurance companies",
+    "codes": [
+     "FU513034005",
+     "FU543034005"
+    ],
+    "desc": [
+     "Property-casualty insurance companies; money market fund shares, including those held by U.S. residual market reinsurers; asset",
+     "Life insurance companies; money market fund shares; asset"
+    ]
+   },
+   {
+    "label": "State and local governments",
+    "codes": [
+     "FU213034003"
+    ],
+    "desc": [
+     "State and local governments; money market fund shares; asset"
+    ]
+   }
+  ]
+ },
+ "deposits": {
+  "table": "F2_t_tu",
+  "title": "Bank deposits and currency (Fed table F.201)",
+  "issuers": [
+   {
+    "label": "US banks and credit unions",
+    "codes": [
+     "FU704100005"
+    ],
+    "desc": [
+     "Private depository institutions; total currency and deposits; liability"
+    ]
+   },
+   {
+    "label": "Federal Reserve (currency and bank reserves)",
+    "codes": [
+     "FU714100005"
+    ],
+    "desc": [
+     "Central bank; total currency and deposits; liability"
+    ]
+   },
+   {
+    "label": "Foreign banks (deposits held abroad)",
+    "codes": [
+     "FU264100005"
+    ],
+    "desc": [
+     "Rest of the world; total currency and deposits; liability "
+    ]
+   },
+   {
+    "label": "Federal government",
+    "codes": [
+     "FU314100005"
+    ],
+    "desc": [
+     "Federal government; total currency and deposits; liability"
+    ]
+   }
+  ],
+  "holders": [
+   {
+    "label": "Households",
+    "codes": [
+     "FU154000005"
+    ],
+    "desc": [
+     "Households and nonprofit organizations; total currency and deposits; asset"
+    ]
+   },
+   {
+    "label": "Companies",
+    "codes": [
+     "FU144000005"
+    ],
+    "desc": [
+     "Nonfinancial business; total currency and deposits; asset"
+    ]
+   },
+   {
+    "label": "Federal government",
+    "codes": [
+     "FU314000005"
+    ],
+    "desc": [
+     "Federal government; total currency and deposits; asset"
+    ]
+   },
+   {
+    "label": "State and local governments",
+    "codes": [
+     "FU214000005"
+    ],
+    "desc": [
+     "State and local governments; total currency and deposits; asset"
+    ]
+   },
+   {
+    "label": "Financial firms",
+    "codes": [
+     "FU794000005"
+    ],
+    "desc": [
+     "Domestic financial sectors; total currency and deposits; asset "
+    ]
+   },
+   {
+    "label": "Foreigners (rest of the world)",
+    "codes": [
+     "FU264000005"
+    ],
+    "desc": [
+     "Rest of the world; total currency and deposits; asset"
+    ]
+   },
+   {
+    "label": "Statistical discrepancy",
+    "codes": [
+     "FU904000005"
+    ],
+    "desc": [
+     "Instrument discrepancies; total currency and deposits; asset"
+    ]
+   }
+  ]
+ }
+}
