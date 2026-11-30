@@ -44,4 +44,5 @@ jobs:
 
       - name: Save to repository
         if: always()
-        run: bash collector/save_push.sh "moneyflow: $(date -u +%Y-%m-%dT%H:%MZ)" data/moneyflow
+        run: |
+          bash collector/save_push.sh "moneyflow: $(date -u +%Y-%m-%dT%H:%MZ)" data/moneyflow
