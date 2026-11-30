@@ -36,7 +36,7 @@ jobs:
       - name: Probe issuer ETF files (temporary)
         if: github.ref_name == 'moneyflow-probe'
         continue-on-error: true
-        run: python moneyflow/probe2.py && cat moneyflow/probe2.json
+        run: python moneyflow/probe2.py
 
       - name: Check formulas on synthetic data (stops here if any formula is wrong)
         run: python moneyflow/check.py
@@ -50,4 +50,4 @@ jobs:
       - name: Save to repository
         if: always()
         run: |
-          bash collector/save_push.sh "moneyflow: $(date -u +%Y-%m-%dT%H:%MZ)" data/moneyflow moneyflow/probe2.json
+          bash collector/save_push.sh "moneyflow: $(date -u +%Y-%m-%dT%H:%MZ)" data/moneyflow moneyflow/probe_files
