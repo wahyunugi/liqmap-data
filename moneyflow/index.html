@@ -107,7 +107,7 @@ small.note{color:var(--muted);font-size:.76rem}
       </tr></thead>
       <tbody id="rows"></tbody>
     </table>
-    <small class="note">Click a row for its chart. <span class="star">*</span> = fund flow history is shorter than the period (it sums only the days collected so far). Value change rows overlap (Nasdaq 100 is inside S&amp;P 500; Emerging Markets contains China, India and Indonesia), so do not add them together.</small>
+    <small class="note">Click a row for its chart. Hover a fund flow number to see which fund it comes from. <span class="star">*</span> = fund flow history is shorter than the period. Value change rows overlap (Nasdaq 100 is inside S&amp;P 500; Emerging Markets contains China, India and Indonesia), so do not add them together.</small>
   </div>
 
   <div class="panel" id="detail" hidden></div>
@@ -124,12 +124,13 @@ small.note{color:var(--muted);font-size:.76rem}
     <ol>
       <li><b>Value change</b> (USD): how much the total market value of the asset rose or fell. Size x price change. This is mostly price, not new money: a market can gain $1T in value with very little cash going in.</li>
       <li><b>Buy/sell pressure</b>: Chaikin Money Flow over 20 trading days (CMF20) on the proxy ETF's daily candles. Each day's volume counts as buying if the close is near the high and as selling if it is near the low. Above 0 = closes near the highs on heavy volume. It is a volume and price pattern, not a count of money.</li>
-      <li><b>Fund flow</b> (USD): real money that entered or left funds. Spot Bitcoin and Ether ETFs (all issuers, Farside Investors), net new stablecoins (DefiLlama), and for other assets one proxy ETF: change in shares outstanding x NAV. This is the closest to true money flow, but it covers only that fund, not the whole market.</li>
+      <li><b>Fund flow</b> (USD): real money that entered or left funds. Spot Bitcoin and Ether ETFs (all US issuers, Farside Investors), net new stablecoins (DefiLlama), and for 10 other assets one State Street SPDR ETF: daily change in shares outstanding x NAV, from the issuer's own file. This is the closest to true money flow, but outside crypto it covers one fund, not the whole market.</li>
     </ol>
     <p><b>Signals</b> are three dots: price direction in the period, CMF20 above or below 0, and fund flow sign. Three green = all agree money is coming in. Mixed dots are common and mean the picture is not clear.</p>
     <p class="warn">Limits to keep in mind:</p>
     <ul>
-      <li>ETF fund flows from Yahoo snapshots started on the first collection day (<span id="snapstart">?</span>). Before that there is no flow history for those ETFs. Yahoo may update shares outstanding late; the share of snapshots that did not change from the previous one is shown in each asset's chart, as a check.</li>
+      <li>Only State Street publishes daily ETF share counts free in a file, so fund flow outside crypto comes from one SPDR fund per asset (for example SPY for the S&amp;P 500, GXC for Hong Kong/China, SPTL for long Treasuries). Other big funds (iShares, Vanguard, Invesco) are not included. Assets with no SPDR fund show "n/a".</li>
+      <li>The issuer counts shares created or redeemed on a day; some of that money arrives a day earlier or later than the price move.</li>
       <li>Sizes based on one dated figure (an anchor) are moved with the index price since that date. They ignore new listings, buybacks and index changes after that date, so they drift over months. Update the figure in <code>moneyflow/assets.json</code> about every quarter.</li>
       <li>Currencies, oil, copper, corporate bonds, REITs and the Euro Stoxx 50 have no defensible free size figure, so they show no value change. US Treasuries show face value outstanding as size (monthly, US Treasury), but no value change, because their market value is not published free.</li>
       <li>A daily candle whose close is outside its own high-low range is treated as a bad tick and left out.</li>
@@ -219,7 +220,7 @@ function render() {
       const st = periodStart(a.flow_as_of, P);
       const short = st && a.flow_since > st;
       ffHtml = `<span class="${cls(ff)}" title="${esc(a.flow_source)}; data from ${a.flow_since} to ${a.flow_as_of}">${USD(ff) || "$0"}</span>${short ? '<span class="star">*</span>' : ""}`;
-    } else if (a.flow_source) ffHtml = `<span class="na" title="${esc(a.flow_source)}">collecting</span>`;
+    } else if (a.flow_source) ffHtml = `<span class="na" title="${esc(a.flow_source)}">pending</span>`;
     const sig = [px, a.cmf, ff];
     const dots = `<span class="dots">${sig.map(v => `<b class="${v == null ? "" : v > 0 ? "p" : v < 0 ? "m" : ""}"></b>`).join("")}</span>`;
     const np = sig.filter(v => v != null && v > 0).length, nm = sig.filter(v => v != null && v < 0).length, nk = sig.filter(v => v != null).length;
@@ -272,7 +273,7 @@ function detail() {
   const ticks = 6;
   for (let k = 0; k <= ticks; k++) { const t = d0 + (d1 - d0) * k / ticks, ds = new Date(t).toISOString().slice(0, 7); svg += `<text x="${X(t)}" y="${H - 4}" fill="#8a92a2" font-size="10" text-anchor="middle" font-family="JetBrains Mono">${ds}</text>`; }
   svg += "</svg>";
-  const stale = a.flow_stale_share != null ? ` Snapshots unchanged from the previous one: ${(a.flow_stale_share * 100).toFixed(0)}%.` : "";
+  const stale = "";
   box.innerHTML = `<div class="head"><b>${esc(a.name)}</b><span class="asof">price ${a.price_symbol ? (a.ccy === "USD" ? "" : "in USD, ") + esc(a.price_symbol) : "= stablecoin supply"}, as of ${a.as_of}</span></div>` +
     `<div class="lg"><span><i style="background:#e6e9ef"></i>${a.price_symbol ? "price (USD)" : "supply (USD)"}</span><span><i style="background:#2fb380"></i>fund flow per day</span><span><i style="background:#3987e5"></i>CMF20${a.cmf_source ? " on " + esc(a.cmf_source) : ""}</span></div>` +
     svg + `<small class="note">${esc(a.size_note || "No size figure for this asset.")} ${esc(a.flow_source || "")}.${stale} ${esc((a.notes || []).join(". "))}</small>`;
@@ -294,8 +295,6 @@ function heat() {
 function sources() {
   $("src").innerHTML = S.data.assets.map(a => `<tr><td>${esc(a.name)}</td><td>${esc(a.price_symbol ? "Yahoo Finance " + a.price_symbol : "DefiLlama")}</td>` +
     `<td>${esc(a.size_note || "none")}</td><td>${esc(a.cmf_source ? "CMF20 on " + a.cmf_source : "none (no volume)")}</td><td>${esc(a.flow_source || "none")}</td></tr>`).join("");
-  const snaps = S.data.assets.filter(a => a.flow_source && a.flow_source.includes("snapshots") && a.flow_since).map(a => a.flow_since).sort();
-  $("snapstart").textContent = snaps.length ? snaps[0] : "not started";
 }
 
 fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(d => {

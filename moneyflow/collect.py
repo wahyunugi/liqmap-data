@@ -8,9 +8,11 @@ What it downloads (all free, no API key):
      every proxy ETF and every currency used for conversion. First run: 5 years. Later runs: last 3 months.
      -> data/moneyflow/prices/<symbol>.csv   (+ "partial" flag in data/moneyflow/meta.json when the
         latest candle is a trading day that has not closed yet)
-  2. ETF snapshot from Yahoo Finance (via yfinance): shares outstanding, total assets, NAV, for each proxy ETF.
-     Yahoo gives only today's value, no history, so the history starts on the first run and grows every run.
-     -> data/moneyflow/etf_snapshots.csv
+  2. Daily NAV and shares outstanding of each 'flow_etf' (State Street SPDR ETFs), from the issuer's own
+     history file on ssga.com (full history since the fund started, re-downloaded every run).
+     -> data/moneyflow/etf/<TICKER>.csv   (+ fund name and coverage in data/moneyflow/etf_meta.json)
+     Yahoo Finance's ETF share counts were tested on 30 Nov 2026 and rejected: they were months old
+     (SPY 917.8 million shares on Yahoo vs 1,066.7 million in the issuer file for 27 Nov 2026).
   3. Bitcoin and Ethereum market cap, daily, from CoinGecko (last 365 days each run).
      -> data/moneyflow/crypto_caps.csv
   4. US Treasury marketable bills and bonds outstanding, monthly, from the US Treasury Fiscal Data API.
@@ -133,32 +135,57 @@ def fetch_prices(syms, status):
     return fails
 
 
-def fetch_etf_snapshots(cfg, status):
-    import yfinance as yf
-    tickers = sorted({a["proxy"] for a in cfg["assets"] if a.get("proxy")})
-    path = os.path.join(OUT, "etf_snapshots.csv")
-    key = "key"
-    rows = read_rows(path, key)
-    day = NOW.strftime("%Y-%m-%d")
-    got, fails = 0, []
+SSGA = "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/navhist-us-en-{t}.xlsx"
+
+
+def parse_navhist(raw):
+    """State Street 'navhist' xlsx: a few title rows, then Date | NAV | Shares Outstanding | Total Net Assets."""
+    import io
+    import pandas as pd
+    df = pd.read_excel(io.BytesIO(raw), header=None, engine="openpyxl")
+    name = str(df.iloc[0, 1]) if df.shape[1] > 1 else ""
+    hdr = df.index[df.iloc[:, 0].astype(str).str.strip() == "Date"][0]
+    body = df.iloc[hdr + 1:, :4]
+    body.columns = ["date", "nav", "shares", "tna"]
+    body = body.assign(date=pd.to_datetime(body["date"], format="%d-%b-%Y", errors="coerce"))
+    for c in ["nav", "shares", "tna"]:
+        body[c] = pd.to_numeric(body[c], errors="coerce")
+    body = body.dropna(subset=["date", "nav", "shares"])
+    return name, body
+
+
+def fetch_issuer_etfs(cfg, status):
+    """Daily NAV and shares outstanding for each 'flow_etf', from the issuer's own history file."""
+    edir = os.path.join(OUT, "etf")
+    os.makedirs(edir, exist_ok=True)
+    meta_path = os.path.join(OUT, "etf_meta.json")
+    meta = json.load(open(meta_path)) if os.path.exists(meta_path) else {}
+    tickers = sorted({a["flow_etf"] for a in cfg["assets"] if a.get("flow_etf")})
+    fails = []
     for t in tickers:
         try:
-            info = yf.Ticker(t).info
-            shares, aum, nav = info.get("sharesOutstanding"), info.get("totalAssets"), info.get("navPrice")
-            price = info.get("regularMarketPrice")
-            if not (shares or aum):
-                raise ValueError("no shares or total assets in Yahoo info")
-            k = f"{day}|{t}"
-            rows[k] = {"key": k, "snap_date": day, "snap_utc": NOW.strftime("%Y-%m-%dT%H:%MZ"), "ticker": t,
-                       "shares": shares or "", "aum": aum or "", "nav": nav or "", "price": price or ""}
-            got += 1
+            req = urllib.request.Request(SSGA.format(t=t.lower()), headers=UA)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                raw = r.read()
+            name, body = parse_navhist(raw)
+            if len(body) < 20:
+                raise ValueError(f"only {len(body)} rows in issuer file")
+            path = os.path.join(edir, t + ".csv")
+            rows = read_rows(path, "date")
+            for _, b in body.iterrows():
+                d = b["date"].strftime("%Y-%m-%d")
+                rows[d] = {"date": d, "nav": b["nav"], "shares": int(b["shares"]),
+                           "tna": "" if b["tna"] != b["tna"] else round(b["tna"], 2)}
+            write_rows(path, rows, ["date", "nav", "shares", "tna"], "date")
+            meta[t] = {"fund_name": name, "source": SSGA.format(t=t.lower()), "rows": len(rows),
+                       "first": min(rows), "last": max(rows), "fetched_utc": NOW.strftime("%Y-%m-%dT%H:%MZ")}
+            print(f"  {t:5s} {len(rows)} days {min(rows)} to {max(rows)}  ({name})")
         except Exception as e:
             fails.append(t)
-            print(f"  ETF {t} FAILED {e!r}"[:200])
-        time.sleep(0.7)
-    write_rows(path, rows, ["key", "snap_date", "snap_utc", "ticker", "shares", "aum", "nav", "price"], key)
-    status["etf_snapshots"] = {"ok": got, "failed": fails}
-    print(f"  ETF snapshots: {got} ok, {len(fails)} failed")
+            print(f"  {t:5s} FAILED {e!r}"[:200])
+        time.sleep(1)
+    json.dump(meta, open(meta_path, "w"), indent=1, sort_keys=True)
+    status["issuer_etfs"] = {"ok": len(tickers) - len(fails), "failed": fails}
 
 
 def fetch_crypto_caps(cfg, status):
@@ -200,7 +227,7 @@ def main():
     syms = symbols(cfg)
     print(f"prices ({len(syms)} symbols)")
     fails = fetch_prices(syms, status)
-    for name, fn in [("etf_snapshots", lambda: fetch_etf_snapshots(cfg, status)),
+    for name, fn in [("issuer_etfs", lambda: fetch_issuer_etfs(cfg, status)),
                      ("crypto_caps", lambda: fetch_crypto_caps(cfg, status)),
                      ("treasury", lambda: fetch_treasury(status))]:
         print(name)

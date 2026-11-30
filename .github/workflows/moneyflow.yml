@@ -31,17 +31,12 @@ jobs:
           python-version: "3.12"
 
       - name: Install
-        run: pip install --quiet -r requirements.txt yfinance==1.8.0
-
-      - name: Probe issuer ETF files (temporary)
-        if: github.ref_name == 'moneyflow-probe'
-        continue-on-error: true
-        run: python moneyflow/probe2.py
+        run: pip install --quiet -r requirements.txt openpyxl==3.1.5
 
       - name: Check formulas on synthetic data (stops here if any formula is wrong)
         run: python moneyflow/check.py
 
-      - name: Download data (Yahoo Finance, CoinGecko, US Treasury)
+      - name: Download data (Yahoo Finance, State Street, CoinGecko, US Treasury)
         run: python moneyflow/collect.py
 
       - name: Build page once as a test (the published copy is built by the "site" workflow)
@@ -50,4 +45,4 @@ jobs:
       - name: Save to repository
         if: always()
         run: |
-          bash collector/save_push.sh "moneyflow: $(date -u +%Y-%m-%dT%H:%MZ)" data/moneyflow moneyflow/probe_files
+          bash collector/save_push.sh "moneyflow: $(date -u +%Y-%m-%dT%H:%MZ)" data/moneyflow

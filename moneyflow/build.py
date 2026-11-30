@@ -11,8 +11,8 @@ Three measures per asset (see moneyflow/README.md for the full method and limits
      assets.json with its source (an "anchor"), moved with the price since that date.
   2. Buy/sell pressure: Chaikin Money Flow over 20 trading days (CMF20) on the proxy ETF's daily candles.
   3. Fund flow (USD): money that entered or left funds: spot BTC/ETH ETFs (Farside), stablecoin supply change
-     (DefiLlama), and for other assets the proxy ETF's change in shares outstanding x NAV (Yahoo snapshots,
-     history starts on the first collection day).
+     (DefiLlama), and for other assets one State Street SPDR ETF's daily change in shares outstanding x NAV,
+     from the issuer's own history file (ssga.com).
 """
 import json, os, shutil, sys
 from datetime import datetime, timezone
@@ -123,31 +123,18 @@ def cmf(c, n=20):
     return (mfv.rolling(n).sum() / v.replace(0, np.nan))
 
 
-def etf_flows(snap):
-    """Daily implied creation/redemption flow (USD) per ETF from successive snapshots.
-    With shares outstanding: (shares_t - shares_prev) x NAV_t.
-    Without shares: AUM_t - AUM_prev x NAV_t / NAV_prev (AUM change not explained by price).
-    Also returns how many snapshots were identical to the previous one (possible stale source)."""
-    res = {}
-    for t, g in snap.groupby("ticker"):
-        g = g.sort_values("snap_date").drop_duplicates("snap_date", keep="last").set_index("snap_date")
-        flows, stale = {}, 0
-        prev = None
-        for d, r in g.iterrows():
-            if prev is not None:
-                f = np.nan
-                if pd.notna(r["shares"]) and pd.notna(prev["shares"]) and pd.notna(r["nav"]):
-                    f = (r["shares"] - prev["shares"]) * r["nav"]
-                    stale += int(r["shares"] == prev["shares"])
-                elif pd.notna(r["aum"]) and pd.notna(prev["aum"]) and pd.notna(r["nav"]) and pd.notna(prev["nav"]) and prev["nav"]:
-                    f = r["aum"] - prev["aum"] * r["nav"] / prev["nav"]
-                    stale += int(r["aum"] == prev["aum"])
-                flows[d] = f
-            prev = r
-        s = pd.Series(flows, dtype=float)
-        s.index = pd.to_datetime(s.index)
-        res[t] = (s, stale, len(g))
-    return res
+def issuer_flows(df):
+    """Daily creation/redemption flow (USD) of one ETF from the issuer's daily file:
+    flow_t = (shares_t - shares_prev) x NAV_t. The first day has no flow.
+    Also returns the share of days where shares x NAV differs from total net assets by more than 0.5%
+    (a consistency check on the issuer file)."""
+    df = df.sort_values("date").drop_duplicates("date", keep="last").set_index("date")
+    flow = (df["shares"].diff() * df["nav"]).dropna()
+    bad = np.nan
+    if "tna" in df and df["tna"].notna().any():
+        t = df.dropna(subset=["tna"])
+        bad = float(((t["shares"] * t["nav"] / t["tna"] - 1).abs() > 0.005).mean())
+    return flow, bad
 
 
 def to_usd(local, ccy, cfg, meta, data_dir=DATA):
@@ -178,8 +165,8 @@ def build(data_dir=DATA, out=OUT, root=ROOT):
     meta = json.load(open(os.path.join(data_dir, "meta.json"))) if os.path.exists(os.path.join(data_dir, "meta.json")) else {}
     status = json.load(open(os.path.join(data_dir, "status.json"))) if os.path.exists(os.path.join(data_dir, "status.json")) else {}
 
-    snap_path = os.path.join(data_dir, "etf_snapshots.csv")
-    snaps = etf_flows(pd.read_csv(snap_path)) if os.path.exists(snap_path) else {}
+    etf_meta_p = os.path.join(data_dir, "etf_meta.json")
+    etf_meta = json.load(open(etf_meta_p)) if os.path.exists(etf_meta_p) else {}
     caps_path = os.path.join(data_dir, "crypto_caps.csv")
     caps = pd.read_csv(caps_path, parse_dates=["date"]).set_index("date").sort_index() if os.path.exists(caps_path) else None
     tre_path = os.path.join(data_dir, "treasury.csv")
@@ -277,11 +264,15 @@ def build(data_dir=DATA, out=OUT, root=ROOT):
         elif fspec == "stablecoins" and stab is not None:
             flow = stab.astype(float).diff().dropna()
             flow_src = "Net new USD stablecoin supply (DefiLlama)"
-        elif a.get("proxy") and a["proxy"] in snaps:
-            flow, stale, n = snaps[a["proxy"]]
-            flow_src = f"{a['proxy']} ETF: change in shares outstanding x NAV (Yahoo Finance snapshots, {n} so far)"
-            if n > 1:
-                row["flow_stale_share"] = round(stale / (n - 1), 3)
+        elif a.get("flow_etf"):
+            p = os.path.join(data_dir, "etf", a["flow_etf"] + ".csv")
+            if os.path.exists(p):
+                flow, bad = issuer_flows(pd.read_csv(p, parse_dates=["date"]))
+                nm = etf_meta.get(a["flow_etf"], {}).get("fund_name", a["flow_etf"])
+                flow_src = (f"{a['flow_etf']} ({nm}): daily change in shares outstanding x NAV, from the issuer's "
+                            f"file on ssga.com")
+                if np.isfinite(bad) and bad > 0.01:
+                    row["notes"].append(f"issuer file: shares x NAV differs from total net assets on {bad:.0%} of days")
         if flow is not None and len(flow):
             end = flow.index[-1]
             s, first = sums(flow, end)
@@ -289,8 +280,8 @@ def build(data_dir=DATA, out=OUT, root=ROOT):
             row["flow_since"] = first.strftime("%Y-%m-%d")
             row["flow_as_of"] = end.strftime("%Y-%m-%d")
             row["flow_source"] = flow_src
-        elif a.get("proxy"):
-            row["flow_source"] = f"{a['proxy']} ETF snapshots: none collected yet"
+        elif a.get("flow_etf"):
+            row["flow_source"] = f"{a['flow_etf']} issuer file not downloaded yet"
 
         # ---- weekly USD change for the rotation heatmap ----
         lvl = usd if usd is not None else size

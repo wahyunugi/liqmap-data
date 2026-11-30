@@ -11,7 +11,7 @@ Every trade has a buyer and a seller, so "money flowing into a market" cannot be
 |---|---|---|
 | Value change (USD) | How much richer or poorer are holders of this asset? | size x price change. Mostly price, not new cash. |
 | Buy/sell pressure (CMF20) | Are buyers or sellers more aggressive on volume? | Chaikin Money Flow, 20 trading days, on the proxy ETF's daily candles: sum of (volume x close location) / sum of volume. Close location = ((close - low) - (high - close)) / (high - low), from -1 (closed at the low) to +1 (at the high). |
-| Fund flow (USD) | How much real money entered or left funds? | Spot BTC/ETH ETFs: daily flow of all US issuers (Farside, `data/etf/`). Stablecoins: daily change in USD stablecoin supply (DefiLlama, `data/stablecoins/`). Other assets: the proxy ETF's change in shares outstanding x NAV, or, when Yahoo has no share count, AUM change not explained by the NAV change. |
+| Fund flow (USD) | How much real money entered or left funds? | Spot BTC/ETH ETFs: daily flow of all US issuers (Farside, `data/etf/`). Stablecoins: daily change in USD stablecoin supply (DefiLlama, `data/stablecoins/`). 10 other assets: one State Street SPDR ETF (`flow_etf` in `assets.json`), daily change in shares outstanding x NAV from the issuer's own history file on ssga.com. |
 
 "Signals" on the page are three dots: price direction, CMF20 sign, fund flow sign, for the chosen period. All three green = all agree money is coming in.
 
@@ -28,7 +28,8 @@ Every trade has a buyer and a seller, so "money flowing into a market" cannot be
 - Bad ticks: a daily candle whose close is outside its own high-low range is dropped (Yahoo sometimes reports these on currencies). Dropped dates are listed in the asset's notes in `data.json`.
 
 ## Limits
-- ETF snapshot flows (all proxy ETFs except BTC/ETH) start on the first collection day: Yahoo gives only today's share count. Yahoo may update the count late, so some days show 0 and the next day shows two days of flow. The share of unchanged snapshots is shown under each asset's chart. Plan: compare with the issuers' own pages after 4 weeks before relying on single days.
+- Fund flow outside crypto comes from one State Street SPDR fund per asset (SPY, FEZ, GXC, SPEM, SPTL, BIL, SPBO, JNK, GLD, XLRE), because State Street is the only big issuer found that publishes daily shares outstanding free in a file. Yahoo Finance share counts were tested on 30 Nov 2026 and rejected: months old (SPY 917.8 million shares on Yahoo vs 1,066.7 million in the issuer file for 27 Nov 2026). iShares, Vanguard and Invesco funds are not included, so these flows are a sample of each market, not the total. No SPDR fund = no fund flow (Nasdaq 100, Japan, Indonesia, India, currencies, silver, oil, copper).
+- The issuer file is checked every build: shares x NAV must match total net assets; days that do not match are reported in the asset's notes.
 - Anchored sizes drift: they ignore new listings, buybacks and index changes after the anchor date. Update the figures about every quarter.
 - Value change rows overlap (Nasdaq 100 is inside the S&P 500; MSCI EM contains China, India and Indonesia). Do not add them. Fund flow rows are different funds and can be added; the class cards do that.
 - One proxy ETF (for example SPY for the S&P 500) is a small part of all the money in that market. Its flow is a sample, not the total.
@@ -41,9 +42,9 @@ Every trade has a buyer and a seller, so "money flowing into a market" cannot be
 | `build.py` | computes the measures, writes `_site/moneyflow/data.json` and copies `index.html` |
 | `check.py` | checks the formulas on synthetic data with known answers; runs before every collect and build |
 | `index.html` | the page |
-| `../data/moneyflow/` | `prices/<symbol>.csv`, `etf_snapshots.csv`, `crypto_caps.csv`, `treasury.csv`, `meta.json`, `status.json` |
+| `../data/moneyflow/` | `prices/<symbol>.csv`, `etf/<TICKER>.csv` (issuer NAV and shares), `etf_meta.json`, `crypto_caps.csv`, `treasury.csv`, `meta.json`, `status.json` |
 
 ## Run
 - Automatic: workflow `moneyflow` at 00:41 and 10:41 UTC (07:41 and 17:41 WIB), then `site` rebuilds the page.
 - By hand: Actions -> moneyflow -> Run workflow.
-- Local: `pip install -r requirements.txt yfinance==1.8.0`, then `python moneyflow/check.py`, `python moneyflow/collect.py`, `python moneyflow/build.py`.
+- Local: `pip install -r requirements.txt openpyxl==3.1.5`, then `python moneyflow/check.py`, `python moneyflow/collect.py`, `python moneyflow/build.py`.

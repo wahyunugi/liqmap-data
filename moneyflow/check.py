@@ -40,19 +40,14 @@ mix = c.copy(); mix.loc[mix.index[-20:-10], "close"] = 11.0; mix.loc[mix.index[-
 mix.loc[mix.index[-20:-10], "volume"] = 3000                      # 10 days at the high with 3x volume
 ok("10 days +1 at 3000 volume, 10 days -1 at 1000 -> (30000-10000)/40000 = 0.5", build.cmf(mix).iloc[-1], 0.5)
 
-print("2. ETF implied flows")
-snap = pd.DataFrame([
-    {"ticker": "AAA", "snap_date": "2026-03-02", "shares": 1000, "aum": np.nan, "nav": 50.0},
-    {"ticker": "AAA", "snap_date": "2026-03-03", "shares": 1100, "aum": np.nan, "nav": 52.0},
-    {"ticker": "AAA", "snap_date": "2026-03-04", "shares": 1100, "aum": np.nan, "nav": 51.0},
-    {"ticker": "BBB", "snap_date": "2026-03-02", "shares": np.nan, "aum": 1000.0, "nav": 10.0},
-    {"ticker": "BBB", "snap_date": "2026-03-03", "shares": np.nan, "aum": 1210.0, "nav": 11.0},
-])
-fl = build.etf_flows(snap)
-ok("shares +100 at NAV 52 -> +5200", fl["AAA"][0].loc["2026-03-03"], 5200.0)
-ok("shares unchanged -> 0", fl["AAA"][0].loc["2026-03-04"], 0.0)
-ok("unchanged snapshots counted as possible stale = 1", fl["AAA"][1], 1)
-ok("AUM 1000->1210 while NAV +10% -> 1210 - 1100 = +110", fl["BBB"][0].loc["2026-03-03"], 110.0)
+print("2. ETF flows from the issuer file")
+etf = pd.DataFrame({"date": pd.to_datetime(["2026-03-02", "2026-03-03", "2026-03-04"]),
+                    "nav": [50.0, 52.0, 51.0], "shares": [1000, 1100, 1050], "tna": [50000.0, 57200.0, 53550.0]})
+fl, bad = build.issuer_flows(etf)
+ok("shares +100 at NAV 52 -> +5,200", fl.loc["2026-03-03"], 5200.0)
+ok("shares -50 at NAV 51 -> -2,550", fl.loc["2026-03-04"], -2550.0)
+ok("first day has no flow (2 flow days)", len(fl), 2)
+ok("shares x NAV = total net assets on every day -> 0% inconsistent", bad, 0.0)
 
 print("3. Period changes and sums")
 s = pd.Series([100.0, 110.0, 121.0], index=pd.to_datetime(["2026-02-27", "2026-03-27", "2026-04-03"]))
@@ -90,6 +85,9 @@ with tempfile.TemporaryDirectory() as tmp:
     candles(dates, np.full(n, 90.0)).to_csv(os.path.join(data, "prices", "BIL.csv"), index=False)
     pd.DataFrame({"date": ["2026-09-30", "2026-10-31"], "bills_musd": [7000000.0, 7381670.6965],
                   "bonds_musd": [5500000.0, 5562539.833]}).to_csv(os.path.join(data, "treasury.csv"), index=False)
+    os.makedirs(os.path.join(data, "etf"))
+    pd.DataFrame({"date": ["2026-11-25", "2026-11-27"], "nav": [700.0, 710.0], "shares": [1_000_000, 1_002_000],
+                  "tna": [700e6, 711.42e6]}).to_csv(os.path.join(data, "etf", "SPY.csv"), index=False)
     out = build.build(data_dir=data, out=os.path.join(tmp, "site"), root=tmp)
     A = {a["id"]: a for a in out["assets"]}
     v = cfg["assets"][0]["size"]["value"]
@@ -102,6 +100,7 @@ with tempfile.TemporaryDirectory() as tmp:
     ok("partial gold candle dropped: last price 4000", A["gold"]["last_local"], 4000.0)
     ok("gold size = 224,200 t x 32,150.7466 oz x 4000", A["gold"]["size_usd"], round(224200 * 32150.7466 * 4000), tol=1e-12)
     ok("asset with no data marked, not crashed", 1.0 if A["oil"].get("error") else 0.0, 1.0)
+    ok("SPY fund flow on 27 Nov = 2,000 shares x 710 = 1,420,000", A["spx"]["fund_flow"]["1D"], 1_420_000.0)
     ok("bad IDR tick dropped: rupiah 1D change = 0 (not +6.7%)", A["idr"]["pct_usd"]["1D"], 0.0)
     ok("bad tick reported in notes", 1.0 if any("bad candle" in x for x in A["idr"]["notes"]) else 0.0, 1.0)
     ok("T-bills size = latest face value 7,381,670.6965 million", A["ust_bills"]["size_usd"], round(7381670.6965e6), tol=1e-12)
