@@ -81,6 +81,8 @@ def coin_block(sym, ref):
     h = arena.load_live(sym); v24 = h.vol.rolling(24).sum(); vr = v24 / v24.rolling(720, min_periods=360).median()
     volr = vr.iloc[-1]; out["volr"] = volr
     k = sum(volr >= x for x in VOL_CUT)
+    oir = h.oi.rolling(720, min_periods=360).rank(pct=True).iloc[-1]
+    print(f"  INTEREST open interest rank vs past 30 days {oir:.2f} ({'low' if oir <= .2 else 'high' if oir >= .8 else 'middle'}; Principle 39)")
     hm = h.vol.rolling(720, min_periods=360).median()
     print(f"  VOLUME futures 24h {v24.iloc[-1]:,.0f} coins = {volr:.2f}x 30-day median (7d ago {vr.iloc[-169]:.2f}x)"
           f" -> big-move chance next day {VOL_P[k]:.0f}% (average day 13%)")
