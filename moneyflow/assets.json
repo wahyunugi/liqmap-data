@@ -1,0 +1,67 @@
+{
+  "_note": "The 25 tracked assets. Edit this file to change the list; collect.py and build.py read it. 'price' is the main price series (Yahoo Finance symbol). 'invert': true means the Yahoo quote is units per USD, so the page shows 1/quote (up = that currency stronger vs USD). 'proxy' is the ETF used for buy/sell pressure (volume) and for fund flow. 'size' says how the USD size is known, for value change; null = no defensible size, so no value change is shown.",
+  "fx": {
+    "USD": null,
+    "IDR": {"symbol": "IDR=X", "op": "div"},
+    "JPY": {"symbol": "JPY=X", "op": "div"},
+    "HKD": {"symbol": "HKD=X", "op": "div"},
+    "INR": {"symbol": "INR=X", "op": "div"},
+    "EUR": {"symbol": "EURUSD=X", "op": "mul"},
+    "CNY": {"symbol": "CNY=X", "op": "div"}
+  },
+  "assets": [
+    {"id": "spx", "name": "S&P 500", "class": "Equities", "price": "^GSPC", "ccy": "USD", "proxy": "SPY",
+     "size": {"type": "anchor", "value": 68.45e12, "ccy": "USD", "date": "2026-09-30", "what": "S&P 500 total market cap",
+              "source": "Seeking Alpha via Pluang, 8 Oct 2026: S&P 500 market cap near $68.45 trillion at end of Q3 2026"}},
+    {"id": "ndx", "name": "Nasdaq 100", "class": "Equities", "price": "^NDX", "ccy": "USD", "proxy": "QQQ",
+     "size": {"type": "anchor", "value": 41.402e12, "ccy": "USD", "date": "2026-08-06", "what": "Nasdaq-100 total market cap",
+              "source": "disfold.com Nasdaq-100 page, last date 6 Aug 2026: $41.402 trillion"}},
+    {"id": "sx5e", "name": "Euro Stoxx 50", "class": "Equities", "price": "^STOXX50E", "ccy": "EUR", "proxy": "FEZ", "size": null},
+    {"id": "n225", "name": "Nikkei 225 (Japan)", "class": "Equities", "price": "^N225", "ccy": "JPY", "proxy": "EWJ",
+     "size": {"type": "anchor", "value": 1004.46e12, "ccy": "JPY", "date": "2026-07-17", "what": "Nikkei 225 constituents total market cap",
+              "source": "Nikkei Indexes daily summary, 17 Jul 2026: total market cap 1,004.46 trillion yen"}},
+    {"id": "hsi", "name": "Hang Seng (Hong Kong)", "class": "Equities", "price": "^HSI", "ccy": "HKD", "proxy": "FXI",
+     "size": {"type": "anchor", "value": 42.4e12, "ccy": "HKD", "date": "2026-10-30", "what": "HKEX total securities market cap (whole exchange; Hang Seng used as price guide)",
+              "source": "HKEX market statistics: market capitalisation HK$42.4 trillion at end of October 2026"}},
+    {"id": "ihsg", "name": "IHSG (Indonesia)", "class": "Equities", "price": "^JKSE", "ccy": "IDR", "proxy": "EIDO",
+     "size": {"type": "anchor", "value": 9047e12, "ccy": "IDR", "date": "2026-11-13", "what": "IDX (BEI) total market cap",
+              "source": "BEI weekly data via Bisnis.com, 14 Nov 2026: Rp9,047 trillion on 13 Nov 2026"}},
+    {"id": "nifty", "name": "Nifty 50 (India)", "class": "Equities", "price": "^NSEI", "ccy": "INR", "proxy": "INDA",
+     "size": {"type": "anchor", "value": 5.14e12, "ccy": "USD", "date": "2026-08-31", "what": "NSE listed companies total market cap (whole exchange; Nifty 50 used as price guide)",
+              "source": "NSE Market Pulse September 2026: US$5.14 trillion market cap of listed entities as of 31 Aug 2026"}},
+    {"id": "em", "name": "Emerging Markets (MSCI EM)", "class": "Equities", "price": "EEM", "ccy": "USD", "proxy": "EEM",
+     "size": {"type": "anchor", "value": 12.35686789e12, "ccy": "USD", "date": "2026-06-30", "what": "MSCI Emerging Markets index market cap",
+              "source": "MSCI EM index factsheet, 30 Jun 2026: index market cap USD 12,356,867.89 million"}},
+
+    {"id": "ust_long", "name": "US Treasuries, long (20y+)", "class": "Bonds", "price": "TLT", "ccy": "USD", "proxy": "TLT",
+     "size": {"type": "treasury", "class": "Bonds", "what": "Marketable US Treasury bonds outstanding (monthly, US Treasury); TLT price change used as guide"}},
+    {"id": "ust_bills", "name": "US Treasury bills (cash)", "class": "Bonds", "price": "BIL", "ccy": "USD", "proxy": "BIL",
+     "size": {"type": "treasury", "class": "Bills", "what": "Marketable US Treasury bills outstanding (monthly, US Treasury); BIL price change used as guide"}},
+    {"id": "ig", "name": "US corporate bonds (investment grade)", "class": "Bonds", "price": "LQD", "ccy": "USD", "proxy": "LQD", "size": null},
+    {"id": "hy", "name": "US high-yield bonds", "class": "Bonds", "price": "HYG", "ccy": "USD", "proxy": "HYG", "size": null},
+
+    {"id": "dxy", "name": "US Dollar Index", "class": "Currencies", "price": "DX-Y.NYB", "ccy": "USD", "proxy": "UUP", "size": null},
+    {"id": "idr", "name": "Rupiah (IDR) vs USD", "class": "Currencies", "price": "IDR=X", "invert": true, "ccy": "USD", "proxy": null, "size": null},
+    {"id": "eur", "name": "Euro (EUR) vs USD", "class": "Currencies", "price": "EURUSD=X", "ccy": "USD", "proxy": "FXE", "size": null},
+    {"id": "jpy", "name": "Yen (JPY) vs USD", "class": "Currencies", "price": "JPY=X", "invert": true, "ccy": "USD", "proxy": "FXY", "size": null},
+    {"id": "cny", "name": "Yuan (CNY) vs USD", "class": "Currencies", "price": "CNY=X", "invert": true, "ccy": "USD", "proxy": null, "size": null},
+
+    {"id": "gold", "name": "Gold", "class": "Commodities", "price": "GC=F", "ccy": "USD", "proxy": "GLD",
+     "size": {"type": "stock", "units": 224200, "oz_per_unit": 32150.7466, "what": "Above-ground gold stock, 224,200 tonnes",
+              "source": "World Gold Council Goldhub, above-ground stocks: 224,200 tonnes at end Q3 2026"}},
+    {"id": "silver", "name": "Silver", "class": "Commodities", "price": "SI=F", "ccy": "USD", "proxy": "SLV",
+     "size": {"type": "stock", "units": 19.3e9, "oz_per_unit": 1, "what": "Above-ground silver stock, 19.3 billion oz (bullion + fabricated)",
+              "source": "Silver Institute report 'Price Sensitivity of Above-Ground Silver Stocks' (Feb 2025): 19.3 billion oz at end 2023"}},
+    {"id": "oil", "name": "Crude oil (WTI)", "class": "Commodities", "price": "CL=F", "ccy": "USD", "proxy": "USO", "size": null},
+    {"id": "copper", "name": "Copper", "class": "Commodities", "price": "HG=F", "ccy": "USD", "proxy": "CPER", "size": null},
+
+    {"id": "reit", "name": "US real estate (REITs)", "class": "Real estate", "price": "VNQ", "ccy": "USD", "proxy": "VNQ", "size": null},
+
+    {"id": "btc", "name": "Bitcoin", "class": "Crypto", "price": "BTC-USD", "ccy": "USD", "proxy": null, "flow": "farside:BTC",
+     "size": {"type": "coingecko", "id": "bitcoin", "what": "Bitcoin market cap (CoinGecko)"}},
+    {"id": "eth", "name": "Ethereum", "class": "Crypto", "price": "ETH-USD", "ccy": "USD", "proxy": null, "flow": "farside:ETH",
+     "size": {"type": "coingecko", "id": "ethereum", "what": "Ethereum market cap (CoinGecko)"}},
+    {"id": "stable", "name": "Stablecoins (USD-pegged)", "class": "Crypto", "price": null, "ccy": "USD", "proxy": null, "flow": "stablecoins",
+     "size": {"type": "stablecoins", "what": "Total USD stablecoin supply (DefiLlama)"}}
+  ]
+}

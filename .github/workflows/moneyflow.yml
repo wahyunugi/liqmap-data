@@ -1,0 +1,47 @@
+name: moneyflow
+
+# Money Flow tracker (25 assets): download daily data and save it to data/moneyflow/.
+# Runs twice a day: 00:41 UTC (07:41 WIB, after the US close) and 10:41 UTC (17:41 WIB, after the Asian closes).
+# Can also be run by hand: Actions -> moneyflow -> Run workflow.
+# When it finishes, the "site" workflow rebuilds the website, including the page at /moneyflow/.
+on:
+  schedule:
+    - cron: "41 0 * * *"
+    - cron: "41 10 * * *"
+  workflow_dispatch: {}
+  push:
+    branches: [moneyflow-probe]   # test branch only; removed before merging to main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: moneyflow
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install --quiet -r requirements.txt yfinance==1.8.0
+
+      - name: Check formulas on synthetic data (stops here if any formula is wrong)
+        run: python moneyflow/check.py
+
+      - name: Download data (Yahoo Finance, CoinGecko, US Treasury)
+        run: python moneyflow/collect.py
+
+      - name: Build page once as a test (the published copy is built by the "site" workflow)
+        run: python moneyflow/build.py /tmp/moneyflow_test
+
+      - name: Save to repository
+        if: always()
+        run: bash collector/save_push.sh "moneyflow: $(date -u +%Y-%m-%dT%H:%MZ)" data/moneyflow
