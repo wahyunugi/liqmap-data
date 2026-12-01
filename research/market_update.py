@@ -138,6 +138,11 @@ def main():
         g = Dd[(Dd.vb == vb) & ((Dd.ratio >= med) == (ratio >= med))]
         print(f"  DVOL {s_[:3]} {dv.close:.1f}% at {wib(int(dv.t) + 3600)} WIB; ratio to recent swings {ratio:.2f} ({'high' if ratio >= med else 'low'} half, median {med:.2f});"
               f" big move within 24h in this volume band and ratio half: {100 * g.big.mean():.0f}% (n={len(g)}, Principle 41)")
+        import risk_combo
+        T = risk_combo.table(s_); evt = ev[ev.kind.isin(["fomc", "cpi"])]
+        E = bool(((evt.t >= now_t) & (evt.t < now_t + 86400)).any()); R = ratio >= med; V = vr >= 1.5; sc = int(E) + int(R) + int(V)
+        print(f"  RISK SCORE {s_[:3]} (Principle 42): event in next 24h {'yes' if E else 'no'}, DVOL ratio high {'yes' if R else 'no'},"
+              f" volume >=1.5x {'yes' if V else 'no'} -> {sc} of 3 flags: big move within 24h {100 * T.big[T.score == sc].mean():.0f}% in the past (n={(T.score == sc).sum()})")
     for c in ("BTC", "ETH"): book(c)
     bands = json.loads(subprocess.run(["node", f"{ROOT}/research/bands.js"], capture_output=True, text=True, check=True).stdout)
     print("\nliquidation map totals $M within 1/2/3/5/8% (longs below | shorts above)")
