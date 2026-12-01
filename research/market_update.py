@@ -106,6 +106,7 @@ def book(coin):
     fs = sorted(glob.glob(f"{ROOT}/data/orderbook/hyperliquid/{coin}_*.csv"))
     if not fs: return
     d = pd.read_csv(fs[-1]); d = d[d.t == d.t.max()]; d = d[d.step == d.step.min()]
+    d = d.drop_duplicates(["side", "px"], keep="last")          # two runs in one hour: keep the later snapshot
     med = d.usd.median()
     for side, word in (("bid", "buy orders below"), ("ask", "sell orders above")):
         x = d[d.side == side].sort_values("px", ascending=side == "ask")
