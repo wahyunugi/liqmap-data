@@ -68,6 +68,11 @@ def coin_block(sym, ref):
     r, rp = hs.iloc[-1], hs[hs.t <= ref].iloc[-1]
     big = lambda r: 100 * r.big_szL / (r.big_szL + r.big_szS)
     print(f"  Hyperliquid big long share {big(r):.1f}% (prev {big(rp):.1f}%), all {100 * r.szL / (r.szL + r.szS):.1f}%")
+    dh = arena.load(sym)[["t", "top_lsr"]].dropna()
+    if len(dh):
+        tl = dh.top_lsr.iloc[-1]; t24 = dh[dh.t <= dh.t.iloc[-1] - 86400].top_lsr.iloc[-1]
+        print(f"  Binance top traders (position size) long/short {tl:.2f} = {100 * tl / (1 + tl):.1f}% long, 24h before {t24:.2f};"
+              f" latest hour {wib(dh.t.iloc[-1])} WIB (archive, about 1 day behind)")
     pf = json.load(open(f"{ROOT}/data/hyperliquid/profile/{c}.json")); e = HL_EDGES[c]
     for side in ("liqL", "liqS"):
         bk = {f"{e[i]}-{e[i + 1]}": 0 for i in range(len(e) - 1)}

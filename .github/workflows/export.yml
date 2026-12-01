@@ -1,11 +1,13 @@
 name: export
 
 # Ringkasan harian sejak 2020 dari arsip publik Binance -> data/derived/<SIMBOL>_1d.csv (untuk analisis).
-# Jalan manual (Actions -> export -> Run workflow) dan sekali seminggu (Senin 01:23 UTC).
+# Jalan manual (Actions -> export -> Run workflow) dan setiap hari 10:23 UTC (17:23 WIB), jauh dari pemeriksaan pagi
+# 07:00 WIB: workflow ini berbagi antrean "collect", jadi selama jalan (2 sampai 8 menit) pengumpulan per jam menunggu.
+# Harian sejak 1 Des 2026 (sebelumnya mingguan) supaya rasio "top trader" Binance paling lama tertinggal sekitar 1 hari.
 on:
   workflow_dispatch: {}
   schedule:
-    - cron: "23 1 * * 1"
+    - cron: "23 10 * * *"
 
 permissions:
   contents: write
