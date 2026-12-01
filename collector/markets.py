@@ -17,7 +17,7 @@ Coinalyze hanya menyimpan 1.500-2.000 titik untuk interval intraday (5 menit = 5
 
     COINALYZE_API_KEY=... python collector/markets.py
 """
-import csv, json, os, sys, time, urllib.request
+import urllib.error, csv, json, os, sys, time, urllib.request
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -223,10 +223,22 @@ def main():
             bad += 1; status.record("markets_resolve", False, repr(e)); print(f"resolve GAGAL {e!r}", file=sys.stderr)
     else:
         print("COINALYZE_API_KEY kosong: bagian Coinalyze dilewati")
-    try:
-        r = cme(now); status.record("markets_cme", True, f"hari lengkap {r}"); print("CME", r)
-    except Exception as e:
-        bad += 1; status.record("markets_cme", False, repr(e)); print(f"CME GAGAL {e!r}", file=sys.stderr)
+    # CME menolak pengumpul ini (HTTP 403) sejak 28 Nov 2026; situs lain (dan pengambil halaman biasa) masih dilayani,
+    # jadi ini blokir terhadap pengumpul, bukan alamat yang berubah. Blokir tidak diakali (misalnya menyamar sebagai
+    # peramban): dicoba ulang sekali sehari dengan permintaan yang sama, dan 403 tidak dihitung sebagai kegagalan.
+    # Posisi CME tetap ada mingguan dari laporan CFTC (data/cftc). Data harian CME belum dipakai riset atau website.
+    if time.gmtime(now).tm_hour == 6:
+        try:
+            r = cme(now); status.record("markets_cme", True, f"hari lengkap {r}"); print("CME", r)
+        except urllib.error.HTTPError as e:
+            if e.code != 403: bad += 1
+            status.record("markets_cme", False, f"{e!r} (CME menolak pengumpul sejak 28 Nov 2026; dicoba sekali sehari; "
+                                                 "posisi CME mingguan dari CFTC)")
+            print(f"CME GAGAL {e!r}", file=sys.stderr)
+        except Exception as e:
+            bad += 1; status.record("markets_cme", False, repr(e)); print(f"CME GAGAL {e!r}", file=sys.stderr)
+    else:
+        print("CME: hanya dicoba jam 06 UTC (sekali sehari)")
     sys.exit(1 if bad else 0)
 
 
