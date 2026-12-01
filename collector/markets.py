@@ -3,8 +3,9 @@ Data pasar di luar Binance futures, untuk melihat siapa yang menggerakkan harga:
   spot    : Coinbase, Kraken (AS) dan Binance, OKX, Bybit, Upbit (non-AS): harga, volume, volume beli agresif (taker)
   futures : Bybit dan OKX perpetual: harga, volume, volume beli agresif, open interest (USD), likuidasi (USD)
   funding : funding rate Binance, Bybit, OKX (biaya berkala antara long dan short, persen per periode)
-  CME     : DIHENTIKAN 1 Des 2026 (ketentuan situs CME melarang pengambilan otomatis); dulu volume dan open interest
-            harian futures Bitcoin/Ether CME. Posisi CME mingguan: laporan CFTC (collector/cftc.py)
+  CME     : volume dan open interest harian futures Bitcoin/Ether CME (standar + micro). Sampai 26 Nov 2026 dari situs CME
+            (dihentikan: ketentuan situs CME melarang pengambilan otomatis); sejak 1 Des 2026 dari API publik CoinBoss
+            (collector/cme_coinboss.py). Posisi CME mingguan: laporan CFTC (collector/cftc.py)
 
 Sumber: Coinalyze API (kunci COINALYZE_API_KEY yang sama dengan collector/coinalyze.py) dan cmegroup.com (CmeWS, publik).
 Simbol Coinalyze dicari dari daftar resmi (/exchanges, /spot-markets, /future-markets), bukan ditebak; pilihan dan semua
@@ -230,7 +231,13 @@ def main():
     # Ketentuan situs melarang pengambilan otomatis, jadi pengumpulan ini tidak dijalankan lagi (juga tidak dengan versi
     # Python lain yang kebetulan belum diblokir). Fungsi cme() dibiarkan hanya sebagai catatan. Posisi CME mingguan tetap
     # dari laporan CFTC (data/cftc), yang publik. Data harian lama di data/markets/cme tidak dipakai riset atau website.
-    status.record("markets_cme", True, "dihentikan 1 Des 2026: ketentuan CME melarang pengambilan otomatis; posisi CME mingguan dari CFTC")
+    status.record("markets_cme", True, "dihentikan 1 Des 2026: ketentuan CME melarang pengambilan otomatis; diganti CoinBoss")
+    # Pengganti sejak 1 Des 2026: angka harian CME dari API publik CoinBoss (collector/cme_coinboss.py), sama file dan satuan
+    try:
+        import cme_coinboss
+        bad += cme_coinboss.run()
+    except Exception as e:
+        bad += 1; status.record("cme_coinboss", False, repr(e)[:300]); print(f"CME (CoinBoss) GAGAL {e!r}", file=sys.stderr)
     sys.exit(1 if bad else 0)
 
 
