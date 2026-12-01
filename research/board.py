@@ -99,6 +99,7 @@ def board(PS=None):
     t_check = int(PS[0]["t"][h]) + 3600                  # penutupan jam pagi = saat masuk
     # sinyal harian pada pagi terakhir: diambil atau dilewati, dan alasannya
     today = []
+    held_before = {(o["m"], o["coin"]) for o in paper["open"] if o["t_entry"] < int(PS[0]["t"][h])}
     for c, P in enumerate(PS):
         j = arena.np.searchsorted(P["D"].i.values, h - 1)
         for m in arena.METHODS:
@@ -108,9 +109,10 @@ def board(PS=None):
             d, dist, tgt, maxh = s; rk = arena.rank_of(P, h, d); fm = ch.f2(m, P, h, d, rk)
             e = P["C"][h]; risk, notional = stake(rk, eq, dist)
             why = None if rk >= 3 and fm > 0 else (f"score {rk}, needs 3" if rk < 3 else "market is choppy: trend signals skipped")
+            ext = why is None and (m, P["sym"][:3]) in held_before     # already held: the signal only extends its exit
             today.append(dict(signal=NAMES[m], coin=P["sym"][:3], side="Long" if d > 0 else "Short", score=int(rk),
                               price=r2(e), stop=r2(e * (1 - d * dist)), target=r2(tgt), exit=EXIT[m], risk=r2(risk),
-                              position=r2(notional), taken=why is None, why=why))
+                              position=r2(notional), taken=why is None and not ext, extends=ext, why=why))
     orders = [o for c, P in enumerate(PS) for o in waiting_orders(P, c, h, eq, paper)]
     opn = [dict(signal=NAMES[o["m"]], coin=o["coin"], side="Long" if o["d"] > 0 else "Short", score=int(o["rank"]),
                 entered=wib(o["t_entry"] + 3600), entry=r2(o["entry"]), stop=r2(o["stop"]), target=r2(o["tgt"]),

@@ -1068,7 +1068,7 @@ setFlows();
     `${B.open.length} open · ${B.closed_n} closed${B.closed_n ? `, ${B.wins} of them winners` : ""} · rules: ${B.rules}`;
   document.getElementById("boardtoday").innerHTML = B.today.length ? B.today.map(r => `<tr><th scope="row">${r.signal}</th><td>${r.coin}</td><td>${r.side}</td><td>${r.score}</td>` +
     `<td>${px(r.price, r.coin)}</td><td>${px(r.stop, r.coin)}</td><td>${r.target != null ? "target " + px(r.target, r.coin) + ", or " : ""}${r.exit}</td>` +
-    `<td>${money(r.risk)} / ${money(r.position)}</td><td style="text-align:left">${r.taken ? "<b class=\"pp\">Taken</b>" : "Skipped: " + r.why}</td></tr>`).join("")
+    `<td>${money(r.risk)} / ${money(r.position)}</td><td style="text-align:left">${r.taken ? "<b class=\"pp\">Taken</b>" : r.extends ? "Already held: exit moved 1 day later, no new trade" : "Skipped: " + r.why}</td></tr>`).join("")
     : empty(9, "No signal at this morning’s check.");
   document.getElementById("boardorders").innerHTML = B.orders.length ? B.orders.map(r => `<tr><th scope="row">${r.signal}</th><td>${r.coin}</td>` +
     `<td>${r.kind} ${px(r.level, r.coin)}</td><td>${px(r.stop, r.coin)}</td><td>${px(r.target, r.coin)}</td><td>${r.score}</td><td>${money(r.risk)} / ${money(r.position)}</td>` +

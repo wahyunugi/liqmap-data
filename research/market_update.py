@@ -64,7 +64,7 @@ def coin_block(sym, ref):
         print(f"  spot {ex} 24h net aggressive buy ${((2 * s.tb - s.v) * s.c).sum() / 1e6:+.0f}M")
     lq = rd("liquidations", sym); l24 = lq[lq.t > now - 86400]; lr = lq[lq.t >= ref]
     print(f"  liquidations 24h longs ${l24.l.sum() / 1e6:.1f}M shorts ${l24.s.sum() / 1e6:.1f}M | since prev longs ${lr.l.sum() / 1e6:.1f}M shorts ${lr.s.sum() / 1e6:.1f}M")
-    hs = pd.read_csv(sorted(glob.glob(f"{ROOT}/data/hyperliquid/summary/*.csv"))[-1]); hs = hs[hs.coin == c]
+    hs = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f"{ROOT}/data/hyperliquid/summary/*.csv"))[-2:]]); hs = hs[hs.coin == c].sort_values("t")
     r, rp = hs.iloc[-1], hs[hs.t <= ref].iloc[-1]
     big = lambda r: 100 * r.big_szL / (r.big_szL + r.big_szS)
     print(f"  Hyperliquid big long share {big(r):.1f}% (prev {big(rp):.1f}%), all {100 * r.szL / (r.szL + r.szS):.1f}%")
@@ -75,7 +75,7 @@ def coin_block(sym, ref):
             for i in range(len(e) - 1):
                 if e[i] <= float(k) < e[i + 1]: bk[f"{e[i]}-{e[i + 1]}"] += round(v)
         print(f"  HL {side} {c}: " + ", ".join(f"{k}:{v}" for k, v in bk.items() if v))
-    wv = pd.read_csv(sorted(glob.glob(f"{ROOT}/data/hyperliquid/whales/events_*.csv"))[-1])
+    wv = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f"{ROOT}/data/hyperliquid/whales/events_*.csv"))[-2:]])
     wv = wv[(wv.coin == c) & (wv.t >= ref)]; dv = (wv.sz1 - wv.sz0) * wv.mark
     print(f"  large accounts since prev: {len(wv)} changes, toward long ${dv[dv > 0].sum() / 1e6:.0f}M, toward short ${-dv[dv < 0].sum() / 1e6:.0f}M")
     h = arena.load_live(sym); v24 = h.vol.rolling(24).sum(); vr = v24 / v24.rolling(720, min_periods=360).median()
