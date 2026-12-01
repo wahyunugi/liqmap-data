@@ -8,7 +8,7 @@ long share, liquidation clusters and large-account changes; then ETF flows and s
 the fresh crowd ratio, the liquidation map totals (research/bands.js), scores and the 200-day picture.
 Run python site/build.py first so the liquidation map and the paper account use the newest data.
 """
-import glob, json, os, subprocess, sys
+import glob, json, os, subprocess, sys, time
 import numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "research"))
@@ -124,6 +124,10 @@ def main():
         e = pd.read_csv(f"{ROOT}/data/etf/{c}.csv").tail(4)
         big = "IBIT" if c == "BTC" else "ETHA"
         print(f"ETF {c}: " + ", ".join(f"{r.date} {r.total:+.1f}{' (partial: ' + big + ' missing)' if r[big] != r[big] else ''}" for _, r in e.iterrows()))
+    ev = pd.read_csv(f"{ROOT}/data/calendar/events.csv"); now_t = int(time.time())
+    up = ev[(ev.t >= now_t - 3600) & (ev.t <= now_t + 7 * 86400)]
+    print("EVENTS next 7 days (Principle 40: Fed decision and inflation report raise the big-move chance; expiries do not): "
+          + ("; ".join(f"{r.date_wib} {r.time_wib} WIB {r.note}" for r in up.itertuples()) or "none"))
     for c in ("BTC", "ETH"): book(c)
     bands = json.loads(subprocess.run(["node", f"{ROOT}/research/bands.js"], capture_output=True, text=True, check=True).stdout)
     print("\nliquidation map totals $M within 1/2/3/5/8% (longs below | shorts above)")

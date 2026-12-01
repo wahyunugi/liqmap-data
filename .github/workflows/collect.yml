@@ -85,6 +85,12 @@ jobs:
         timeout-minutes: 3
         run: python collector/orderbook.py
 
+      - name: Opsi Deribit BTC dan ETH (DVOL per jam, open interest per tanggal kedaluwarsa; gagal tidak menghentikan pengumpulan)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python collector/deribit.py
+
       - name: Simpan status Hyperliquid ke cache
         if: always()
         uses: actions/cache/save@v4
