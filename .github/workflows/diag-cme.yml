@@ -9,10 +9,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: runner's own Python
-        run: python3 -c "import sys,ssl;print(sys.version, ssl.OPENSSL_VERSION)" && python3 tools/diag_cme.py
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: collector's Python 3.12
-        run: python -c "import sys,ssl;print(sys.version, ssl.OPENSSL_VERSION)" && python tools/diag_cme.py
+      - run: python tools/diag_cme.py
