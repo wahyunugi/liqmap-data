@@ -79,6 +79,12 @@ jobs:
         timeout-minutes: 9
         run: python collector/hyperliquid.py
 
+      - name: Order book Hyperliquid BTC dan ETH (langkah $100 / $1.000; gagal tidak menghentikan pengumpulan)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python collector/orderbook.py
+
       - name: Simpan status Hyperliquid ke cache
         if: always()
         uses: actions/cache/save@v4
