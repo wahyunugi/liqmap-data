@@ -7,6 +7,7 @@ levels are grouped by significant figures:
 Each run takes 3 snapshots 20 seconds apart and keeps the MEDIAN size per price level, so one big order that appears for
 a few seconds (or a fake order that is pulled) counts less. A snapshot is only a rough guide: books change every second.
 Only Hyperliquid: Binance, Bybit and OKX order books are not reachable from the collector.
+Standard library only: this step runs before the workflow installs pandas.
 
 Output: data/orderbook/hyperliquid/{COIN}_{YYYY-MM}.csv with columns
   t (hour, UTC seconds), coin, step (price step in $), side (bid = buy orders below, ask = sell orders above),
@@ -14,7 +15,7 @@ Output: data/orderbook/hyperliquid/{COIN}_{YYYY-MM}.csv with columns
     python collector/orderbook.py
 """
 import csv, os, statistics, sys, time
-import pandas as pd
+from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hyperliquid import post  # noqa: E402
 
@@ -62,7 +63,7 @@ def run(now=None, fetch=post, snaps=SNAPS, gap=GAP):
     for coin in ("BTC", "ETH"):
         rows = [r for g in (3, 2) if seen[(coin, g)] for r in combine(seen[(coin, g)], coin)]
         if not rows: continue
-        f = os.path.join(OUT, f"{coin}_{pd.to_datetime(t, unit='s'):%Y-%m}.csv"); new = not os.path.exists(f)
+        f = os.path.join(OUT, f"{coin}_{datetime.fromtimestamp(t, timezone.utc):%Y-%m}.csv"); new = not os.path.exists(f)
         with open(f, "a", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=COLS)
             if new: w.writeheader()
@@ -71,7 +72,7 @@ def run(now=None, fetch=post, snaps=SNAPS, gap=GAP):
         b = sum(r["usd"] for r in rows if r["side"] == "bid" and r["step"] == fine)
         a = sum(r["usd"] for r in rows if r["side"] == "ask" and r["step"] == fine)
         print(f"{coin}: {len(rows)} levels; ${fine:g} steps: buy orders ${b / 1e6:.1f}M, sell orders ${a / 1e6:.1f}M")
-    print(f"orderbook: {total} rows written for hour {pd.to_datetime(t, unit='s')} UTC")
+    print(f"orderbook: {total} rows written for hour {datetime.fromtimestamp(t, timezone.utc):%Y-%m-%d %H:%M} UTC")
 
 
 if __name__ == "__main__":
