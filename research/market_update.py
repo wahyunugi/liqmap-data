@@ -101,6 +101,20 @@ def coin_block(sym, ref):
     return out
 
 
+def book(coin):
+    """latest Hyperliquid order book snapshot (collector/orderbook.py): thick and thin levels at the fine step"""
+    fs = sorted(glob.glob(f"{ROOT}/data/orderbook/hyperliquid/{coin}_*.csv"))
+    if not fs: return
+    d = pd.read_csv(fs[-1]); d = d[d.t == d.t.max()]; d = d[d.step == d.step.min()]
+    med = d.usd.median()
+    for side, word in (("bid", "buy orders below"), ("ask", "sell orders above")):
+        x = d[d.side == side].sort_values("px", ascending=side == "ask")
+        thick = ", ".join(f"{r.px:,.0f} ${r.usd / 1e6:.1f}M" for r in x.nlargest(3, "usd").itertuples())
+        thin = ", ".join(f"{r.px:,.0f}" for r in x.itertuples() if r.usd < 0.2 * med)
+        print(f"  ORDER BOOK {coin} (Hyperliquid, {wib(d.t.iloc[0])} WIB, ${d.step.iloc[0]:g} steps) {word}: total ${x.usd.sum() / 1e6:.0f}M;"
+              f" thickest {thick}; thin (<20% of median level) {thin or 'none'}")
+
+
 def main():
     ref = int((pd.Timestamp(sys.argv[1]) - pd.Timedelta(hours=7)).timestamp())
     res = [coin_block(s, ref) for s in ("BTCUSDT", "ETHUSDT")]
@@ -110,6 +124,7 @@ def main():
         e = pd.read_csv(f"{ROOT}/data/etf/{c}.csv").tail(4)
         big = "IBIT" if c == "BTC" else "ETHA"
         print(f"ETF {c}: " + ", ".join(f"{r.date} {r.total:+.1f}{' (partial: ' + big + ' missing)' if r[big] != r[big] else ''}" for _, r in e.iterrows()))
+    for c in ("BTC", "ETH"): book(c)
     bands = json.loads(subprocess.run(["node", f"{ROOT}/research/bands.js"], capture_output=True, text=True, check=True).stdout)
     print("\nliquidation map totals $M within 1/2/3/5/8% (longs below | shorts above)")
     for r in res:
