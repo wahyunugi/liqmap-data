@@ -125,9 +125,19 @@ def main():
         big = "IBIT" if c == "BTC" else "ETHA"
         print(f"ETF {c}: " + ", ".join(f"{r.date} {r.total:+.1f}{' (partial: ' + big + ' missing)' if r[big] != r[big] else ''}" for _, r in e.iterrows()))
     ev = pd.read_csv(f"{ROOT}/data/calendar/events.csv"); now_t = int(time.time())
-    up = ev[(ev.t >= now_t - 3600) & (ev.t <= now_t + 7 * 86400)]
-    print("EVENTS next 7 days (Principle 40: Fed decision and inflation report raise the big-move chance; expiries do not): "
+    up = ev[(ev.t >= now_t - 3600) & (ev.t <= now_t + 14 * 86400)]
+    print("EVENTS next 14 days (Principle 40: Fed decision and inflation report raise the big-move chance; expiries do not): "
           + ("; ".join(f"{r.date_wib} {r.time_wib} WIB {r.note}" for r in up.itertuples()) or "none"))
+    import dvol_test
+    for s_ in ("BTCUSDT", "ETHUSDT"):
+        Dd = dvol_test.days(s_); med = Dd.ratio.median()
+        h = arena.load_live(s_); s1 = pd.Series(h.close.values).pct_change().rolling(720).std().iloc[-1]
+        dv = pd.read_csv(f"{ROOT}/data/options/deribit/dvol_{s_[:3]}.csv").iloc[-1]
+        ratio = (dv.close / 100) / (s1 * np.sqrt(8760)); v24 = h.vol.rolling(24).sum(); vr = (v24 / v24.rolling(720, min_periods=360).median()).iloc[-1]
+        Dd["vb"] = pd.cut(Dd.volr, [0, 1, 1.5, 2.6, 99], right=False, labels=False); vb = int(pd.cut([vr], [0, 1, 1.5, 2.6, 99], right=False, labels=False)[0])
+        g = Dd[(Dd.vb == vb) & ((Dd.ratio >= med) == (ratio >= med))]
+        print(f"  DVOL {s_[:3]} {dv.close:.1f}% at {wib(int(dv.t) + 3600)} WIB; ratio to recent swings {ratio:.2f} ({'high' if ratio >= med else 'low'} half, median {med:.2f});"
+              f" big move within 24h in this volume band and ratio half: {100 * g.big.mean():.0f}% (n={len(g)}, Principle 41)")
     for c in ("BTC", "ETH"): book(c)
     bands = json.loads(subprocess.run(["node", f"{ROOT}/research/bands.js"], capture_output=True, text=True, check=True).stdout)
     print("\nliquidation map totals $M within 1/2/3/5/8% (longs below | shorts above)")
