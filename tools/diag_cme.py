@@ -19,7 +19,3 @@ def ask(pid):
         return f"{e!r} after {time.time()-t0:.1f}s"
 print("\n-- back to back")
 for p in PIDS: print(p, ask(p))
-print("\n-- pause 60 s, then 30 s apart")
-time.sleep(60)
-for p in PIDS:
-    print(p, ask(p)); time.sleep(30)

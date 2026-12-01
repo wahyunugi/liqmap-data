@@ -1,4 +1,5 @@
 # One-off diagnosis of the CME 403 (1 Dec 2026). Manual only; remove after use.
+# Run 3: same honest request from the collector's Python (setup-python 3.12) and from the runner's own Python.
 name: diag-cme
 on:
   workflow_dispatch: {}
@@ -8,4 +9,10 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: python tools/diag_cme.py
+      - name: runner's own Python
+        run: python3 -c "import sys,ssl;print(sys.version, ssl.OPENSSL_VERSION)" && python3 tools/diag_cme.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: collector's Python 3.12
+        run: python -c "import sys,ssl;print(sys.version, ssl.OPENSSL_VERSION)" && python tools/diag_cme.py
