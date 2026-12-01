@@ -85,3 +85,4 @@ called_wib,coin,side,grade,entry,invalidation,take_profit,close_by_wib,basis
 2026-12-01 21:10,ETH,short,possible,1536.1,1684.19,1388.01,,"Breakdown short conditional sell"
 2026-12-01 21:10,BTC,long,none,,,,,"Long score 2; risk panel 55% up (crowd 2.19, more longs below)"
 2026-12-01 21:10,ETH,long,none,,,,,"Long score 2; risk panel 55% up"
+2026-12-01 21:21,BTC,short,skipped,60470.0,62300.0,58300,,"Wahyu skipped a discretionary short at 60,470 (tested medium view flipped to 55% up); the 61,000 limit was not live, so the 21:10 row saying filled is wrong"
