@@ -3,7 +3,8 @@ Data pasar di luar Binance futures, untuk melihat siapa yang menggerakkan harga:
   spot    : Coinbase, Kraken (AS) dan Binance, OKX, Bybit, Upbit (non-AS): harga, volume, volume beli agresif (taker)
   futures : Bybit dan OKX perpetual: harga, volume, volume beli agresif, open interest (USD), likuidasi (USD)
   funding : funding rate Binance, Bybit, OKX (biaya berkala antara long dan short, persen per periode)
-  CME     : volume dan open interest harian futures Bitcoin/Ether CME (kontrak besar + micro), dari situs CME Group
+  CME     : DIHENTIKAN 1 Des 2026 (ketentuan situs CME melarang pengambilan otomatis); dulu volume dan open interest
+            harian futures Bitcoin/Ether CME. Posisi CME mingguan: laporan CFTC (collector/cftc.py)
 
 Sumber: Coinalyze API (kunci COINALYZE_API_KEY yang sama dengan collector/coinalyze.py) dan cmegroup.com (CmeWS, publik).
 Simbol Coinalyze dicari dari daftar resmi (/exchanges, /spot-markets, /future-markets), bukan ditebak; pilihan dan semua
@@ -223,22 +224,13 @@ def main():
             bad += 1; status.record("markets_resolve", False, repr(e)); print(f"resolve GAGAL {e!r}", file=sys.stderr)
     else:
         print("COINALYZE_API_KEY kosong: bagian Coinalyze dilewati")
-    # CME menolak pengumpul ini (HTTP 403) sejak 28 Nov 2026; situs lain (dan pengambil halaman biasa) masih dilayani,
-    # jadi ini blokir terhadap pengumpul, bukan alamat yang berubah. Blokir tidak diakali (misalnya menyamar sebagai
-    # peramban): dicoba ulang sekali sehari dengan permintaan yang sama, dan 403 tidak dihitung sebagai kegagalan.
-    # Posisi CME tetap ada mingguan dari laporan CFTC (data/cftc). Data harian CME belum dipakai riset atau website.
-    if time.gmtime(now).tm_hour == 6:
-        try:
-            r = cme(now); status.record("markets_cme", True, f"hari lengkap {r}"); print("CME", r)
-        except urllib.error.HTTPError as e:
-            if e.code != 403: bad += 1
-            status.record("markets_cme", False, f"{e!r} (CME menolak pengumpul sejak 28 Nov 2026; dicoba sekali sehari; "
-                                                 "posisi CME mingguan dari CFTC)")
-            print(f"CME GAGAL {e!r}", file=sys.stderr)
-        except Exception as e:
-            bad += 1; status.record("markets_cme", False, repr(e)); print(f"CME GAGAL {e!r}", file=sys.stderr)
-    else:
-        print("CME: hanya dicoba jam 06 UTC (sekali sehari)")
+    # CME DIHENTIKAN 1 Des 2026. Sejak 28 Nov CME (Akamai) menjawab 403 dengan pesan: "This IP address is blocked due to
+    # suspected web scraping activity ... Use of scripts, software, spiders, robots ... is strictly prohibited by CME
+    # Group's website Data Terms of Use ... contact CME Group's Global Command Center (GCC) at gcc@cmegroup.com".
+    # Ketentuan situs melarang pengambilan otomatis, jadi pengumpulan ini tidak dijalankan lagi (juga tidak dengan versi
+    # Python lain yang kebetulan belum diblokir). Fungsi cme() dibiarkan hanya sebagai catatan. Posisi CME mingguan tetap
+    # dari laporan CFTC (data/cftc), yang publik. Data harian lama di data/markets/cme tidak dipakai riset atau website.
+    status.record("markets_cme", True, "dihentikan 1 Des 2026: ketentuan CME melarang pengambilan otomatis; posisi CME mingguan dari CFTC")
     sys.exit(1 if bad else 0)
 
 
