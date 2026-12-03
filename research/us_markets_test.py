@@ -85,7 +85,7 @@ def t3_t4(sym, nq, dxy, tnx):
         return np.nan
     D["nq24"] = [last(nqc, t) / last(nqc, t - 86400) - 1 for t in D.t]
     D["dx24"] = [last(dx, t) / last(dx, t - 86400) - 1 for t in D.t]
-    D["tn24"] = [(last(tn, t) - last(tn, t - 86400)) / 10 for t in D.t]
+    D["tn24"] = [last(tn, t) - last(tn, t - 86400) for t in D.t]   # ^TNX is already in percent (checked on the first download, 3 Dec)
     D["r24"] = [cmap.get(int(t) + 23 * 3600, np.nan) / cmap.get(int(t) - 3600, np.nan) - 1 for t in D.t]
     D = D[D.t >= nq.t.min() + 86400].copy(); D["p"] = per(D.t.values); D["N"] = D.nq24.abs() >= 0.02
     print(f"\n{sym[:3]}  T3 big move within 24h by old flags (0 to 3), with and without N (nq moved 2%+ in the 24h before)")

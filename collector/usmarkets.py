@@ -8,7 +8,7 @@ Symbols (Yahoo Finance chart API, the same free source as the money-flow tracker
   nq    NQ=F       Nasdaq 100 futures (CME, trades about 23 hours a day, Sunday evening to Friday evening New York time)
   es    ES=F       S&P 500 futures (CME, same hours)
   dxy   DX-Y.NYB   US dollar index (ICE)
-  us10y ^TNX       US 10-year Treasury yield, in percent x 10 as Yahoo gives it (42.1 = 4.21%)
+  us10y ^TNX       US 10-year Treasury yield in percent (4.23 = 4.23%), only during US trading hours
 First run per symbol: the last 729 days (Yahoo keeps hourly candles for about 2 years); later runs: the last 5 days.
 Only finished candles are stored (start + 1 hour <= now). Candles are merged by start time, so old rows are kept.
 Output: data/markets/us/{name}_1h.csv  t (candle start, UTC seconds), open, high, low, close, volume

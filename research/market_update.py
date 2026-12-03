@@ -146,6 +146,23 @@ def main():
     up = ev[(ev.t >= now_t - 3600) & (ev.t <= now_t + 14 * 86400)]
     print("EVENTS next 14 days (Principle 40: Fed decision and inflation report raise the big-move chance; expiries do not): "
           + ("; ".join(f"{r.date_wib} {r.time_wib} WIB {r.note}" for r in up.itertuples()) or "none"))
+    # US markets hour by hour (collector/usmarkets.py, Yahoo; Principle 46: a Nasdaq shock hour = when, not which way)
+    try:
+        import us_markets_test as umt
+        nq = umt.us("nq"); last = nq.iloc[-1]; d24 = nq[nq.t <= last.t - 86400 + 3600]
+        z = last.r / last.sd; shock = nq[(nq.t > now_t - 6 * 3600) & ((nq.r / nq.sd).abs() >= 3)]
+        parts = [f"Nasdaq 100 futures {last.close:,.0f}, last hour {100 * last.r:+.2f}% ({z:+.1f} normal swings), 24h "
+                 + (f"{100 * (last.close / d24.close.iloc[-1] - 1):+.1f}%" if len(d24) else "-")]
+        for nm, lab, unit in (("es", "S&P 500 futures", "%"), ("dxy", "dollar index", "%"), ("us10y", "10-year yield", "pt")):
+            d = umt.us(nm); x = d.iloc[-1]; y = d[d.t <= x.t - 86400 + 3600]
+            ch = (x.close - y.close.iloc[-1]) if unit == "pt" else 100 * (x.close / y.close.iloc[-1] - 1) if len(y) else float("nan")
+            parts.append(f"{lab} {x.close:,.2f} (24h {ch:+.2f}{unit})")
+        print(f"US MARKETS (candle {wib(int(last.t))} WIB): " + "; ".join(parts))
+        print("  NASDAQ SHOCK in the last 6 hours (|hour| >= 3 normal swings): " + (
+            ", ".join(f"{wib(int(r.t))} WIB {100 * r.r:+.2f}%" for r in shock.itertuples())
+            + " -> BTC/ETH big move within 6h about 2.3x as likely (12% vs 5%), direction NOT predictable (Principle 46)" if len(shock) else "none"))
+    except Exception as e:
+        print(f"US MARKETS: not available ({e!r})"[:200])
     import dvol_test
     for s_ in ("BTCUSDT", "ETHUSDT"):
         Dd = dvol_test.days(s_); med = Dd.ratio.median()
