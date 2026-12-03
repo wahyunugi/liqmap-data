@@ -163,7 +163,9 @@ def main():
               f" volume >=1.5x {'yes' if V else 'no'} -> {sc} of 3 flags: big move within 24h {100 * T.big[T.score == sc].mean():.0f}% in the past (n={(T.score == sc).sum()})")
     import support_zones as sz
     for s_ in ("BTCUSDT", "ETHUSDT"):
-        for r in sz.live(s_, 30)[-1:]:
+        ev_ = sz.live(s_, 10)[-1:]
+        if not ev_: print(f"  SUPPORT WATCH {s_[:3]} (Principle 43): no big-fall event in the last 10 days")
+        for r in ev_:
             verdict = {0: "HOLD likely (72%, Principle 43): long the zone", 1: "skip (hold 62%)", 2: "skip (about 50/50)", 3: "skip (about 50/50)"}[r["flags"]]
             print(f"  SUPPORT WATCH {r['coin']} (Principle 43): big-fall event {r['event']} WIB at {r['event_px']:,.1f}; support low {r['L']:,.1f};"
                   f" formed {r['formed']} (needs a bounce to {r['need_for_formation']:,.1f}); first bounce top {r['P']:,.1f};"
