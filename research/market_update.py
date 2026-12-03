@@ -68,6 +68,23 @@ def coin_block(sym, ref):
     r, rp = hs.iloc[-1], hs[hs.t <= ref].iloc[-1]
     big = lambda r: 100 * r.big_szL / (r.big_szL + r.big_szS)
     print(f"  Hyperliquid big long share {big(r):.1f}% (prev {big(rp):.1f}%), all {100 * r.szL / (r.szL + r.szS):.1f}%")
+    # LONGS AND SHORTS ADDED. (a) Hyperliquid tracked accounts: exact change in total long and short size (coins).
+    r24 = hs[hs.t <= r.t - 86400].iloc[-1]
+    for lab, a in (("since prev", rp), ("24h", r24)):
+        print(f"  ADDED Hyperliquid tracked accounts {lab}: longs {r.szL - a.szL:+,.0f} {c} (${(r.szL - a.szL) * r.mark / 1e6:+,.0f}M),"
+              f" shorts {r.szS - a.szS:+,.0f} {c} (${(r.szS - a.szS) * r.mark / 1e6:+,.0f}M) | big accounts: longs {r.big_szL - a.big_szL:+,.0f},"
+              f" shorts {r.big_szS - a.big_szS:+,.0f} | small-account sample: longs {r.sm_szL - a.sm_szL:+,.1f}, shorts {r.sm_szS - a.sm_szS:+,.1f}")
+    # (b) Binance estimate: every 5 minutes, open interest change (coins) sorted by the aggressive side of that bar:
+    #     OI up + more aggressive buying = longs opened; OI up + more selling = shorts opened;
+    #     OI down + more buying = shorts closed; OI down + more selling = longs closed. Approximation, not exact.
+    m = o[["t", "c", "v", "bv"]].merge(oi[["t", "c"]].rename(columns={"c": "oi"}), on="t").sort_values("t")
+    m["doi"] = m.oi.diff(); m["buy"] = (2 * m.bv - m.v) > 0
+    for lab, t0 in (("since prev", ref), ("24h", now - 86400)):
+        x = m[m.t > t0]
+        q = {"longs opened": x[(x.doi > 0) & x.buy].doi.sum(), "shorts opened": x[(x.doi > 0) & ~x.buy].doi.sum(),
+             "shorts closed": -x[(x.doi < 0) & x.buy].doi.sum(), "longs closed": -x[(x.doi < 0) & ~x.buy].doi.sum()}
+        print(f"  ADDED Binance estimate {lab} ({c}): " + ", ".join(f"{k} {v:,.0f} (${v * px / 1e6:,.0f}M)" for k, v in q.items())
+              + f" | net longs {q['longs opened'] - q['longs closed']:+,.0f}, net shorts {q['shorts opened'] - q['shorts closed']:+,.0f}")
     dh = arena.load(sym)[["t", "top_lsr"]].dropna()
     if len(dh):
         tl = dh.top_lsr.iloc[-1]; t24 = dh[dh.t <= dh.t.iloc[-1] - 86400].top_lsr.iloc[-1]

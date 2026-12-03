@@ -300,6 +300,10 @@ setiap kali website dibangun (tiap jam) oleh `research/board.py` lewat `pack_boa
 
 ## Peringatan big move ke ponsel (ntfy)
 
+**Sejak 3 Des 2026 ponsel hanya menerima peringatan gerakan besar yang akan datang** (volume 24 jam >= 2,6x, kuat >= 4x).
+Gerakan cepat, condong berbalik dan pesan papan sinyal tetap dihitung dan dicatat (`data/alerts/log.csv`,
+`data/alerts/board_log.csv`, kolom sent = muted), tidak dikirim.
+
 `collector/alerts.py` jalan tiap jam di workflow "collect" (langkah "Peringatan big move ke ponsel lewat ntfy").
 
 - **Kapan:** jam pertama volume futures 24 jam >= 2,6x median 30 hari (sekali per episode; episode selesai sesudah 24 jam

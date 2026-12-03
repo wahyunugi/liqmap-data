@@ -22,6 +22,9 @@ import arena, arena_chop as ch, board  # noqa: E402
 from alerts import send, fmt, wib  # noqa: E402
 
 DIR = os.path.join(ROOT, "data", "alerts")
+# Sejak 3 Des 2026 (permintaan Wahyu): pesan papan sinyal (trade baru, Great, heads-up) tidak dikirim ke ponsel lagi,
+# hanya dicatat di board_log.csv. Ponsel hanya menerima peringatan gerakan besar dari collector/alerts.py.
+SEND_BOARD = False
 STATE, LOG = os.path.join(DIR, "board_state.json"), os.path.join(DIR, "board_log.csv")
 COLS = ["t", "time_wib", "coin", "kind", "title", "sent"]
 
@@ -79,7 +82,8 @@ def run(now=None, topic=None, PS=None):
                          f"and joins the open short: two tested signals = Great short.\n"
                          f"Not a signal yet. Price {fmt(P['C'][-1], coin)}. Not financial advice."))
         for tc, kind, title, body in msgs:
-            if now - tc > 3 * 3600: sent = "late, not sent"
+            if not SEND_BOARD: sent = "muted"
+            elif now - tc > 3 * 3600: sent = "late, not sent"
             elif not topic: sent = "no topic"
             else:
                 try: sent = "yes" if send(topic, title, body, 5 if kind == "great" else 4) else "failed"

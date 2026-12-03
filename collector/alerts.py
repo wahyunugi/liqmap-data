@@ -31,6 +31,9 @@ DIR = os.path.join(ROOT, "data", "alerts")
 STATE, LOG = os.path.join(DIR, "state.json"), os.path.join(DIR, "log.csv")
 COLS = ["t", "time_wib", "coin", "kind", "volr", "price", "bm_pct", "up", "down", "acc", "lean", "sent"]
 SITE = "https://wahyunugi.github.io/liqmap-data/"
+# Sejak 3 Des 2026 (permintaan Wahyu) ponsel hanya menerima peringatan gerakan besar yang AKAN datang: "alert" (volume 24 jam
+# >= 2,6x) dan "strong" (>= 4x). Gerakan cepat (sudah terjadi) dan condong berbalik tetap dicatat di log, tidak dikirim.
+SEND = {"alert", "strong"}
 
 
 def wib(ts):
@@ -137,6 +140,7 @@ def run(now=None, topic=None):
                          acc=float(acc[k]) if acc[k] == acc[k] else float("nan"), lean=ln, sent="", r1=100 * r1,
                          oir=float(oir[k]) if oir[k] == oir[k] else float("nan"))
                 if first: r["sent"] = "replay"
+                elif kind not in SEND: r["sent"] = "muted"            # Wahyu, 3 Dec 2026: only upcoming big-move warnings
                 elif now - tc > 6 * 3600: r["sent"] = "late, not sent"
                 elif not topic: r["sent"] = "no topic"
                 else:
