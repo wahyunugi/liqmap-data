@@ -120,11 +120,13 @@ def v4(D):
     f["fng"] = f.value.astype(int)
     # long BTC history (Bitstamp daily via the money-flow file) for 2018-2020, our hourly data from 2020
     b = pd.read_csv(os.path.join(ROOT, "data/moneyflow/prices/BTC-USD.csv")); b["d"] = pd.to_datetime(b.date)
-    b = b.set_index("d").close; r14 = (b.shift(-14) / b - 1).rename("r14b")
+    bs = pd.read_csv(os.path.join(ROOT, "research/data/daily_bitstamp.csv")); bs = bs[bs.pair == "btcusd"]; bs["d"] = pd.to_datetime(bs.date)
+    b = pd.concat([bs[bs.d < b.d.min()][["d", "close"]], b[["d", "close"]]]).set_index("d").close   # Bitstamp before Dec 2021
+    b = b[~b.index.duplicated()].sort_index(); r14 = (b.shift(-14) / b - 1).rename("r14b")
     rr = b.pct_change(); bm7 = (b.shift(-7) / b - 1).abs() >= 3 * rr.rolling(30).std() * np.sqrt(7)
     M = f.set_index("d")[["fng"]].join(r14).join(bm7.rename("big7b")).dropna()
     M["per"] = np.where(M.index < "2023-01-01", "2018-22", "2023-26")
-    print(f"\nV4 Fear and Greed: {len(M)} days from {M.index.min():%Y-%m-%d} (prices: money-flow BTC-USD daily)")
+    print(f"\nV4 Fear and Greed: {len(M)} days from {M.index.min():%Y-%m-%d} (prices: Bitstamp daily to Nov 2021, then money-flow BTC-USD)")
     for per in ("2018-22", "2023-26"):
         g = M[M.per == per]; ef, eg = g[g.fng <= 20], g[g.fng >= 80]; q = pd.qcut(g.fng, 5, labels=False, duplicates="drop")
         print(f"  {per}: extreme fear -> 14 days later higher {pc((ef.r14b > 0).mean(), len(ef))};"

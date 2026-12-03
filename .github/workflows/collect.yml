@@ -109,17 +109,7 @@ jobs:
         timeout-minutes: 6
         run: python collector/bookdepth_archive.py
 
-      - name: Cek sekali sumber data gratis (posisi, stop, likuidasi, berita) dari server GitHub
-        if: always()
-        continue-on-error: true
-        timeout-minutes: 4
-        run: python collector/probe_sources.py
 
-      - name: Unduh sekali riwayat untuk menilai nilai data kandidat (Fear and Greed, rasio OKX, stop Hyperliquid)
-        if: always()
-        continue-on-error: true
-        timeout-minutes: 6
-        run: python collector/probe_value.py
 
       - name: Simpan status Hyperliquid ke cache
         if: always()
