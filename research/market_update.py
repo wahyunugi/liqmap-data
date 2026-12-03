@@ -161,6 +161,14 @@ def main():
         E = bool(((evt.t >= now_t) & (evt.t < now_t + 86400)).any()); R = ratio >= med; V = vr >= 1.5; sc = int(E) + int(R) + int(V)
         print(f"  RISK SCORE {s_[:3]} (Principle 42): event in next 24h {'yes' if E else 'no'}, DVOL ratio high {'yes' if R else 'no'},"
               f" volume >=1.5x {'yes' if V else 'no'} -> {sc} of 3 flags: big move within 24h {100 * T.big[T.score == sc].mean():.0f}% in the past (n={(T.score == sc).sum()})")
+    import support_zones as sz
+    for s_ in ("BTCUSDT", "ETHUSDT"):
+        for r in sz.live(s_, 30)[-1:]:
+            verdict = {0: "HOLD likely (72%, Principle 43): long the zone", 1: "skip (hold 62%)", 2: "skip (about 50/50)", 3: "skip (about 50/50)"}[r["flags"]]
+            print(f"  SUPPORT WATCH {r['coin']} (Principle 43): big-fall event {r['event']} WIB at {r['event_px']:,.1f}; support low {r['L']:,.1f};"
+                  f" formed {r['formed']} (needs a bounce to {r['need_for_formation']:,.1f}); first bounce top {r['P']:,.1f};"
+                  f" flags {r['flags']} (crowd>=2.5 {r['F1']}, open interest up since event {r['F2']}, crowd up since event {r['F3']}) -> {verdict};"
+                  f" zone long: buy {r['long_entry']:,.1f}, stop {r['long_stop']:,.1f}, target {r['long_target']:,.1f}; outcome so far {r['outcome_so_far']}")
     for c in ("BTC", "ETH"): book(c)
     bands = json.loads(subprocess.run(["node", f"{ROOT}/research/bands.js"], capture_output=True, text=True, check=True).stdout)
     print("\nliquidation map totals $M within 1/2/3/5/8% (longs below | shorts above)")
