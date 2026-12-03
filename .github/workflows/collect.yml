@@ -97,6 +97,18 @@ jobs:
         timeout-minutes: 4
         run: python collector/usmarkets.py
 
+      - name: Order book Binance spot dan Coinbase BTC/ETH (3 cuplikan, median; gagal tidak menghentikan pengumpulan)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python collector/books.py
+
+      - name: Riwayat kedalaman order book Binance futures dari arsip publik Binance (maks 4 menit per jalan; gagal tidak menghentikan pengumpulan)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python collector/bookdepth_archive.py
+
       - name: Simpan status Hyperliquid ke cache
         if: always()
         uses: actions/cache/save@v4

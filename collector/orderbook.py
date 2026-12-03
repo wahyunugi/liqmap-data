@@ -6,7 +6,8 @@ levels are grouped by significant figures:
   nSigFigs 2 -> BTC in $1,000 steps (about +/- $20,000), ETH in $100 steps (about +/- $2,000)
 Each run takes 3 snapshots 20 seconds apart and keeps the MEDIAN size per price level, so one big order that appears for
 a few seconds (or a fake order that is pulled) counts less. A snapshot is only a rough guide: books change every second.
-Only Hyperliquid: Binance, Bybit and OKX order books are not reachable from the collector.
+Binance spot and Coinbase books: collector/books.py. Binance futures books (live API blocked from GitHub): history
+from Binance's public archive, collector/bookdepth_archive.py.
 Standard library only: this step runs before the workflow installs pandas.
 
 Output: data/orderbook/hyperliquid/{COIN}_{YYYY-MM}.csv with columns
