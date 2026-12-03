@@ -91,6 +91,12 @@ jobs:
         timeout-minutes: 5
         run: python collector/deribit.py
 
+      - name: Pasar AS per jam (futures Nasdaq dan S&P, indeks dolar, imbal hasil 10 tahun; Yahoo; gagal tidak menghentikan pengumpulan)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python collector/usmarkets.py
+
       - name: Simpan status Hyperliquid ke cache
         if: always()
         uses: actions/cache/save@v4
