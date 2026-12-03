@@ -1,0 +1,125 @@
+{
+ "t": 1796317873,
+ "results": [
+  {
+   "name": "hyperliquid_trigger_orders",
+   "url": "https://api.hyperliquid.xyz/info",
+   "status": 200,
+   "bytes": 2,
+   "seconds": 0.3,
+   "start": "[]"
+  },
+  {
+   "name": "okx_liquidation_orders",
+   "url": "https://www.okx.com/api/v5/public/liquidation-orders?instType=SWAP&uly=BTC-USDT&state=filled&limit=5",
+   "status": 200,
+   "bytes": 773,
+   "seconds": 0.4,
+   "start": "{\"code\":\"0\",\"data\":[{\"details\":[{\"bkLoss\":\"0\",\"bkPx\":\"53760.4\",\"ccy\":\"\",\"posSide\":\"long\",\"side\":\"sell\",\"sz\":\"0.01\",\"time\":1796317659508,\"ts\":\"1796317659508\"},{\"bkLoss\":\"0\",\"bkPx\":\"53766.5\",\"ccy\":\"\",\"posSide\":\"long\",\"side\":\"sell\",\"sz\":\"0.48\",\"time\":1796317658606,\"ts\":\"1796317658606\"},{\"bkLoss\":\"0\",\"bkPx\":\"53765.9\",\"ccy\":\"\",\"posSide\":\"long\",\"side\":\"sell\",\"sz\":\"7.66\",\"time\":1796317658603,\"ts\":\"1796317658603\"},{\"bkLoss\":\"0\",\"bkPx\":\"53765.9\",\"ccy\":\"\",\"posSide\":\"long\",\"side\":\"sell\",\"sz\":\"1.1\",\"time\":1796317658592,\"ts\":\"1796317658592\"},{\"bkLoss\":\"0\",\"bkPx\":\"53765.9\",\"ccy\":\"\",\"posSide\":\"long\",\"side\":\""
+  },
+  {
+   "name": "okx_account_ratio",
+   "url": "https://www.okx.com/api/v5/rubik/stat/contracts/long-short-account-ratio?ccy=BTC&period=1H",
+   "status": 200,
+   "bytes": 17936,
+   "seconds": 0.2,
+   "start": "{\"code\":\"0\",\"data\":[[\"1796317200000\",\"3.64\"],[\"1796313600000\",\"3.66\"],[\"1796310000000\",\"4.06\"],[\"1796306400000\",\"4.05\"],[\"1796302800000\",\"3.74\"],[\"1796299200000\",\"3.28\"],[\"1796295600000\",\"3.66\"],[\"1796292000000\",\"3.56\"],[\"1796288400000\",\"3.42\"],[\"1796284800000\",\"4.29\"],[\"1796281200000\",\"4.2\"],[\"1796277600000\",\"3.98\"],[\"1796274000000\",\"3.75\"],[\"1796270400000\",\"3.26\"],[\"1796266800000\",\"3.08\"],[\"1796263200000\",\"3.05\"],[\"1796259600000\",\"3.12\"],[\"1796256000000\",\"3.16\"],[\"1796252400000\",\"3.13\"],[\"1796248800000\",\"3.04\"],[\"1796245200000\",\"3.02\"],[\"1796241600000\",\"2.92\"],[\"1796238000000\",\"2.96\"],[\"1796"
+  },
+  {
+   "name": "okx_open_interest",
+   "url": "https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=BTC-USDT-SWAP",
+   "status": 200,
+   "bytes": 185,
+   "seconds": 0.2,
+   "start": "{\"code\":\"0\",\"data\":[{\"instId\":\"BTC-USDT-SWAP\",\"instType\":\"SWAP\",\"oi\":\"3757084.8900000213\",\"oiCcy\":\"37570.848900000213\",\"oiUsd\":\"2024354909.580911476653\",\"ts\":\"1796317834984\"}],\"msg\":\"\"}"
+  },
+  {
+   "name": "bybit_account_ratio",
+   "url": "https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=BTCUSDT&period=1h&limit=2",
+   "status": 403,
+   "bytes": 96,
+   "seconds": 0.1,
+   "start": "{\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+  },
+  {
+   "name": "dydx_markets",
+   "url": "https://indexer.dydx.trade/v4/perpetualMarkets?ticker=BTC-USD",
+   "status": 200,
+   "bytes": 581,
+   "seconds": 0.6,
+   "start": "{\"markets\":{\"BTC-USD\":{\"clobPairId\":\"0\",\"ticker\":\"BTC-USD\",\"status\":\"ACTIVE\",\"oraclePrice\":\"53846.08335\",\"priceChange24H\":\"-5579.41466\",\"volume24H\":\"8814926.3987\",\"trades24H\":2814,\"nextFundingRate\":\"0.0000000875\",\"initialMarginFraction\":\"0.02\",\"maintenanceMarginFraction\":\"0.012\",\"openInterest\":\"172.6317\",\"atomicResolution\":-10,\"quantumConversionExponent\":-9,\"tickSize\":\"1\",\"stepSize\":\"0.0001\",\"stepBaseQuantums\":1000000,\"subticksPerTick\":100000,\"marketType\":\"CROSS\",\"openInterestLowerCap\":\"0\",\"openInterestUpperCap\":\"0\",\"baseOpenInterest\":\"782.0931\",\"defaultFundingRate1H\":\"0\"}}}"
+  },
+  {
+   "name": "gdelt_bitcoin_volume",
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=bitcoin&mode=timelinevolraw&format=json&timespan=1d",
+   "status": 429,
+   "bytes": 444,
+   "seconds": 14.2,
+   "start": "Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the-new-web-ngrams-dataset-to-find-relevant-coverage/. For trend analysis, please see our daily newsletter briefings: https://blog.gdeltproject.org/announcing-our-new-daily-todays-trends-on-capitol-hill-todays-media-trends-newsletter-briefings/.\n\n"
+  },
+  {
+   "name": "gdelt_bitcoin_articles",
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=bitcoin&mode=artlist&maxrecords=3&format=json&timespan=6h",
+   "status": 200,
+   "bytes": 2,
+   "seconds": 21.5,
+   "start": "{}"
+  },
+  {
+   "name": "coindesk_rss",
+   "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+   "status": 200,
+   "bytes": 30676,
+   "seconds": 0.2,
+   "start": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\">\n  <channel>\n    <title>CoinDesk: Bitcoin, Ethereum, Crypto News and Price Data</title>\n    <link>https://www.coindesk.com/</link>\n    <atom:link rel=\"self\" type=\"application/rss+xml\" href=\"https://"
+  },
+  {
+   "name": "cointelegraph_rss",
+   "url": "https://cointelegraph.com/rss",
+   "status": 200,
+   "bytes": 53919,
+   "seconds": 0.1,
+   "start": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\">\n  <channel>\n    <title>Cointelegraph.com News</title>\n    <link>https://cointelegraph.com</link>\n    <atom:link href=\"https://cointelegraph.com/rss\" rel=\"self\" type=\"application/rss+xml\"/>\n    <des"
+  },
+  {
+   "name": "theblock_rss",
+   "url": "https://www.theblock.co/rss.xml",
+   "status": 200,
+   "bytes": 33499,
+   "seconds": 0.1,
+   "start": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"\n    xmlns:content=\"http://purl.org/rss/1.0/modules/content/\"\n    xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\"\n    xmlns:dc=\"http://purl.org/dc/elements/1.1/\"\n    xmlns:atom=\"http://www.w3.org/2005/Atom\"\n    xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\"\n    xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\"\n    xmlns:media=\"http://search.yahoo.com/mrss/\"\n    >\n\n<channel>\n    <title>The Block</title>\n    <link>https://www.theblock.co</link>\n    <atom:link href=\"https://www.theblock.co/rss.xml\" rel=\"self\" type=\"application/r"
+  },
+  {
+   "name": "decrypt_rss",
+   "url": "https://decrypt.co/feed",
+   "status": 200,
+   "bytes": 41901,
+   "seconds": 0.1,
+   "start": "<?xml version='1.0' encoding='utf-8' ?>\n<rss\n  version=\"2.0\"\n  xmlns:content=\"http://purl.org/rss/1.0/modules/content/\"\n  xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\"\n  xmlns:dc=\"http://purl.org/dc/elements/1.1/\"\n  xmlns:atom=\"http://www.w3.org/2005/Atom\"\n  xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\"\n  xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\"\n  xmlns:media=\"http://search.yahoo.com/mrss/\"\n  xmlns:snf=\"http://www.smartnews.be/snf\"\n>\n  <channel>\n    <title>Decrypt</title>\n    <description>What&amp;#039;s new in crypto and the advent of the decentralized web.</descripti"
+  },
+  {
+   "name": "google_news_rss",
+   "url": "https://news.google.com/rss/search?q=bitcoin&hl=en-US&gl=US&ceid=US:en",
+   "status": 200,
+   "bytes": 136482,
+   "seconds": 0.6,
+   "start": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><rss version=\"2.0\" xmlns:media=\"http://search.yahoo.com/mrss/\"><channel><generator>NFE/5.0</generator><title>\"bitcoin\" - Google News</title><link>https://news.google.com/search?q=bitcoin&amp;hl=en-US&amp;gl=US&amp;ceid=US:en</link><language>en-US</language><webMaster>news-webmaster@google.com</webMaster><copyright>Copyright \u00a9 2026 Google. All rights reserved. This XML feed is made available solely for the purpose of rendering Google News results within a personal feed reader for personal, non-commercial use. Any other use of the feed is e"
+  },
+  {
+   "name": "polymarket_markets",
+   "url": "https://gamma-api.polymarket.com/markets?limit=2&closed=false&order=volume24hr&ascending=false",
+   "status": 200,
+   "bytes": 16242,
+   "seconds": 0.2,
+   "start": "[{\"id\":\"3215007\",\"question\":\"Will there be no change in Fed interest rates after the December 2026 meeting?\",\"conditionId\":\"0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0\",\"slug\":\"will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635\",\"resolutionSource\":\"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm\",\"endDate\":\"2026-12-09T23:59:00Z\",\"liquidity\":\"887525.58932\",\"startDate\":\"2026-07-30T00:43:48.912145Z\",\"image\":\"https://polymarket-upload.s3.us-east-2.amazonaws.com/fed-decision-in-september-762-c4RyWuxRPo1L.jpg\",\"icon\""
+  },
+  {
+   "name": "fear_greed",
+   "url": "https://api.alternative.me/fng/?limit=2",
+   "status": 200,
+   "bytes": 315,
+   "seconds": 0.2,
+   "start": "{\n\t\"name\": \"Fear and Greed Index\",\n\t\"data\": [\n\t\t{\n\t\t\t\"value\": \"13\",\n\t\t\t\"value_classification\": \"Extreme Fear\",\n\t\t\t\"timestamp\": \"1796256000\",\n\t\t\t\"time_until_update\": \"24527\"\n\t\t},\n\t\t{\n\t\t\t\"value\": \"12\",\n\t\t\t\"value_classification\": \"Extreme Fear\",\n\t\t\t\"timestamp\": \"1796169600\"\n\t\t}\n\t],\n\t\"metadata\": {\n\t\t\"error\": null\n\t}\n}"
+  }
+ ]
+}
