@@ -171,6 +171,17 @@ def main():
                   f" formed {r['formed']} (needs a bounce to {r['need_for_formation']:,.1f}); first bounce top {r['P']:,.1f};"
                   f" flags {r['flags']} (crowd>=2.5 {r['F1']}, open interest up since event {r['F2']}, crowd up since event {r['F3']}) -> {verdict};"
                   f" zone long: buy {r['long_entry']:,.1f}, stop {r['long_stop']:,.1f}, target {r['long_target']:,.1f}; outcome so far {r['outcome_so_far']}")
+            # money logic, principles 44 and 45 (Wahyu, 3 Dec 2026): did the crowd thin out after the low, and are longs rebuilding?
+            if r["acc_form"] is None:
+                print(f"  MONEY LOGIC {r['coin']}: support not formed yet; crowd at the low {r['acc_low']}, now {r['acc_last']}"
+                      f" (when it forms: crowd lower than at the low -> held ~80%, and under 2.5 -> ~92%; not lower -> coin flip)")
+            else:
+                p44 = ("crowd thinned after the low" + (" and is under 2.5 -> held ~92% (P44)" if r["acc_form"] < 2.5 else " but still >= 2.5 -> held ~73% (P44)")
+                       ) if r["P44_flush"] else "crowd did NOT thin after the low -> coin flip, skip (P44)"
+                w = (f"W1 FIRED {r['W1_first']} WIB: crowd back at its low level and open interest >2% above formation -> broke ~70% (P45)" if r["W1"]
+                     else "W1 not fired" + ("; crowd is back at its low level (W1b) -> coin flip" if r["W1b"] else "; crowd never back at its low level -> held 80-90% so far (W1b)"))
+                print(f"  MONEY LOGIC {r['coin']}: crowd at low {r['acc_low']}, at formation {r['acc_form']}, now {r['acc_last']}; open interest vs formation {r['oi_vs_form']:+.1f}%;"
+                      f" {p44}; {w}. Also check: Nasdaq day of -2% or worse while waiting (weak, P45), ETF/spot flows (Principle 4)")
     for c in ("BTC", "ETH"): book(c)
     bands = json.loads(subprocess.run(["node", f"{ROOT}/research/bands.js"], capture_output=True, text=True, check=True).stdout)
     print("\nliquidation map totals $M within 1/2/3/5/8% (longs below | shorts above)")

@@ -98,6 +98,7 @@ h1{font-size:1.2rem;font-weight:600;margin:0;letter-spacing:.01em}
 .crowdtab{overflow-x:auto}
 .crowdtab table{min-width:640px}
 .cotnote{color:var(--muted);font-size:.82rem;margin:0;max-width:110ch}
+.core{max-width:110ch;margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--fg);border-radius:6px;font-size:.88rem;line-height:1.5}.core h3{margin:0 0 6px;font-size:.95rem}.core ol{margin:4px 0 0;padding-left:20px}.core li{margin:2px 0}.core .foot{color:var(--muted);font-size:.76rem;margin-top:6px}
 .rules{margin:0;padding-left:1.4em;display:grid;gap:8px;font-size:.88rem;line-height:1.5;max-width:110ch}
 .rules b{color:var(--fg)} .rules li{color:#c3c8d2}
 .rulecard{margin:0 0 12px;max-width:110ch;overflow-x:auto}.rulecard table{width:100%;border-collapse:collapse;font:400 .82rem var(--font-num)}.rulecard th,.rulecard td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.rulecard thead th{color:var(--muted);font-weight:400;white-space:normal}.rulecard tbody th{text-align:left;color:var(--fg)}.rulecard .foot{color:var(--muted);font-size:.76rem;margin-top:6px;line-height:1.45}
@@ -188,6 +189,18 @@ h1{font-size:1.2rem;font-weight:600;margin:0;letter-spacing:.01em}
         <tbody id="rulecardbody"></tbody>
       </table>
       <div class="foot">Zones: accounts under 2, 2 to 3, above 3; top traders under 1.2, 1.2 to 1.9, above 1.9. Past results in each zone from 336 lows and 589 highs on 8 coins (Dec 2021 to Nov 2026); average over all zones: lows 49%, highs 35%. The two ratios together were checked by fitting on seven coins and testing on the eighth, in turn (score 0.65 for lows and 0.62 for highs, where 0.5 is useless and 1 is perfect), so this shifts the odds, it does not decide them. The top-trader figure comes from Binance's daily archive and can be a day old. Longs in loss: the estimated share of open Binance contracts that were opened above the current price, worked out from hourly changes in open interest (see principle 8); when it was above 95%, lows worked less often (37% against 49%), but that gap is not statistically firm.</div>
+    </div>
+    <div class="core" id="core">
+      <h3>Core principle: follow the money (money logic)</h3>
+      Price tends to go where the most money can be taken. The crowd of small accounts is that money: when they pile in long, their forced sells sit below the price as fuel. Read every low and every bounce by asking where the crowd's money is and whether it is still being added.
+      <ol>
+        <li><b>A crowded long side falls.</b> BTC with 2.5 or more accounts long per short: lower 14 days later about 70% of the time (both periods), wherever the liquidation money sat (principle 44).</li>
+        <li><b>Price does not rise "to build more longs".</b> Longs pile in on the way down; a rise makes the crowd shrink (0 of 34 rises left the crowd higher). The fuel is built by drops and dip buying (principle 44).</li>
+        <li><b>A low lasts when the crowd leaves it.</b> Crowd lower at the first real bounce than at the low: held about 80%; and under 2.5: about 92%. Crowd not lower: a coin flip, skip (principle 44).</li>
+        <li><b>A support breaks when the fuel is rebuilt under it.</b> While price sits on support, the crowd back at its level at the low with open positions 2% or more above formation: broke about 70%. Crowd never back at its low level: held 80 to 90% (principle 45).</li>
+        <li><b>Real money confirms, it does not lead.</b> ETF and spot buying come after real bottoms; steady outflows during a bounce are a warning (principle 4).</li>
+      </ol>
+      <div class="foot">Not proven and used only as context: where the liquidation pile sits, on its own, with the crowd under 2.5 (no edge); a Nasdaq 100 day of minus 2% or worse while price sits on support (broke 64% and 44%, too few cases). Idea from Wahyu, 3 Dec 2026; numbers from research/money_logic.py, crowd_drop_size.py and support_rebuild.py.</div>
     </div>
     <ol class="rules">
       <li><b>Watch who is already long, small accounts and big ones.</b> At 411 lows across 8 coins, the more Binance accounts were long, the less often the low worked: under 1.5 long accounts per short account 69% won, 1.5 to 2.0 56%, 2.0 to 2.5 49%, 2.5 to 3.0 45%, 3.0 to 4.0 41%, above 4.0 37%. The top-trader ratio (the largest accounts, by position size) is the stronger signal: lowest two fifths (ratio under about 1.2) won 62% to 69%, the highest fifth (above about 1.9) won 28%. For a long entry, wait for both to come down. <span class="rulenow" id="rulenow"></span></li>

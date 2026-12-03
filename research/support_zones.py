@@ -168,13 +168,28 @@ def live(sym, days=30):
             if pk / lowr - 1 >= s: kf = q; break
         k = kf if kf is not None else n - 1
         f1, f2, f3 = acc[k] >= 2.5, oi[k] > oi[i], acc[k] > acc[i]
-        res = None
+        res = None; ko = n
         if kf is not None:
             res = "none"
             for q in range(kf + 1, n):
-                if C[q] < lowr * 0.99: res = "break"; break
-                if H[q] > pk * (1 + 0.5 * s): res = "hold"; break
-        out.append(dict(coin=sym[:3], event=pd.to_datetime(t[i] + 7 * 3600, unit="s").strftime("%d %b %H:%M"), event_px=C[i], sw=round(s, 4),
+                if C[q] < lowr * 0.99: res = "break"; ko = q; break
+                if H[q] > pk * (1 + 0.5 * s): res = "hold"; ko = q; break
+        # money logic (principles 44 and 45): crowd at the hour of the low, at formation, and since formation
+        k_low = i + int(np.argmin(L[i:(kf if kf is not None else n - 1) + 1]))
+        end = ko   # watched from formation until the support held or broke (or until now), as tested
+        w1 = w1b = None; first_w1 = None
+        if kf is not None:
+            for q in range(kf + 1, end):
+                if acc[q] == acc[q] and acc[q] >= acc[k_low]:
+                    w1b = True
+                    if oi[q] > oi[kf] * 1.02 and first_w1 is None: first_w1 = q
+            w1b = bool(w1b); w1 = first_w1 is not None
+        money = dict(acc_low=round(acc[k_low], 2), acc_form=round(acc[kf], 2) if kf is not None else None,
+                     acc_last=round(acc[n - 1], 2), oi_vs_form=round(100 * (oi[min(ko, n - 1)] / oi[kf] - 1), 1) if kf is not None else None,
+                     P44_flush=(acc[kf] < acc[k_low]) if kf is not None else None, W1=w1, W1b=w1b,
+                     W1_first=pd.to_datetime(t[first_w1] + 7 * 3600, unit="s").strftime("%d %b %H:%M") if first_w1 else None,
+                     t_form=int(t[kf]) if kf is not None else None)
+        out.append(dict(**money, coin=sym[:3], event=pd.to_datetime(t[i] + 7 * 3600, unit="s").strftime("%d %b %H:%M"), event_px=C[i], sw=round(s, 4),
                         formed=pd.to_datetime(t[kf] + 7 * 3600, unit="s").strftime("%d %b %H:%M") if kf else "not yet",
                         L=lowr, P=pk, need_for_formation=round(lowr * (1 + s), 1), F1=f1, F2=f2, F3=f3, flags=int(f1) + int(f2) + int(f3),
                         acc_event=round(acc[i], 2), acc_now=round(acc[k], 2), outcome_so_far=res,
