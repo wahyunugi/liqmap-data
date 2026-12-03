@@ -22,7 +22,7 @@ S3 = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
 FILES = "https://data.binance.vision/"
 UA = "liqmap-data collector (https://github.com/wahyunugi/liqmap-data)"
 SYMS = ("BTCUSDT", "ETHUSDT")
-MAX_FILES, BUDGET = 80, 240
+MAX_FILES, BUDGET = 120, 240          # per run, shared equally between the coins
 COLS = ["t", "pct", "depth", "notional", "snaps"]
 
 
@@ -102,12 +102,12 @@ def run(fetch=fetch, max_files=MAX_FILES, budget=BUDGET):
         todo = [k for k in reversed(ks) if k.split("-bookDepth-")[1][:10] not in done]   # newest first
         st["first"], st["last"], st["available"] = (ks[0].split("-bookDepth-")[1][:10] if ks else None,
                                                    ks[-1].split("-bookDepth-")[1][:10] if ks else None, len(ks))
-        got = []
+        got = []; n_sym = 0; t_sym = time.time()
         for k in todo:
-            if done_n >= max_files or time.time() - t0 > budget: break
+            if n_sym >= max_files // len(SYMS) or time.time() - t_sym > budget / len(SYMS): break
             day = k.split("-bookDepth-")[1][:10]
             try:
-                got += hourly(fetch(FILES + k)); done.add(day); done_n += 1
+                got += hourly(fetch(FILES + k)); done.add(day); n_sym += 1
             except Exception as e:
                 print(f"{sym} {day}: failed {e!r}"[:200], file=sys.stderr); bad += 1
                 if bad > 10: break
