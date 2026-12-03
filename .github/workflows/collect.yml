@@ -115,6 +115,12 @@ jobs:
         timeout-minutes: 4
         run: python collector/probe_sources.py
 
+      - name: Unduh sekali riwayat untuk menilai nilai data kandidat (Fear and Greed, rasio OKX, stop Hyperliquid)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python collector/probe_value.py
+
       - name: Simpan status Hyperliquid ke cache
         if: always()
         uses: actions/cache/save@v4
