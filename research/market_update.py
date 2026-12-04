@@ -129,7 +129,7 @@ def book(coin):
         x = d[d.side == side].sort_values("px", ascending=side == "ask")
         thick = ", ".join(f"{r.px:,.0f} ${r.usd / 1e6:.1f}M" for r in x.nlargest(3, "usd").itertuples())
         thin = ", ".join(f"{r.px:,.0f}" for r in x.itertuples() if r.usd < 0.2 * med)
-        print(f"  ORDER BOOK {coin} (Hyperliquid, {wib(d.t.iloc[0])} WIB, ${d.step.iloc[0]:g} steps) {word}: total ${x.usd.sum() / 1e6:.0f}M;"
+        print(f"  ORDER BOOK (context only: book imbalance did not predict direction, see found-not-to-work note) {coin} (Hyperliquid, {wib(d.t.iloc[0])} WIB, ${d.step.iloc[0]:g} steps) {word}: total ${x.usd.sum() / 1e6:.0f}M;"
               f" thickest {thick}; thin (<20% of median level) {thin or 'none'}")
 
 
