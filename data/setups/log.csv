@@ -123,3 +123,7 @@ called_wib,coin,side,grade,entry,invalidation,take_profit,close_by_wib,basis
 2026-12-03 17:17,ETH,short,great,1664.76,1826.66,,2026-12-10 08:00,"Funding-extremes and momentum shorts held"
 2026-12-03 17:17,BTC,long,none,,,,,"Long score 1; risk panel 42% up; risk score 2 flags (45%)"
 2026-12-03 17:17,ETH,long,none,,,,,"Long score 1; risk panel 15% up; risk score 2 flags (48%)"
+2026-12-04 09:21,BTC,short,great,52861.8,57714.87,,,"20-day breakout short (score 4) fired 07:00 WIB plus crowd-ratio short extended 1 day; crowd 4.22 rising, support not formed (flags 2); exit: close beyond opposite 10-day extreme. Caveat: crowd 2.5+ with extreme fear (F&G 13) was higher 14d later 59% (context, not a rule)"
+2026-12-04 09:21,ETH,long,possible,1524.7,1463.3,1664.6,2026-12-11 09:00,"Support-zone long (P43 flags 0; P44 crowd 2.84 -> 2.31, under 2.5, held ~92%); limit order, price 1,601 at call; conflicts with paper ETH shorts"
+2026-12-04 09:21,BTC,long,none,,,,,"Long score 2 (needs 3); support not formed; crowd rising since the low (P44/P45 warning)"
+2026-12-04 09:21,ETH,short,none,,,,,"No new short: support formed with crowd thinned (P44); paper shorts held by their own rules"
