@@ -131,3 +131,7 @@ called_wib,coin,side,grade,entry,invalidation,take_profit,close_by_wib,basis
 2026-12-04 20:32,ETH,long,possible,1524.7,1463.3,1664.6,2026-12-11 09:00,"Support-zone long still valid (P43 flags 0, P44 crowd 2.48 under 2.5); morning limit missed by $9 (low 1,533.79); cancel if crowd reaches 2.84 (W1, open interest already +3.4% vs formation)"
 2026-12-04 20:32,BTC,long,none,,,,,"Support not formed (needs 54,379); flags 2; risk panel 15% up"
 2026-12-04 20:32,ETH,short,none,,,,,"Support formed, crowd thinned (P44); paper shorts held by their own rules"
+2026-12-05 06:04,BTC,short,great,48048.1,57714.87,,,"Tested shorts held (crowd ratio, funding, momentum, 20-day breakout); new low 47,458; crowd 4.29; Nasdaq futures -2.7% 24h; invalidation now 20% away, poor for a new entry"
+2026-12-05 06:04,ETH,long,possible,1524.7,1463.3,1664.6,2026-12-11 09:00,"Zone long FILLED (low 1,492.58 at 04:55); P43 flags 0 still; warnings: crowd 2.60 rising above 2.5, Hyperliquid real long liquidations 20,849 ETH at 1,450 to 1,500, BTC breaking down"
+2026-12-05 06:04,BTC,long,none,,,,,"Support not formed (needs 51,534); flags 2; crowd 4.29"
+2026-12-05 06:04,ETH,short,none,,,,,"Support formed, no new short; paper shorts held by their own rules"
