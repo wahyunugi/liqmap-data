@@ -217,5 +217,9 @@ def main():
               f" 3-day funding {rc.f3:.4f}, score long {arena.rank_of(P, k, 1)} short {arena.rank_of(P, k, -1)}")
 
 
+def _standard_reminder():
+    print("\nREPORT FORMAT: STANDARDS.md S1 (data tables, explanation, then the Decision box: ENTER / IF-THEN / WAIT per coin; tested orders only, conflicts = WAIT)")
+
+
 if __name__ == "__main__":
-    main()
+    main(); _standard_reminder()

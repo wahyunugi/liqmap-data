@@ -1,0 +1,82 @@
+# Standards
+
+Working standards for this project. Each one is dated. A standard changes only by writing the new version here, with
+the date and the reason, so the old way of working can always be traced. Principles (findings) live on the website;
+this file is about HOW we work and report.
+
+Goal of the whole project: data backed, high quality decisions. Not commentary.
+
+---
+
+## S1. Market update (v2, 5 Dec 2026)
+
+Why v2: on 5 Dec 2026 Wahyu pointed out that updates mixed tested signals with untested opinions ("but maybe"),
+which made clear tested calls (for example the BTC short from 59k to 61k) look uncertain, and he missed them.
+Trading here is for income, not fun, so every update must end in a decision he can act on.
+
+### Order of the update
+1. Data first, in tables, every number with its source:
+   price, positioning (crowd, open interest, funding, top traders, Hyperliquid), longs and shorts opened and closed,
+   liquidations, volume, flows (ETF, Coinbase premium, stablecoins, US markets), hour by hour when a big move happened,
+   levels, tested signals, paper account and the result of the previous decisions.
+2. Explanation: what happened and why, at three levels (micro = hours, medium = days, big = weeks).
+   Untested observations may appear here, labelled "untested, context only". They never change the decision.
+3. **Decision box, last.** It is the summary.
+
+### Decision box rules
+- For each coin, exactly one of three outcomes:
+  1. **ENTER now**: a tested signal is active.
+  2. **IF (trigger) THEN enter**: a tested setup that needs a price or crowd condition first.
+  3. **WAIT**: no tested setup, or tested signals disagree. Always say what would end the wait.
+- Every order states: tested or untested, entry, stop (invalidation), take profit or exit rule, close date if any,
+  risk as % of capital, and position size as % of capital (position = risk / distance to stop).
+- Every tested order states its evidence in one line: win rate, average result per trade in R (R = the amount risked),
+  number of trades, and the two periods it was tested on.
+- No "maybe", "watch" or "consider" without a concrete trigger and the action that follows it.
+
+### Tested vs untested
+- **Tested** = rule written down BEFORE looking at results, checked on past data in two separate periods, and it held
+  in both (one-sided call: 65% or more in both periods; trade method: positive average result per trade), with its
+  numbers on record (website principles, research/ scripts, System v1).
+- **Untested** = an idea not checked against history. Allowed in the Decision box only when no tested order exists for
+  that coin, always labelled "untested", and with at most half the normal risk (max 1% of capital).
+- Claude's own judgement that is not tested never overrides a tested signal.
+
+### Conflicts
+- If tested rules point opposite ways: **WAIT**. No new trade, no flipping from short to long or back.
+- Trades already open keep following their own stops and exits.
+- Waiting is always an allowed decision.
+
+### Risk
+- Tested signals: System v1 sizing, 0.5% of capital per score point (score 3 to 5 = 1.5% to 2.5%).
+- Tested setups outside System v1 (for example the support long, Principle 43/44): 1%.
+- Untested: at most 1% (half of normal).
+- Remind of the size every time: the edge only works when every trade uses the same size, losses included.
+
+### Record keeping
+- Every Decision box row is logged in `data/setups/log.csv` (time, coin, side, grade, entry, stop, take profit, close by,
+  basis). Conditional orders are logged with grade "conditional".
+- The next update reports what happened to the previous decisions (filled, stopped, hit target, expired).
+
+### Style
+- Data first, explanation at the bottom, never mixed.
+- Plain words; any abbreviation explained once. No em dashes.
+- Say "tidak tahu" (don't know) instead of guessing.
+- End with "Not financial advice."
+
+---
+
+## S2. Adding new data (4 Dec 2026)
+
+More data costs time and, worse, adds noise that muddles decisions. A source joins only if it passes the quality bar
+on its own AND adds something the existing data does not already say. Pass/fail rules are written before the history is
+looked at (`research/data_value.py`). Dropped sources are listed in the website's "tested and found not to work" note so
+they are not checked again.
+
+## S3. Research (Nov 2026, restated 5 Dec 2026)
+
+- Rules are written before results are seen (pre-registered), committed to git before the run.
+- Two periods; quality bar 65% in both for one-sided calls; 50/50 means skip.
+- Findings that pass are appended to the end of the website principles, with the script in `research/`.
+- A dry run on random numbers is used to check the code; the rules may be tightened before the real run (and that is
+  written down), never after.

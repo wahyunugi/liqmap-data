@@ -7,6 +7,8 @@ Semua berjalan di **GitHub Actions** tiap jam, tanpa perangkat pribadi:
    menyimpan level likuidasi yang aktif.
 3. Menyimpan semuanya ke repository ini. Data lama tidak pernah dihapus.
 
+**Standar kerja (market update, keputusan, data baru, riset): lihat [STANDARDS.md](STANDARDS.md).**
+
 ## Ambil data ("snatch data")
 Dari salinan repository ini (Claude bisa melakukannya langsung tanpa laptop):
 
