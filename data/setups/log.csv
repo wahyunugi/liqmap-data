@@ -135,3 +135,8 @@ called_wib,coin,side,grade,entry,invalidation,take_profit,close_by_wib,basis
 2026-12-05 06:04,ETH,long,possible,1524.7,1463.3,1664.6,2026-12-11 09:00,"Zone long FILLED (low 1,492.58 at 04:55); P43 flags 0 still; warnings: crowd 2.60 rising above 2.5, Hyperliquid real long liquidations 20,849 ETH at 1,450 to 1,500, BTC breaking down"
 2026-12-05 06:04,BTC,long,none,,,,,"Support not formed (needs 51,534); flags 2; crowd 4.29"
 2026-12-05 06:04,ETH,short,none,,,,,"Support formed, no new short; paper shorts held by their own rules"
+2026-12-05 08:13,ETH,long,closed,1524.7,1463.3,1664.6,,"RESULT: zone long (P43, flags 0) stopped at 1,463.3 in the 05:00 WIB hour (low 1,350, then 1,322): -4.0% = -1R. The Hyperliquid real long-liquidation pile at 1,450 to 1,500 was swept"
+2026-12-05 08:13,BTC,short,great,43989.7,48227.19,,,"Tested shorts held; crowd-ratio and breakout re-fired (extend); late entry: price -40% in 28 days, DVOL 105, crowd flushing 4.29 -> 3.30"
+2026-12-05 08:13,ETH,short,great,1394.11,1544.57,,,"20-day breakout short taken 07:00 WIB (score 3) plus funding-extremes extends; exit: close beyond opposite 10-day extreme"
+2026-12-05 08:13,BTC,long,none,,,,,"Long signals score 2 (overreaction, RSI, capitulation day; need 3); new low 42,094 not formed as support (needs 46,220; bounce reached 46,107)"
+2026-12-05 08:13,ETH,long,none,,,,,"Support 1,478 broke; new low 1,322 not formed (needs 1,465)"
