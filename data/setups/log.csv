@@ -140,3 +140,7 @@ called_wib,coin,side,grade,entry,invalidation,take_profit,close_by_wib,basis
 2026-12-05 08:13,ETH,short,great,1394.11,1544.57,,,"20-day breakout short taken 07:00 WIB (score 3) plus funding-extremes extends; exit: close beyond opposite 10-day extreme"
 2026-12-05 08:13,BTC,long,none,,,,,"Long signals score 2 (overreaction, RSI, capitulation day; need 3); new low 42,094 not formed as support (needs 46,220; bounce reached 46,107)"
 2026-12-05 08:13,ETH,long,none,,,,,"Support 1,478 broke; new low 1,322 not formed (needs 1,465)"
+2026-12-05 08:45,BTC,short,great,43989.7,48227.19,,2026-12-12 08:00,"DECISION: crowd-ratio short fired 07:00 (tested M7: 2021-23 15 shorts, 47% win, +0.69R avg; 2024-26 32 shorts, 50% win, +0.96R avg); risk 2%; skip if price above 46,000"
+2026-12-05 08:45,BTC,long,conditional,43125.5,41673.1,46220,,"IF 46,220 reached before 42,094 breaks AND crowd < 3.34 then: close short, long limit 43,125.5 (25% of bounce), stop 41,673 (1% under low), TP bounce top (>=46,220); P43/P44 held ~80%, ~92% if crowd < 2.5; risk 1%; close if crowd back to 3.34 with OI +2% (P45)"
+2026-12-05 08:45,ETH,short,great,1394.11,1544.57,,,"DECISION: 20-day breakout short fired 07:00 (score 3) + funding short extends; risk 1.5%; exit daily close above 10-day high"
+2026-12-05 08:45,ETH,long,conditional,1357.8,1308.9,1465,,"IF 1,465 reached before 1,322 breaks AND crowd < 2.35 then: close short, long limit 1,357.8, stop 1,308.9, TP bounce top (>=1,465); risk 1%"
