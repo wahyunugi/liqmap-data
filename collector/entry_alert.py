@@ -124,6 +124,7 @@ def plan_support(rows, coin, price, b, sent_keys):
 
 
 # ---------- 2b. hourly crowd short (BTC) ----------
+HOURLY_ON = False   # Wahyu, 6 Dec 2026: "no need" (the edge is thin); the rule stays below for the record
 HOURLY = dict(sig="Hourly crowd short", rec="Past record (hourly rule, 2% liquidation side): 2024-26: 116 trades, 53% won, +0.14R avg; "
               "2020-23: 190 trades, 53% won, +0.10R avg. Thin edge: half the usual risk.")
 
@@ -225,7 +226,7 @@ def run(now=None, topic=None):
                 title, body, prio, it = x; emit(t_last + 3600, coin, "support", title, body, prio)
                 it.update(t=t_last + 3600, filled=t_last + 3600 if it["kind"] == "market" else None, expire_t=None)
                 state["live"].append(it); state["support"].append(key)
-        if coin == "BTC":
+        if coin == "BTC" and HOURLY_ON:
             import money_map as mm, numpy as np
             hh = arena.load_live(P["sym"]).reset_index(drop=True).iloc[-1000:].reset_index(drop=True)
             hh["Lb"], hh["Sa"] = mm.sides(hh, 24, 0.02); hh["bm"] = 3 * hh.close.pct_change().rolling(720).std() * np.sqrt(6)

@@ -74,16 +74,15 @@ Two kinds only:
 1. Big move (collector/alerts.py): 24 h volume 2.6x = "big move likely", 4x = stronger; since 6 Dec 2026 also
    "fast move" (an hour that moved half a big move, Principle 38) and "big move STARTING" (an hour with 8x normal volume
    inside an episode that was already alerted, at most every 12 hours), so a second wave is not missed. Each carries the
-   tested direction odds of the moment (risk table: crowd row x liquidation side within 2%). These say WHEN, not a trade.
+   tested direction odds of the moment (risk table: crowd row x liquidation side within 2%) and the model's long and
+   short liquidations within 2%, 5% and 10% of the price. These say WHEN, not a trade.
    Replay of the 30 days to 6 Dec: about 9 messages a week for BTC and ETH together.
 2. Tested entries (collector/entry_alert.py), asked for by Wahyu on 6 Dec so tested entries are not missed:
    the 07:00 WIB System v1 signals (score 3+, also a signal that fires again), System v1 resting orders, support longs
    (Principle 43 with 0 flags plus Principle 44 crowd thinner than at the low), and what happens to each entry sent
    (filled, stop hit, take profit hit, time or rule exit, cancel the order). Same conflict rule as S1: signals that
    disagree, or point against a trade System v1 still holds, send nothing.
-   Since 6 Dec 2026 also, any hour, BTC only: the hourly crowd short (research/hourly_entry_test.py E1: crowd above 2.5
-   and more short liquidations than long within 2%; 2020-23 +0.10R over 190 trades, 2024-26 +0.14R over 116), at half
-   risk (0.5%) because the edge is thin.
+   (The hourly crowd short of Principle 47 passed its test but is not sent: Wahyu, 6 Dec 2026, thin edge.)
 Message style: title = coin and action ("BTC: SHORT now", "ETH: SET BUY ORDER at 1,277"); body = entry, stop, take
 profit or exit, risk and position size as % of capital, one line why, one line past record, "Not financial advice."
 The past record is the method as the system takes it (score 3+, choppy filter), from research/method_stats.json.

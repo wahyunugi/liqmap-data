@@ -53,7 +53,9 @@ def odds_line(coin, acc):
         j = None if L + S <= 0 or abs(L - S) / (L + S) < 0.05 else (1 if S > L else 0)
         i = 0 if acc < 1.5 else 1 if acc <= 2.5 else 2; up, n = RISK[i][2 if j is None else j]
         side = {None: "liquidations about even", 1: "more shorts above", 0: "more longs below"}[j]
-        return f"Which way: up first {100 * up / n:.0f}% in the past ({up} of {n} cases: crowd {acc:.2f}, {side})."
+        liq = " | ".join(f"{q}%: ${b['L'][i]:,.0f}M / ${b['S'][i]:,.0f}M" for q, i in ((2, 1), (5, 3), (10, 5)) if i < len(b["L"]))
+        return (f"Which way: up first {100 * up / n:.0f}% in the past ({up} of {n} cases: crowd {acc:.2f}, {side}).\n"
+                f"Liquidations (model), longs below / shorts above: {liq}")
     except Exception as e:
         return f"Which way: odds unavailable ({type(e).__name__})."
 

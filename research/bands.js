@@ -4,7 +4,7 @@
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, ".."), M = require(path.join(ROOT, "site", "model.js"));
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, "_site", "data.json")));
-const CUTS = [0.01, 0.02, 0.03, 0.05, 0.08], out = {};
+const CUTS = [0.01, 0.02, 0.03, 0.05, 0.08, 0.10], out = {};
 for (const sym of ["BTCUSDT", "ETHUSDT"]) {
   const c = D[sym].c5, px = c.c[c.c.length - 1];
   const st = M.build(c, M.binsFor(px), 288), s = st.n - 1, B = st.B;

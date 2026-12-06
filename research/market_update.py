@@ -201,7 +201,7 @@ def main():
                       f" {p44}; {w}. Also check: Nasdaq day of -2% or worse while waiting (weak, P45), ETF/spot flows (Principle 4)")
     for c in ("BTC", "ETH"): book(c)
     bands = json.loads(subprocess.run(["node", f"{ROOT}/research/bands.js"], capture_output=True, text=True, check=True).stdout)
-    print("\nliquidation map totals $M within 1/2/3/5/8% (longs below | shorts above)")
+    print("\nliquidation map totals $M within 1/2/3/5/8/10% (longs below | shorts above)")
     for r in res:
         b = bands[r["coin"] + "USDT"]; L, S = b["L"][1], b["S"][1]
         j = None if L + S <= 0 or abs(L - S) / (L + S) < 0.05 else (1 if S > L else 0)
