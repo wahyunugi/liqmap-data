@@ -152,3 +152,7 @@ called_wib,coin,side,grade,entry,invalidation,take_profit,close_by_wib,basis
 2026-12-05 15:55,BTC,long,wait,,,,,"IF 46,240 before 42,094 breaks with crowd < 3.34: conflicts with active tested short -> WAIT"
 2026-12-05 15:55,ETH,short,enter,1409.1,1544.57,,,"DECISION ENTER unchanged: System v1 breakout short (standalone record mixed); risk 1.5%"
 2026-12-05 15:55,ETH,long,wait,,,,,"IF 1,466 before 1,322 breaks with crowd < 2.35: conflicts with active tested short -> WAIT"
+2026-12-06 10:19,BTC,short,enter,43723.4,47586.18,,2026-12-13 08:00,"DECISION ENTER: crowd-ratio short re-fired 07:00 today (entry 43,110 at the check); skip if above 45,000; risk 2%"
+2026-12-06 10:19,BTC,long,wait,,,,,"New low 40,797 (5 Dec 20:05); support needs 45,038 (bounce reached 44,999); if formed with crowd < 3.09 it conflicts with the active short -> WAIT; long signals score 2 (not taken)"
+2026-12-06 10:19,ETH,short,wait,,,,,"No new tested short signal today; held System v1 shorts keep their exits"
+2026-12-06 10:19,ETH,long,wait,,,,,"New low 1,242.66; support needs 1,386.5 (bounce reached 1,380); crowd 2.24 < 2.42 at low and under 2.5 (P44 ~92% bucket) but System v1 shorts still active -> WAIT (conflict rule)"
