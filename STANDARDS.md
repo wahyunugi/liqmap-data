@@ -66,6 +66,20 @@ Trading here is for income, not fun, so every update must end in a decision he c
 
 ---
 
+## S4. Phone notifications (6 Dec 2026)
+
+Two kinds only:
+1. Upcoming big move (collector/alerts.py: 24 h volume 2.6x = alert, 4x = strong). Unchanged since 3 Dec.
+2. Tested entries (collector/entry_alert.py), asked for by Wahyu on 6 Dec so tested entries are not missed:
+   the 07:00 WIB System v1 signals (score 3+, also a signal that fires again), System v1 resting orders, support longs
+   (Principle 43 with 0 flags plus Principle 44 crowd thinner than at the low), and what happens to each entry sent
+   (filled, stop hit, take profit hit, time or rule exit, cancel the order). Same conflict rule as S1: signals that
+   disagree, or point against a trade System v1 still holds, send nothing.
+Message style: title = coin and action ("BTC: SHORT now", "ETH: SET BUY ORDER at 1,277"); body = entry, stop, take
+profit or exit, risk and position size as % of capital, one line why, one line past record, "Not financial advice."
+The past record is the method as the system takes it (score 3+, choppy filter), from research/method_stats.json.
+Everything else (fast-move, lean flips, signal-board heads-ups) stays muted.
+
 ## S2. Adding new data (4 Dec 2026)
 
 More data costs time and, worse, adds noise that muddles decisions. A source joins only if it passes the quality bar

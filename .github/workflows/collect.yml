@@ -155,6 +155,14 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python collector/board_alert.py
 
+      - name: Notifikasi entry yang sudah diuji saja (sinyal 07.00, support long, stop/target/exit; gagal tidak menghentikan pengumpulan)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python collector/entry_alert.py
+
       - name: Cek arti kolom l/s (tidak mengubah data)
         if: always()
         run: python collector/check_sides.py || true
