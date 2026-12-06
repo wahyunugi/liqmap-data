@@ -12,6 +12,11 @@ again only after price has risen at least half a swing above that visit's low.
      break rates; idea holds if almost-touched breaks 15+ points more often, both periods.
   V3 VOLUME ON THE VISIT. Visits on heavy volume (24 h volume 1.5x normal or more at the visit's low) vs light: break rate
      of the support afterwards; reported, same bar.
+  CORRECTION written after the first run (6 Dec 2026), before any further look: the first definition counted the move
+  that BREAKS a support as a visit (a break always comes within a quarter swing of the low first), which makes "visited"
+  supports look weak by construction (no visit: broke 0 to 3%). The fair measure counts only SURVIVED visits: a visit
+  after which price rose at least half a swing again before the outcome. V1c and V2c below use survived visits only;
+  the first-run numbers are kept in the output for the record.
     python research/support_visits.py
 """
 import os, sys
@@ -32,16 +37,18 @@ for sym in sz.COINS:
         for q in range(kf + 1, min(kf + 720, len(C))):
             if C[q] < lo * 0.99 or H[q] > pk * (1 + 0.5 * s): ko = q; break
         if ko is None: continue
-        visits, deep, armed, vlow, heavy = 0, np.inf, True, None, []
+        visits, deep, armed, vlow, heavy = 0, np.inf, True, None, []; surv, sdeep, sheavy, cur = 0, np.inf, False, None
         for q in range(kf + 1, ko):
             if armed and L[q] <= lo * (1 + s / 4):
                 visits += 1; armed = False; vlow = L[q]; heavy.append(volr[q] >= 1.5 if volr[q] == volr[q] else False)
+                cur = heavy[-1]
             if not armed:
                 vlow = min(vlow, L[q])
-                if H[q] >= vlow * (1 + s / 2): armed = True
+                if H[q] >= vlow * (1 + s / 2):
+                    armed = True; surv += 1; sdeep = min(sdeep, (vlow / lo - 1) / s); sheavy = sheavy or bool(cur)
             if L[q] <= lo * (1 + s / 4): deep = min(deep, (L[q] / lo - 1) / s)
         rows.append(dict(coin=sym[:3], per="2024-26" if r.t >= CUT else "2020-23", brk=r.out == "break", visits=visits,
-                         deep=deep, heavy_any=any(heavy)))
+                         deep=deep, heavy_any=any(heavy), surv=surv, sdeep=sdeep, sheavy=sheavy))
 D = pd.DataFrame(rows)
 
 
@@ -57,3 +64,11 @@ for per in ("2020-23", "2024-26"):
     print(f"  V2 deepest visit within 0.1 swing {pc(v[v.deep <= 0.1])} vs never closer than 0.25 swing {pc(g[g.visits == 0])};"
           f" 0.1 to 0.25 {pc(v[(v.deep > 0.1)])}")
     print(f"  V3 a visit on heavy volume {pc(v[v.heavy_any])} vs only light-volume visits {pc(v[~v.heavy_any])}")
+
+print("\nCORRECTED (survived visits only):")
+for per in ("2020-23", "2024-26"):
+    g = D[D.per == per]
+    print(f"{per}: " + " | ".join(f"{k}{'+' if k == 3 else ''} survived visits: {pc(g[g.surv >= k] if k else g[g.surv == 0])}" for k in (0, 1, 2, 3)))
+    v = g[g.surv >= 1]
+    print(f"  V2c deepest survived visit within 0.1 swing {pc(v[v.sdeep <= 0.1])} vs only shallower visits (0.1 to 0.25) {pc(v[v.sdeep > 0.1])}")
+    print(f"  V3c a survived visit on heavy volume {pc(v[v.sheavy])} vs light {pc(v[~v.sheavy])}")
