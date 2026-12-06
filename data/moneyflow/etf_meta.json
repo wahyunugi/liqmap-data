@@ -1,6 +1,6 @@
 {
  "BIL": {
-  "fetched_utc": "2026-12-05T18:58Z",
+  "fetched_utc": "2026-12-06T08:10Z",
   "first": "2007-05-30",
   "fund_name": "State Street\u00ae SPDR\u00ae Bloomberg 1-3 Month T-Bill ETF",
   "last": "2026-12-03",
@@ -8,7 +8,7 @@
   "source": "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/navhist-us-en-bil.xlsx"
  },
  "FEZ": {
-  "fetched_utc": "2026-12-05T18:58Z",
+  "fetched_utc": "2026-12-06T08:10Z",
   "first": "2005-12-30",
   "fund_name": "State Street\u00ae SPDR\u00ae EURO STOXX 50\u00ae ETF",
   "last": "2026-12-03",
@@ -16,7 +16,7 @@
   "source": "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/navhist-us-en-fez.xlsx"
  },
  "GLD": {
-  "fetched_utc": "2026-12-05T18:58Z",
+  "fetched_utc": "2026-12-06T08:10Z",
   "first": "2004-11-18",
   "fund_name": "SPDR\u00ae Gold Shares",
   "last": "2026-12-04",
@@ -24,7 +24,7 @@
   "source": "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/navhist-us-en-gld.xlsx"
  },
  "GXC": {
-  "fetched_utc": "2026-12-05T18:58Z",
+  "fetched_utc": "2026-12-06T08:10Z",
   "first": "2007-03-19",
   "fund_name": "State Street\u00ae SPDR\u00ae S&P\u00ae China ETF",
   "last": "2026-12-03",
@@ -32,7 +32,7 @@
   "source": "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/navhist-us-en-gxc.xlsx"
  },
  "JNK": {
-  "fetched_utc": "2026-12-05T18:58Z",
+  "fetched_utc": "2026-12-06T08:10Z",
   "first": "2007-12-03",
   "fund_name": "State Street\u00ae SPDR\u00ae Bloomberg High Yield Bond ETF",
   "last": "2026-12-03",
@@ -40,7 +40,7 @@
   "source": "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/navhist-us-en-jnk.xlsx"
  },
  "SPBO": {
-  "fetched_utc": "2026-12-05T18:58Z",
+  "fetched_utc": "2026-12-06T08:10Z",
   "first": "2011-04-06",
   "fund_name": "State Street\u00ae SPDR\u00ae Portfolio Corporate Bond Index ETF",
   "last": "2026-12-03",
@@ -48,7 +48,7 @@
   "source": "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/navhist-us-en-spbo.xlsx"
  },
  "SPEM": {
-  "fetched_utc": "2026-12-05T18:58Z",
+  "fetched_utc": "2026-12-06T08:10Z",
   "first": "2007-03-19",
   "fund_name": "State Street\u00ae SPDR\u00ae Portfolio Emerging Markets ETF",
   "last": "2026-12-03",
@@ -56,7 +56,7 @@
   "source": "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/navhist-us-en-spem.xlsx"
  },
  "SPTL": {
-  "fetched_utc": "2026-12-05T18:58Z",
+  "fetched_utc": "2026-12-06T08:10Z",
   "first": "2007-05-30",
   "fund_name": "State Street\u00ae SPDR\u00ae Portfolio Long Term Treasury Index ETF",
   "last": "2026-12-03",
@@ -64,7 +64,7 @@
   "source": "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/navhist-us-en-sptl.xlsx"
  },
  "SPY": {
-  "fetched_utc": "2026-12-05T18:58Z",
+  "fetched_utc": "2026-12-06T08:10Z",
   "first": "2006-05-31",
   "fund_name": "State Street\u00ae SPDR\u00ae S&P 500\u00ae ETF Trust",
   "last": "2026-12-03",
@@ -72,7 +72,7 @@
   "source": "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/navhist-us-en-spy.xlsx"
  },
  "XLRE": {
-  "fetched_utc": "2026-12-05T18:58Z",
+  "fetched_utc": "2026-12-06T08:10Z",
   "first": "2015-10-07",
   "fund_name": "State Street\u00ae Real Estate Select Sector SPDR\u00ae ETF",
   "last": "2026-12-03",
