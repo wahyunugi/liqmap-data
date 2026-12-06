@@ -31,9 +31,31 @@ DIR = os.path.join(ROOT, "data", "alerts")
 STATE, LOG = os.path.join(DIR, "state.json"), os.path.join(DIR, "log.csv")
 COLS = ["t", "time_wib", "coin", "kind", "volr", "price", "bm_pct", "up", "down", "acc", "lean", "sent"]
 SITE = "https://wahyunugi.github.io/liqmap-data/"
-# Sejak 3 Des 2026 (permintaan Wahyu) ponsel hanya menerima peringatan gerakan besar yang AKAN datang: "alert" (volume 24 jam
-# >= 2,6x) dan "strong" (>= 4x). Gerakan cepat (sudah terjadi) dan condong berbalik tetap dicatat di log, tidak dikirim.
-SEND = {"alert", "strong"}
+# 3 Des 2026 (Wahyu): hanya "alert" dan "strong". 6 Des 2026 (Wahyu, sesudah squeeze 19.00 yang tidak sampai ke ponsel):
+# gerakan cepat ("fast") dikirim lagi, dan "surge" baru = jam dengan volume >= 8x normal di tengah episode yang sudah
+# diberi peringatan (jeda 12 jam), supaya gelombang kedua tetap sampai. Tiap pesan memuat peluang arah dari tabel risiko
+# (kerumunan x sisi likuidasi dalam 2%, sama dengan market update). Condong berbalik ("flip") tetap hanya dicatat.
+SEND = {"alert", "strong", "fast", "surge"}
+SURGE_X = 8.0
+RISK = [[[73, 105], [59, 98], [132, 204]], [[50, 91], [39, 101], [91, 195]], [[19, 45], [8, 53], [27, 103]]]   # site/app.js
+_BANDS = {}
+
+
+def odds_line(coin, acc):
+    """Risk-panel direction odds (crowd row x liquidation side within 2%), as in research/market_update.py."""
+    try:
+        if "b" not in _BANDS:
+            import subprocess
+            subprocess.run([sys.executable, os.path.join(ROOT, "site", "build.py")], capture_output=True, check=True, timeout=300)
+            _BANDS["b"] = json.loads(subprocess.run(["node", os.path.join(ROOT, "research", "bands.js")], capture_output=True,
+                                                    text=True, check=True, timeout=120).stdout)
+        b = _BANDS["b"][coin + "USDT"]; L, S = b["L"][1], b["S"][1]
+        j = None if L + S <= 0 or abs(L - S) / (L + S) < 0.05 else (1 if S > L else 0)
+        i = 0 if acc < 1.5 else 1 if acc <= 2.5 else 2; up, n = RISK[i][2 if j is None else j]
+        side = {None: "liquidations about even", 1: "more shorts above", 0: "more longs below"}[j]
+        return f"Which way: up first {100 * up / n:.0f}% in the past ({up} of {n} cases: crowd {acc:.2f}, {side})."
+    except Exception as e:
+        return f"Which way: odds unavailable ({type(e).__name__})."
 
 
 def wib(ts):
@@ -59,6 +81,22 @@ def interest_line(x):
 
 def message(r):
     c = r["coin"]; kind = r["kind"]
+    if kind in ("fast", "surge", "alert", "strong"):
+        odds = odds_line(c, r["acc"]) if r["acc"] == r["acc"] else "Which way: crowd ratio missing."
+        lv = f"Levels: up {fmt(r['up'], c)} / down {fmt(r['down'], c)}."
+        if kind == "fast":
+            word = "UP" if r["lean"] > 0 else "DOWN"
+            return (f"{c}: fast move {word} ({r['r1']:+.1f}% in 1 hour)",
+                    f"Price {fmt(r['price'], c)}. Most of the move is usually done when this arrives.\n"
+                    f"Past fast moves: continued 56%, reversed 34%.\n{odds}\nNot a trade signal. Not financial advice.")
+        if kind == "surge":
+            return (f"{c}: big move STARTING ({r['hx']:.0f}x volume this hour)",
+                    f"Price {fmt(r['price'], c)} ({r['r1']:+.1f}% in 1 hour). Big move size about {r['bm_pct']:.1f}%.\n{lv}\n"
+                    f"{odds}\nNot a trade signal; tested entries come as separate alerts. Not financial advice.")
+        chance = "74%" if kind == "strong" else "66%"
+        return (f"{c}: big move likely ({r['volr']:.1f}x volume)",
+                f"Price {fmt(r['price'], c)}. A big move (about {r['bm_pct']:.1f}%) followed within 24h in {chance} of past alerts.\n"
+                f"{lv}\n{odds}\nNot a trade signal. Not financial advice.")
     if kind == "fast":
         d = r["lean"]; word = "UP" if d > 0 else "DOWN"; half = r["bm_pct"] / 2
         cont, rev = (r["up"], r["down"]) if d > 0 else (r["down"], r["up"])
@@ -97,7 +135,8 @@ def series(sym):
     s6 = pd.Series(C).pct_change().rolling(720).std().values * np.sqrt(6)
     v24 = h.vol.rolling(24).sum(); volr = (v24 / v24.rolling(720, min_periods=360).median()).values
     oir = h.oi.rolling(720, min_periods=360).rank(pct=True).values      # interest: open interest rank, past 30 days
-    return h.t.values, C, s6, volr, h.acc_lsr.values, oir
+    hx = (h.vol / h.vol.rolling(720, min_periods=360).median()).values    # this hour's volume vs a normal hour
+    return h.t.values, C, s6, volr, h.acc_lsr.values, oir, hx
 
 
 def run(now=None, topic=None):
@@ -106,7 +145,7 @@ def run(now=None, topic=None):
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     new = []
     for sym in COINS:
-        coin = sym[:3]; t, C, s6, volr, acc, oir = series(sym)
+        coin = sym[:3]; t, C, s6, volr, acc, oir, hx = series(sym)
         st = state.get(coin)
         first = st is None
         if first:
@@ -129,23 +168,26 @@ def run(now=None, topic=None):
             else:
                 st["below"] += 1
                 if st["below"] >= 24: st["inep"] = False
+            if not kind and st["inep"] and hx[k] == hx[k] and hx[k] >= SURGE_X and int(t[k]) - st.get("surge_t", -10**9) >= 12 * 3600:
+                kind = "surge"; st["surge_t"] = int(t[k])
             found = [(kind, ln, bm_of(k))] if kind else []
             r1 = C[k] / C[k - 1] - 1 if k > 0 else 0.0
             if abs(r1) >= 0.5 * 3 * s6[k] and int(t[k]) - st.get("fast_t", -10**9) >= 12 * 3600:
-                st["fast_t"] = int(t[k]); found.append(("fast", 1 if r1 > 0 else -1, 0.5 * 3 * s6[k]))
+                st["fast_t"] = int(t[k])
+                if not any(x[0] == "surge" for x in found): found.append(("fast", 1 if r1 > 0 else -1, 0.5 * 3 * s6[k]))
             for kind, ln, mv in found:
                 bm = 3 * s6[k]; p = C[k]; tc = int(t[k]) + 3600          # jam selesai
                 r = dict(t=tc, time_wib=wib(tc), coin=coin, kind=kind, volr=round(float(v), 2), price=float(p),
                          bm_pct=round(100 * bm, 2), up=float(p * (1 + mv)), down=float(p * (1 - mv)),
                          acc=float(acc[k]) if acc[k] == acc[k] else float("nan"), lean=ln, sent="", r1=100 * r1,
-                         oir=float(oir[k]) if oir[k] == oir[k] else float("nan"))
+                         oir=float(oir[k]) if oir[k] == oir[k] else float("nan"), hx=float(hx[k]) if hx[k] == hx[k] else float("nan"))
                 if first: r["sent"] = "replay"
                 elif kind not in SEND: r["sent"] = "muted"            # Wahyu, 3 Dec 2026: only upcoming big-move warnings
                 elif now - tc > 6 * 3600: r["sent"] = "late, not sent"
                 elif not topic: r["sent"] = "no topic"
                 else:
                     title, body = message(r)
-                    try: r["sent"] = "yes" if send(topic, title, body, 4 if kind in ("strong", "fast") else 3) else "failed"
+                    try: r["sent"] = "yes" if send(topic, title, body, 5 if kind == "surge" else 4 if kind in ("strong", "fast") else 3) else "failed"
                     except Exception as e: r["sent"] = f"failed: {e!r}"[:80]
                 new.append(r)
         state[coin] = st

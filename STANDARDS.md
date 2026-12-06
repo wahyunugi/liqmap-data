@@ -71,7 +71,11 @@ Trading here is for income, not fun, so every update must end in a decision he c
 ## S4. Phone notifications (6 Dec 2026)
 
 Two kinds only:
-1. Upcoming big move (collector/alerts.py: 24 h volume 2.6x = alert, 4x = strong). Unchanged since 3 Dec.
+1. Big move (collector/alerts.py): 24 h volume 2.6x = "big move likely", 4x = stronger; since 6 Dec 2026 also
+   "fast move" (an hour that moved half a big move, Principle 38) and "big move STARTING" (an hour with 8x normal volume
+   inside an episode that was already alerted, at most every 12 hours), so a second wave is not missed. Each carries the
+   tested direction odds of the moment (risk table: crowd row x liquidation side within 2%). These say WHEN, not a trade.
+   Replay of the 30 days to 6 Dec: about 9 messages a week for BTC and ETH together.
 2. Tested entries (collector/entry_alert.py), asked for by Wahyu on 6 Dec so tested entries are not missed:
    the 07:00 WIB System v1 signals (score 3+, also a signal that fires again), System v1 resting orders, support longs
    (Principle 43 with 0 flags plus Principle 44 crowd thinner than at the low), and what happens to each entry sent
