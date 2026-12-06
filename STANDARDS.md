@@ -22,6 +22,8 @@ Trading here is for income, not fun, so every update must end in a decision he c
 2. Explanation: what happened and why, at three levels (micro = hours, medium = days, big = weeks).
    Untested observations may appear here, labelled "untested, context only". They never change the decision.
 3. **Decision box, last.** It is the summary.
+   Whenever a support is live, the update shows its scorecard (website "Support scorecard": flags, crowd thinned,
+   fuel rebuilding, visits) with strong or weak on each line.
 
 ### Decision box rules
 - For each coin, exactly one of three outcomes:
