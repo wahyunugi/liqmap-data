@@ -11,6 +11,10 @@ Three kinds of message, each short:
    No message for a coin when its signals point both ways, or when they point against a trade System v1 still holds.
 2. Any hour: a support long (Principles 43 and 44): support formed, 0 flags, crowd at formation lower than at the low,
    rebuild warning not fired, and no System v1 short open or short signal today on that coin. A buy order in the zone.
+2b. Any hour, BTC only: the hourly crowd short (research/hourly_entry_test.py rule E1, passed 6 Dec 2026): crowd above
+   2.5 and more short liquidations than long ones within 2% (hourly website model). Short at the hour close, stop and
+   take profit 1 big move (3 x normal 6-hour swing) away, exit after 24 hours. One trade at a time. Thin edge, so the
+   message asks for half the usual risk (0.5%). Not for ETH (its edge was about zero, +0.04 to +0.05R).
 3. Any hour, for every entry sent: order filled, stop hit, take profit hit, time exit, rule exit (when the System v1 paper
    trade of the same signal closes), or "cancel the order" (not filled in time, or price reached the target first).
 State data/alerts/entry_state.json, log data/alerts/entry_log.csv. Messages older than 3 hours are only logged.
@@ -119,6 +123,27 @@ def plan_support(rows, coin, price, b, sent_keys):
     return out
 
 
+# ---------- 2b. hourly crowd short (BTC) ----------
+HOURLY = dict(sig="Hourly crowd short", rec="Past record (hourly rule, 2% liquidation side): 2024-26: 116 trades, 53% won, +0.14R avg; "
+              "2020-23: 190 trades, 53% won, +0.10R avg. Thin edge: half the usual risk.")
+
+
+def plan_hourly(h, b, live):
+    """h: recent hourly BTC frame with columns close, acc_lsr, Lb, Sa, bm (last row = last complete hour)."""
+    if any(x["coin"] == "BTC" and x["signal"] == HOURLY["sig"] and not x.get("done") for x in live): return None
+    r = h.iloc[-1]; tot = r.Lb + r.Sa
+    more_shorts = tot > 0 and (r.Sa - r.Lb) / tot > 0.05
+    if not (r.acc_lsr > 2.5 and more_shorts and r.bm == r.bm): return None
+    if any(o["coin"] == "BTC" and o["side"] == "Long" for o in b["open"]): return "wait"
+    e = float(r.close); st = e * (1 + r.bm); tp = e * (1 - r.bm)
+    title = "BTC: SHORT now (hourly rule)"
+    body = (f"Entry: now, about {f(e, 'BTC')}\nStop: {f(st, 'BTC')} (+{100 * r.bm:.1f}%)\nTake profit: {f(tp, 'BTC')}\n"
+            f"Exit: after 24 hours if neither is hit\n{size_line(0.5, e, st)}\n"
+            f"Why: crowd {r.acc_lsr:.2f} (above 2.5) and more short liquidations than long ones within 2%.\n"
+            f"{HOURLY['rec']}\nNot financial advice.")
+    return title, body, dict(coin="BTC", d=-1, kind="market", signal=HOURLY["sig"], entry=e, stop=st, tp=tp, days=1)
+
+
 # ---------- 3. tracking ----------
 def track(item, bars, closed, now):
     """bars: list of (t, high, low, close) after item['t']. -> list of (title, body) and updates item in place."""
@@ -200,6 +225,14 @@ def run(now=None, topic=None):
                 title, body, prio, it = x; emit(t_last + 3600, coin, "support", title, body, prio)
                 it.update(t=t_last + 3600, filled=t_last + 3600 if it["kind"] == "market" else None, expire_t=None)
                 state["live"].append(it); state["support"].append(key)
+        if coin == "BTC":
+            import money_map as mm, numpy as np
+            hh = arena.load_live(P["sym"]).reset_index(drop=True).iloc[-1000:].reset_index(drop=True)
+            hh["Lb"], hh["Sa"] = mm.sides(hh, 24, 0.02); hh["bm"] = 3 * hh.close.pct_change().rolling(720).std() * np.sqrt(6)
+            ph = plan_hourly(hh, b, state["live"]); tk = int(hh.t.iloc[-1]) + 3600
+            if isinstance(ph, tuple) and state.get("hourly_t", 0) < tk:
+                title, body, it = ph; emit(tk, coin, "hourly", title, body, 4)
+                it.update(t=tk, filled=tk, expire_t=None); state["live"].append(it); state["hourly_t"] = tk
         H, L, C, T = P["H"], P["L"], P["C"], P["t"]
         for it in [x for x in state["live"] if x["coin"] == coin and not x.get("done")]:
             start = max(it["t"], it.get("checked", it["t"]))

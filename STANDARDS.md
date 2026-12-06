@@ -81,6 +81,9 @@ Two kinds only:
    (Principle 43 with 0 flags plus Principle 44 crowd thinner than at the low), and what happens to each entry sent
    (filled, stop hit, take profit hit, time or rule exit, cancel the order). Same conflict rule as S1: signals that
    disagree, or point against a trade System v1 still holds, send nothing.
+   Since 6 Dec 2026 also, any hour, BTC only: the hourly crowd short (research/hourly_entry_test.py E1: crowd above 2.5
+   and more short liquidations than long within 2%; 2020-23 +0.10R over 190 trades, 2024-26 +0.14R over 116), at half
+   risk (0.5%) because the edge is thin.
 Message style: title = coin and action ("BTC: SHORT now", "ETH: SET BUY ORDER at 1,277"); body = entry, stop, take
 profit or exit, risk and position size as % of capital, one line why, one line past record, "Not financial advice."
 The past record is the method as the system takes it (score 3+, choppy filter), from research/method_stats.json.
