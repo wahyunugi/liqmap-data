@@ -160,3 +160,6 @@ called_wib,coin,side,grade,entry,invalidation,take_profit,close_by_wib,basis
 2026-12-06 18:54,BTC,long,wait,41875.5,40389.1,45111,,"Support formed but P43 flags 2 (crowd 2.74 >= 2.5, open interest up since event) -> skip; P44 crowd thinned 3.09 -> 2.74 but >= 2.5 (~73%)"
 2026-12-06 18:54,ETH,long,wait,1277.0,1230.2,1380.0,,"Support formed 06 Dec 00:00 at 1,242.66: P43 flags 0, P44 crowd 2.42 -> 2.24 -> 2.08 (strong bucket ~92%); zone long limit 1,277 stop 1,230 TP 1,380 BUT System v1 ETH shorts still open -> conflict -> WAIT"
 2026-12-06 18:54,ETH,short,wait,,,,,"No new tested short signal; held shorts keep their exits"
+2026-12-06 19:41,BTC,short,wait,,47586.18,,,"Price about 47,000 (Wahyu's figure; our data to 19:00 shows 44,957, high 45,370); short holders keep stop 47,586 (1.2% away), do not move it; no new short (crowd 2.69 < 3, no tested signal)"
+2026-12-06 19:41,BTC,long,wait,41875.5,40389.1,45111,,"Support 40,797 formed and close to a recorded hold (above about 47,456); long only on a retest of 41,876 and P43 flags 2 -> skip"
+2026-12-06 19:41,ETH,long,wait,1277.0,1230.2,1380.0,,"Zone long target 1,380 already exceeded; conflict with System v1 shorts -> WAIT"
