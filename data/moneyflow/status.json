@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-06T18:52Z",
+ "run_utc": "2026-12-07T08:56Z",
  "prices": {
   "ok": 40,
   "failed": []
@@ -10,7 +10,7 @@
  },
  "crypto_caps": {
   "ok": true,
-  "last": "2026-12-06"
+  "last": "2026-12-07"
  },
  "treasury": {
   "ok": true,
