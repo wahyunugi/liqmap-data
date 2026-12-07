@@ -1,7 +1,7 @@
 {
  "day": {
-  "BTC": 1796518800,
-  "ETH": 1796518800
+  "BTC": 1796605200,
+  "ETH": 1796605200
  },
  "support": [],
  "live": [
@@ -17,7 +17,37 @@
    "t": 1796515200,
    "filled": 1796515200,
    "expire_t": null,
-   "checked": 1796601600
+   "checked": 1796605200
+  },
+  {
+   "coin": "BTC",
+   "d": -1,
+   "kind": "stop",
+   "signal": "Breakdown short",
+   "entry": 40797.1,
+   "stop": 45153.67,
+   "tp": 36440.53,
+   "days": 30,
+   "expire": true,
+   "t": 1796605200,
+   "filled": null,
+   "expire_t": 1796691600,
+   "checked": 1796605200
+  },
+  {
+   "coin": "ETH",
+   "d": -1,
+   "kind": "stop",
+   "signal": "Breakdown short",
+   "entry": 1242.66,
+   "stop": 1388.28,
+   "tp": 1097.04,
+   "days": 30,
+   "expire": true,
+   "t": 1796605200,
+   "filled": null,
+   "expire_t": 1796691600,
+   "checked": 1796605200
   }
  ]
 }

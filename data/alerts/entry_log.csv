@@ -13,3 +13,17 @@ Risk: 2.0% of your capital (position about 19% of capital).
 Why: Crowd ratio, score 4 of 5.
 Past record: 2024-26: 31 trades, 52% won, +1.05R avg; 2021-23: 15 trades, 47% won, +0.69R avg.
 Not financial advice."
+1796605200,07 Dec 08:00,BTC,entry,"BTC: SET SELL ORDER at 40,797",yes,"Order: conditional sell (stop-market) at 40,797 (fills only if price drops to it). Valid until 07:00 WIB tomorrow.
+Stop: 45,154
+Take profit: 36,441
+Risk: 2.0% of your capital (position about 19% of capital).
+Why: Breakdown short, score 4 of 5.
+Past record: 2024-26: 22 trades, 91% won, +0.81R avg; 2021-23: 18 trades, 56% won, +0.10R avg.
+Not financial advice."
+1796605200,07 Dec 08:00,ETH,entry,"ETH: SET SELL ORDER at 1,242.66",yes,"Order: conditional sell (stop-market) at 1,242.66 (fills only if price drops to it). Valid until 07:00 WIB tomorrow.
+Stop: 1,388.28
+Take profit: 1,097.04
+Risk: 1.5% of your capital (position about 13% of capital).
+Why: Breakdown short, score 3 of 5.
+Past record: 2024-26: 22 trades, 91% won, +0.81R avg; 2021-23: 18 trades, 56% won, +0.10R avg.
+Not financial advice."
