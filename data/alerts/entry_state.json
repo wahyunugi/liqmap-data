@@ -1,7 +1,7 @@
 {
  "day": {
-  "BTC": 1796515200,
-  "ETH": 1796515200
+  "BTC": 1796601600,
+  "ETH": 1796601600
  },
  "support": [],
  "live": [
@@ -17,7 +17,21 @@
    "t": 1796515200,
    "filled": 1796515200,
    "expire_t": null,
-   "checked": 1796598000
+   "checked": 1796601600
+  },
+  {
+   "coin": "BTC",
+   "d": -1,
+   "kind": "market",
+   "signal": "Crowd ratio",
+   "entry": 43110.1,
+   "stop": 47586.18,
+   "tp": null,
+   "days": 7,
+   "t": 1796601600,
+   "filled": 1796601600,
+   "expire_t": null,
+   "checked": 1796601600
   }
  ]
 }
