@@ -78,7 +78,7 @@ Two kinds only:
    short liquidations within 2%, 5% and 10% of the price. These say WHEN, not a trade.
    Replay of the 30 days to 6 Dec: about 9 messages a week for BTC and ETH together.
 2. Tested entries (collector/entry_alert.py), asked for by Wahyu on 6 Dec so tested entries are not missed:
-   the 07:00 WIB System v1 signals (score 3+, also a signal that fires again), System v1 resting orders, support longs
+   the morning System v1 signals (sent about 08:10 WIB, after the 07:00 to 08:00 candle the system enters on; score 3+, also a signal that fires again), System v1 resting orders, support longs
    (Principle 43 with 0 flags plus Principle 44 crowd thinner than at the low), and what happens to each entry sent
    (filled, stop hit, take profit hit, time or rule exit, cancel the order). Same conflict rule as S1: signals that
    disagree, or point against a trade System v1 still holds, send nothing.

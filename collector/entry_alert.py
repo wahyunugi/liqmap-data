@@ -5,7 +5,7 @@ tested orders, never "maybe"; tested signals that disagree = WAIT = no message. 
 are separate and unchanged. The older signal-board messages (collector/board_alert.py) stay muted.
 
 Three kinds of message, each short:
-1. 07:00 WIB check (first run after the daily close): System v1 signals that the system takes (score 3 or more, not
+1. Morning check (the run after the 07:00 to 08:00 WIB candle closes, about 08:10 WIB): System v1 signals that the system takes (score 3 or more, not
    filtered as choppy), including a signal that fires again on a trade the paper account already holds (still a valid
    entry for someone without the trade), and System v1 resting orders (breakdown sell, bounce-pullback buy).
    No message for a coin when its signals point both ways, or when they point against a trade System v1 still holds.
@@ -71,7 +71,7 @@ def plan_morning(b, coin, stats):
         great = top["score"] >= 5 or len(cands) >= 2
         title = f"{coin}: {side.upper()} now" + (" (GREAT)" if great else "")
         tp = f"Take profit: {f(top['target'], coin)}\n" if top.get("target") else ""
-        body = (f"Entry: now, about {f(e, coin)} (07:00 price)\n"
+        body = (f"Entry: now, about {f(e, coin)} (price at the 08:00 WIB check)\n"
                 f"Stop: {f(st, coin)} ({100 * (st / e - 1):+.1f}%)\n{tp}"
                 f"Exit: {top['exit']}\n{size_line(top['score'] * 0.5, e, st)}\n"
                 f"Why: {top['signal']}, score {top['score']} of 5" + (f", also {', '.join(others)}" if others else "") + ".\n"
@@ -212,6 +212,9 @@ def run(now=None, topic=None):
 
     for P in PS:
         coin = P["sym"][:3]; D = P["D"]; day_close = int(D.t.values[-1]) + 3600; price = float(P["C"][-1]); t_last = int(P["t"][-1])
+        # The morning check uses the 07:00 to 08:00 WIB candle (research/board.py morning_hours), which exists only from
+        # the 08:00 WIB run. Keying on the daily row instead re-sent the previous day's signals at 07:00 (bug, 7 Dec 2026).
+        mh = board.morning_hours(P); day_close = int(P["t"][mh[-1]]) + 3600 if mh else 0
         if state["day"].get(coin, 0) < day_close:
             state["day"][coin] = day_close
             msgs, live, note = plan_morning(b, coin, stats)
