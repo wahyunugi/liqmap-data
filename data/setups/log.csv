@@ -166,3 +166,6 @@ called_wib,coin,side,grade,entry,invalidation,take_profit,close_by_wib,basis
 2026-12-06 20:15,BTC,short,wait,,47586.18,,,"19:00 squeeze: high 47,289 (stop 47,586 not hit, $297 away); shorts closed 2,543 BTC, short liq $25M, open interest -3.5%, volume 10.1x; no new tested short (crowd 2.87 < 3); short holders keep stop"
 2026-12-06 20:15,BTC,long,wait,41875.5,40389.1,45111,,"Support 40,797 not yet a recorded hold (needs about 47,457); retest long 41,876 has P43 flags 2 -> skip"
 2026-12-06 20:15,ETH,long,wait,1277.0,1230.2,1380.0,,"Conflict with System v1 shorts; zone target passed"
+2026-12-07 23:49,BTC,short,closed,43110.1,47586.18,,,"RESULT: 6 Dec crowd-ratio short stopped at 47,586 (07 Dec 12:00 WIB): -1R"
+2026-12-07 23:49,BTC,any,wait,,,,,"No tested entry; 40,797 support recorded HELD (high 48,750); crowd 1.86 -> 2.36 in the 22:00 hour (7.9x volume, open interest +1.3%); hourly RSI bearish divergence 12:00 vs 16:00 is untested (context only); breakdown sell order 40,797 valid to 07:00"
+2026-12-07 23:49,ETH,any,wait,,,,,"No tested entry; 1,242.66 support held; crowd 1.75; long and short scores both 3 -> conflict; breakdown sell order 1,242.66 valid to 07:00"
