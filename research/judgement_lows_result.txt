@@ -1,0 +1,66 @@
+
+===== BTC
+major low              rise 90d  detected formed             hrs above low  flags  crowd low->form  verdict
+2021-05-19     28,688.0      68%  NO
+2022-01-24     32,853.8      47%  yes      2022-01-25 00:00    4      7.5%      1  1.84 -> 1.50 (<2.5)  MEDIUM   [rule outcome: hold]
+2022-06-18     17,593.2      43%  NO
+2022-11-21     15,443.2      64%  NO
+2023-08-17     24,581.0      57%  yes      2023-08-18 05:00    1      9.0%      1  2.55 -> 2.15 (<2.5)  MEDIUM   [rule outcome: none]
+2024-08-05     48,888.0      51%  NO
+2025-04-07     74,457.0      50%  yes      2025-04-07 21:00    7      6.1%      0  2.17 -> 1.93 (<2.5)  STRONG   [rule outcome: hold]
+2026-02-06     59,800.0      39%  NO
+2026-07-01     57,758.6      51%  NO
+  detected 3 of 9 major lows; STRONG 1, MEDIUM 2, WEAK 0; median wait 4 h, price 7.5% above the low at formation
+
+===== ETH
+major low              rise 90d  detected formed             hrs above low  flags  crowd low->form  verdict
+2021-05-19      1,400.7     139%  NO
+2022-01-24      2,151.0      66%  NO
+2022-06-18        878.0     131%  yes      2022-06-19 05:00    2     12.8%      0  1.17 -> 1.31 (<2.5)  WEAK   [rule outcome: hold]
+2022-11-09      1,071.1      60%  NO
+2023-08-17      1,492.7      43%  NO
+2024-08-05      2,112.0      33%  yes      2024-08-05 08:00    0      9.7%      2  3.23 -> 3.23         WEAK   [rule outcome: hold]
+2025-04-09      1,384.0     108%  NO
+2025-11-21      2,620.0      32%  yes      2025-11-25 00:00   77     12.2%      0  3.14 -> 2.31 (<2.5)  STRONG   [rule outcome: hold]
+2026-02-06      1,736.0      42%  NO
+2026-06-06      1,503.6      71%  NO
+  detected 3 of 10 major lows; STRONG 1, MEDIUM 0, WEAK 2; median wait 2 h, price 12.2% above the low at formation
+coin    low_day      low     rise      a System v1 b Support long (as live) b2 Support long, no short block b3 Re-armed support long shorts after
+ BTC 2021-05-19 28688.00 0.683631 06-09 +15% +0.1R                        -                               -                        -    2 (+0.4R)
+ BTC 2022-01-24 32853.80 0.467106 01-26 +11% +1.7R                        -                               -                        -    4 (-2.0R)
+ BTC 2022-06-18 17593.20 0.432372  06-19 +8% +1.0R                        -                               -                        -    3 (+1.0R)
+ BTC 2022-11-21 15443.20 0.637614  11-25 +7% +0.1R                        -                               -                        -    3 (-1.0R)
+ BTC 2023-08-17 24581.00 0.566246 08-30 +12% -1.0R                        -                               -          08-23 +3% +2.3R    5 (-0.2R)
+ BTC 2024-08-05 48888.00 0.506709                -                        -                               -                        -    0 (+0.0R)
+ BTC 2025-04-07 74457.00 0.503687  04-08 +5% +2.0R          04-09 +2% +2.0R                 04-09 +2% +2.0R          04-09 +2% +2.0R    1 (-0.5R)
+ BTC 2026-02-06 59800.00 0.385095 02-26 +14% +0.0R                        -                               -                        -    2 (+0.4R)
+ BTC 2026-07-01 57758.60 0.512937  07-05 +9% +0.1R                        -                               -                        -    1 (+0.2R)
+ ETH 2021-05-19  1400.73 1.386613                -                        -                               -                        -    0 (+0.0R)
+ ETH 2022-01-24  2151.00 0.664342                -                        -                               -                        -    2 (+0.0R)
+ ETH 2022-06-18   878.04 1.311968 06-19 +13% +1.0R                        -                               -                        -    4 (-1.0R)
+ ETH 2022-11-09  1071.14 0.602965  11-10 +7% +0.6R                        -                               -                        -    4 (-0.8R)
+ ETH 2023-08-17  1492.66 0.433414                -                        -                               -                        -    4 (+0.2R)
+ ETH 2024-08-05  2112.00 0.334920                -                        -                               -                        -    7 (+1.0R)
+ ETH 2025-04-09  1384.00 1.080202                -                        -                               -                        -    5 (-1.1R)
+ ETH 2025-11-21  2620.00 0.315313 12-20 +13% -0.1R                        -                               -                        -    1 (-0.5R)
+ ETH 2026-02-06  1736.02 0.419258                -                        -                               -                        -    4 (-0.2R)
+ ETH 2026-06-06  1503.60 0.706837                -                        -                               -                        -    2 (+0.0R)
+
+BTC: 9 major lows; caught by the judgement as it runs now (a or b): 8 -> not too narrow
+   a System v1: 8 of 9
+   b Support long (as live): 1 of 9
+   b2 Support long, no short block: 1 of 9
+   b3 Re-armed support long: 2 of 9
+
+ETH: 10 major lows; caught by the judgement as it runs now (a or b): 3 -> TOO NARROW
+   a System v1: 3 of 10
+   b Support long (as live): 0 of 10
+   b2 Support long, no short block: 0 of 10
+   b3 Re-armed support long: 0 of 10
+
+Every tested long over the whole period (the price of each version):
+   a System v1: 451 longs, won 47%, average +0.47R, total +210.3R
+   b Support long (as live): 1 longs, won 100%, average +2.05R, total +2.0R
+   b2 Support long, no short block: 2 longs, won 50%, average +0.51R, total +1.0R
+   b3 Re-armed support long: 13 longs, won 31%, average -0.06R, total -0.7R
+System v1 mornings with long and short together (WAIT): 21

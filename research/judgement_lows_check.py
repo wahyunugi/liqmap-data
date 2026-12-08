@@ -23,7 +23,7 @@ RULES WRITTEN BEFORE THE RESULTS (9 Dec 2026):
 import os, sys
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import arena, arena_chop as ch, support_zones as sz, support_rearm as sr, cycle_lows_check  # noqa: E402,F401
+import arena, arena_chop as ch, support_zones as sz, support_rearm as sr  # noqa: E402
 T0 = pd.Timestamp("2020-10-01").timestamp(); DAY = 86400
 
 PS = [arena.prepare(s, live=True) for s in arena.COINS]
@@ -71,7 +71,8 @@ LG = pd.DataFrame(longs)
 rows = []
 for sym in ("BTCUSDT", "ETHUSDT"):
     coin = sym[:3]; h = arena.load_live(sym).reset_index(drop=True); h = h[h.t >= T0 - 60 * DAY].reset_index(drop=True)
-    for day, lo, up in cycle_lows_check.major_lows(h):
+    for day, lo in sr.major_lows(h):
+        up = np.nan
         if day.timestamp() < T0: continue
         t0 = day.timestamp() - 7 * 3600; t1 = t0 + 31 * DAY
         r = dict(coin=coin, low_day=f"{day:%Y-%m-%d}", low=lo, rise=up)
@@ -93,4 +94,5 @@ for coin in ("BTC", "ETH"):
 print("\nEvery tested long over the whole period (the price of each version):")
 for v, g in LG.groupby("v"):
     print(f"   {v}: {len(g)} longs, won {100 * (g.R > 0).mean():.0f}%, average {g.R.mean():+.2f}R, total {g.R.sum():+.1f}R")
-print(f"System v1 mornings with long and short together (WAIT): {len(conflict)}")
+cf = TR[TR.conflict]
+print(f"System v1 mornings with long and short together (WAIT): {len(conflict)}; the trades skipped: longs {(cf.d > 0).sum()} ({cf[cf.d > 0].R.sum():+.1f}R), shorts {(cf.d < 0).sum()} ({cf[cf.d < 0].R.sum():+.1f}R)")
