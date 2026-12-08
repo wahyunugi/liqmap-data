@@ -184,8 +184,11 @@ def track(item, bars, closed, now):
     if not item.get("done") and item.get("filled") is not None and not item.get("days"):
         for c in closed:      # rule exits: the System v1 paper trade of the same signal closed after our entry
             if c["coin"] == coin and c["signal"] == item["signal"]:
+                # Only the paper trade that was opened at our entry. Matching on the signal alone closed a NEW weekly
+                # momentum short on the old week's close (bug, 8 Dec 2026: "EXIT now" sent right after "SHORT now").
+                te = int(pd.Timestamp(c["entered"]).timestamp()) - 7 * 3600
                 tc = int(pd.Timestamp(c["closed"]).timestamp()) - 7 * 3600
-                if tc >= item["filled"]:
+                if abs(te - item["filled"]) <= 3600 and tc > item["filled"]:
                     item["done"] = True; px = c["exit"]; R = d * (px - item["entry"]) / abs(item["entry"] - item["stop"])
                     msgs.append((tc, f"{coin} {side}: EXIT now (system rule)", f"{item['signal']}: exit rule met ({c.get('why', '')}). Price about {f(px, coin)}, result about {R:+.1f}R."))
                     break
@@ -219,6 +222,10 @@ def run(now=None, topic=None):
             state["day"][coin] = day_close
             msgs, live, note = plan_morning(b, coin, stats)
             for (title, body, prio), it in zip(msgs, live):
+                for o in state["live"]:   # the same order sent again today replaces yesterday's: no "cancel" message
+                    if (o["coin"] == coin and not o.get("done") and o.get("filled") is None and o["signal"] == it["signal"]
+                            and o["kind"] == it["kind"] and abs(o["entry"] / it["entry"] - 1) < 0.001):
+                        o["done"] = True; o["renewed"] = True
                 emit(day_close, coin, "entry", title, body, prio)
                 it.update(t=day_close, filled=day_close if it["kind"] == "market" else None,
                           expire_t=day_close + 86400 if it.get("expire") else None)

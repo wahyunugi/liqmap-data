@@ -33,7 +33,9 @@
    "t": 1796605200,
    "filled": null,
    "expire_t": 1796691600,
-   "checked": 1796691600
+   "checked": 1796691600,
+   "done": true,
+   "renewed": true
   },
   {
    "coin": "ETH",
@@ -62,7 +64,6 @@
    "t": 1796691600,
    "filled": 1796691600,
    "expire_t": null,
-   "done": true,
    "checked": 1796691600
   },
   {
