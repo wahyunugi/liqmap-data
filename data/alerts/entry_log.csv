@@ -29,3 +29,20 @@ Past record: 2024-26: 22 trades, 91% won, +0.81R avg; 2021-23: 18 trades, 56% wo
 Not financial advice."
 1796619600,07 Dec 12:00,BTC,track,"BTC short: STOP HIT at 47,586",yes,"Close the trade if your stop did not fill. Result about -1R (the planned loss).
 Not financial advice."
+1796691600,08 Dec 08:00,BTC,entry,BTC: SHORT now,yes,"Entry: now, about 46,938 (price at the 08:00 WIB check)
+Stop: 57,138 (+21.7%)
+Exit: checked at each Monday close (07:00 WIB Tuesday): held another week while the 28-day change keeps its sign
+Risk: 1.5% of your capital (position about 7% of capital).
+Why: Momentum 28d, score 3 of 5.
+Past record: 2024-26: 50 trades, 62% won, +0.16R avg; 2021-23: 39 trades, 56% won, -0.01R avg.
+Not financial advice."
+1796691600,08 Dec 08:00,BTC,entry,"BTC: SET SELL ORDER at 40,797",yes,"Order: conditional sell (stop-market) at 40,797 (fills only if price drops to it). Valid until 07:00 WIB tomorrow.
+Stop: 45,233
+Take profit: 36,361
+Risk: 1.5% of your capital (position about 14% of capital).
+Why: Breakdown short, score 3 of 5.
+Past record: 2024-26: 22 trades, 91% won, +0.81R avg; 2021-23: 18 trades, 56% won, +0.10R avg.
+Not financial advice."
+1796695200,08 Dec 09:00,BTC,track,BTC short: EXIT now (system rule),yes,"Momentum 28d: exit rule met (time). Price about 46,938, result about -0.0R.
+Not financial advice."
+1796691600,08 Dec 08:00,ETH,wait,"WAIT: signals ['Long', 'Short'] vs System v1 holding ['Short']",-,
