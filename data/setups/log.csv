@@ -172,3 +172,6 @@ called_wib,coin,side,grade,entry,invalidation,take_profit,close_by_wib,basis
 2026-12-08 08:00,BTC,short,enter,46937.7,57137.73,,,"System v1 Momentum 28d, score 3 (below 200-day average, 28-day change negative); risk 1.5%; exit at each Tuesday 07:00 WIB check while the 28-day change stays negative. The 08:10 'EXIT now' alert was a bug (it was last week's paper trade closing), fixed"
 2026-12-08 08:00,BTC,short,if-then,40797.1,45233.47,36360.73,2026-12-09 07:00,"System v1 Breakdown short, score 3: sell-stop at 40,797 (the held support low); risk 1.5%; renewed each morning while the signal stands"
 2026-12-08 08:00,ETH,any,wait,,,,,"Long and short signals conflict; old 1,242.66 breakdown order expired (not renewed)"
+2026-12-09 00:20,BTC,short,hold,46937.7,57137.73,,2026-12-15 08:00,"Momentum 28d short from 8 Dec open at 46,269 (+0.07R); no new entry between morning checks"
+2026-12-09 00:20,BTC,short,conditional,40797.1,45233.47,36360.73,2026-12-09 07:00,"Breakdown short sell-stop still valid (low since 08:00 was 46,183, not filled)"
+2026-12-09 00:20,ETH,any,wait,,,,,"No tested entry; morning signals conflicted; no live support; crowd 1.76 -> 1.97 as price fell"
