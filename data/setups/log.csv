@@ -169,3 +169,6 @@ called_wib,coin,side,grade,entry,invalidation,take_profit,close_by_wib,basis
 2026-12-07 23:49,BTC,short,closed,43110.1,47586.18,,,"RESULT: 6 Dec crowd-ratio short stopped at 47,586 (07 Dec 12:00 WIB): -1R"
 2026-12-07 23:49,BTC,any,wait,,,,,"No tested entry; 40,797 support recorded HELD (high 48,750); crowd 1.86 -> 2.36 in the 22:00 hour (7.9x volume, open interest +1.3%); hourly RSI bearish divergence 12:00 vs 16:00 is untested (context only); breakdown sell order 40,797 valid to 07:00"
 2026-12-07 23:49,ETH,any,wait,,,,,"No tested entry; 1,242.66 support held; crowd 1.75; long and short scores both 3 -> conflict; breakdown sell order 1,242.66 valid to 07:00"
+2026-12-08 08:00,BTC,short,enter,46937.7,57137.73,,,"System v1 Momentum 28d, score 3 (below 200-day average, 28-day change negative); risk 1.5%; exit at each Tuesday 07:00 WIB check while the 28-day change stays negative. The 08:10 'EXIT now' alert was a bug (it was last week's paper trade closing), fixed"
+2026-12-08 08:00,BTC,short,if-then,40797.1,45233.47,36360.73,2026-12-09 07:00,"System v1 Breakdown short, score 3: sell-stop at 40,797 (the held support low); risk 1.5%; renewed each morning while the signal stands"
+2026-12-08 08:00,ETH,any,wait,,,,,"Long and short signals conflict; old 1,242.66 breakdown order expired (not renewed)"
