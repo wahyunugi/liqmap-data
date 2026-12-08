@@ -44,7 +44,6 @@ def run_pos(d, pos):
 
 def methods(d):
     c = d.c; out = {}
-    out["B&H"] = run_pos(d, pd.Series(1.0, index=d.index)) + d.f.shift(0) * 0   # spot: no funding
     out["B&H"] = c.pct_change().fillna(0)
     sig = (c / c.shift(28) - 1)
     k = np.arange(len(c)); keep = pd.Series(np.where(k % 5 == 0, 1, np.nan), index=c.index)
@@ -71,7 +70,8 @@ M = {s: methods(D[s]) for s in D}
 R = {m: 0.5 * M["BTCUSDT"][m] + 0.5 * M["ETHUSDT"][m] for m in M["BTCUSDT"]}
 PS = [arena.prepare(s, live=True) for s in arena.COINS]
 paper = arena.simulate(PS, arena.METHODS, T0.timestamp(), int(PS[0]["t"][-1]) + 3600, daily=True, min_rank=3, filt=ch.f2)
-cv = pd.Series({pd.to_datetime(t, unit="s").floor("D"): e for t, e in paper["curve"]}); R["OURS"] = cv.pct_change().fillna(0)
+cv = paper["curve"]; cv = pd.Series(cv.equity.values, index=pd.DatetimeIndex(pd.to_datetime(cv.t.astype("int64"), unit="s")).floor("D")).groupby(level=0).last()
+R["OURS"] = cv.pct_change().fillna(0)
 rows = []
 for m, r in R.items():
     for per, a, b in (("2020-23", T0, CUT), ("2024-26", CUT, pd.Timestamp("2026-12-01"))):
