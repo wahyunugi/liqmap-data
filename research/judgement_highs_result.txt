@@ -1,0 +1,29 @@
+coin   high_day      high fall    short  below    R longs_after
+ BTC 2021-04-14  64986.10  56% 04-15 M7    3.4 2.52   1 (-1.1R)
+ BTC 2021-11-10  69198.70  53% 11-13 M7    7.0 3.31   0 (+0.0R)
+ BTC 2022-03-28  48200.00  63%        -    NaN  NaN   4 (-1.9R)
+ BTC 2022-08-15  25200.00  39%        -    NaN  NaN   4 (-2.8R)
+ BTC 2024-03-14  73881.40  23%        -    NaN  NaN   2 (-0.4R)
+ BTC 2025-01-20 110000.00  32%        -    NaN  NaN   4 (-1.2R)
+ BTC 2025-10-06 126208.00  36%        -    NaN  NaN   6 (-3.1R)
+ BTC 2026-01-14  97932.10  39% 01-26 M2   11.4 3.57   2 (-0.9R)
+ BTC 2026-05-06  82828.70  30% 05-29 M2   11.0 2.52   1 (-0.6R)
+ BTC 2026-09-21  87385.10  53%        -    NaN  NaN   3 (-2.0R)
+ ETH 2021-05-12   4379.18  68%        -    NaN  NaN   5 (+0.3R)
+ ETH 2021-11-10   4877.54  56%        -    NaN  NaN   3 (-1.8R)
+ ETH 2022-04-03   3580.00  75%        -    NaN  NaN   4 (-1.4R)
+ ETH 2022-08-14   2030.00  47%        -    NaN  NaN   5 (-1.2R)
+ ETH 2023-04-16   2146.10  24% 05-04 M6   11.4 0.74   4 (-3.1R)
+ ETH 2023-07-14   2031.28  27% 08-03 M6    9.5 0.18   1 (-0.6R)
+ ETH 2024-03-12   4098.64  32% 03-15 M7    4.7 2.24   3 (-1.1R)
+ ETH 2024-05-27   3980.00  47% 06-08 M7    7.4 0.78   2 (-0.4R)
+ ETH 2024-12-16   4109.99  57%        -    NaN  NaN   1 (-1.0R)
+ ETH 2025-08-24   4957.67  47%        -    NaN  NaN   6 (-4.4R)
+ ETH 2026-04-17   2463.86  39% 05-14 M7    8.1 4.89   2 (-1.3R)
+ ETH 2026-09-21   2806.76  56% 10-11 M7   10.8 1.69   4 (-3.2R)
+
+BTC: 10 major highs, caught 4 -> TOO NARROW; median 9% below the high; first shorts total +11.9R
+
+ETH: 12 major highs, caught 6 -> not too narrow; median 9% below the high; first shorts total +10.5R
+Every System v1 shorts (conflicts excluded): 262, won 56%, average +0.41R, total +107.0R
+Every System v1 longs (conflicts excluded): 451, won 47%, average +0.47R, total +210.3R
