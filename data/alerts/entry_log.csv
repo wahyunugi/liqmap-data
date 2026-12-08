@@ -46,3 +46,5 @@ Not financial advice."
 1796695200,08 Dec 09:00,BTC,track,BTC short: EXIT now (system rule),yes,"Momentum 28d: exit rule met (time). Price about 46,938, result about -0.0R.
 Not financial advice."
 1796691600,08 Dec 08:00,ETH,wait,"WAIT: signals ['Long', 'Short'] vs System v1 holding ['Short']",-,
+1796695200,08 Dec 09:00,ETH,track,"ETH: CANCEL sell order at 1,242.66",yes,"Not filled by 07:00 WIB. Cancel it; new orders come with the morning check.
+Not financial advice."
