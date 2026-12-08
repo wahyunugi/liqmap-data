@@ -1,0 +1,47 @@
+ALL DECISIONS
+  all           706 trades | wrong  352 ( 50%) | badly wrong  158 ( 22%) | right  354 | total  +298.0R | avg +0.42R
+  BTC long      237 trades | wrong  123 ( 52%) | badly wrong   50 ( 21%) | right  114 | total  +157.9R | avg +0.67R
+  BTC short     118 trades | wrong   51 ( 43%) | badly wrong   25 ( 21%) | right   67 | total   +44.6R | avg +0.38R
+  ETH long      214 trades | wrong  115 ( 54%) | badly wrong   51 ( 24%) | right   99 | total   +52.5R | avg +0.25R
+  ETH short     137 trades | wrong   63 ( 46%) | badly wrong   32 ( 23%) | right   74 | total   +43.1R | avg +0.31R
+
+BY PHASE (wrong way = long after a high, short after a low)
+  long  after a high                  62 trades | wrong   50 ( 81%) | badly wrong   24 ( 39%) | right   12 | total   -33.4R | avg -0.54R
+  long  after a high & after a low     5 trades | wrong    2 ( 40%) | badly wrong    1 ( 20%) | right    3 | total    +0.3R | avg +0.06R
+  long  after a low                   62 trades | wrong   28 ( 45%) | badly wrong   16 ( 26%) | right   34 | total   +15.5R | avg +0.25R
+  long  other days                   322 trades | wrong  158 ( 49%) | badly wrong   60 ( 19%) | right  164 | total  +227.9R | avg +0.71R
+  short after a high                  43 trades | wrong   12 ( 28%) | badly wrong    4 (  9%) | right   31 | total   +49.8R | avg +1.16R
+  short after a high & after a low     1 trades | wrong    0 (  0%) | badly wrong    0 (  0%) | right    1 | total    +0.1R | avg +0.08R
+  short after a low                   53 trades | wrong   27 ( 51%) | badly wrong    6 ( 11%) | right   26 | total    -4.1R | avg -0.08R
+  short other days                   158 trades | wrong   75 ( 47%) | badly wrong   47 ( 30%) | right   83 | total   +41.9R | avg +0.27R
+
+BY SIGNAL
+  M1  long   141 trades | wrong   70 ( 50%) | badly wrong    7 (  5%) | right   71 | total    +9.6R | avg +0.07R
+  M1  short   78 trades | wrong   32 ( 41%) | badly wrong    4 (  5%) | right   46 | total    +7.3R | avg +0.09R
+  M10 short   36 trades | wrong    8 ( 22%) | badly wrong    8 ( 22%) | right   28 | total   +19.6R | avg +0.54R
+  M2  long    52 trades | wrong   31 ( 60%) | badly wrong   24 ( 46%) | right   21 | total   +91.4R | avg +1.76R
+  M2  short   29 trades | wrong   18 ( 62%) | badly wrong   14 ( 48%) | right   11 | total    +7.0R | avg +0.24R
+  M3  long     5 trades | wrong    5 (100%) | badly wrong    0 (  0%) | right    0 | total    -1.3R | avg -0.25R
+  M3  short    6 trades | wrong    3 ( 50%) | badly wrong    0 (  0%) | right    3 | total    +4.8R | avg +0.81R
+  M4  long    46 trades | wrong   23 ( 50%) | badly wrong    7 ( 15%) | right   23 | total    +2.7R | avg +0.06R
+  M4  short   20 trades | wrong    9 ( 45%) | badly wrong    1 (  5%) | right   11 | total    +0.5R | avg +0.03R
+  M5  long     4 trades | wrong    1 ( 25%) | badly wrong    1 ( 25%) | right    3 | total    +1.5R | avg +0.39R
+  M5  short    3 trades | wrong    1 ( 33%) | badly wrong    1 ( 33%) | right    2 | total    +2.1R | avg +0.71R
+  M6  long    81 trades | wrong   42 ( 52%) | badly wrong   21 ( 26%) | right   39 | total   +26.3R | avg +0.33R
+  M6  short   39 trades | wrong   21 ( 54%) | badly wrong   15 ( 38%) | right   18 | total    +5.7R | avg +0.15R
+  M7  long    93 trades | wrong   56 ( 60%) | badly wrong   32 ( 34%) | right   37 | total   +68.2R | avg +0.73R
+  M7  short   44 trades | wrong   22 ( 50%) | badly wrong   14 ( 32%) | right   22 | total   +40.5R | avg +0.92R
+  M8  long    17 trades | wrong    6 ( 35%) | badly wrong    5 ( 29%) | right   11 | total    +4.1R | avg +0.24R
+  M9  long    12 trades | wrong    4 ( 33%) | badly wrong    4 ( 33%) | right    8 | total    +7.8R | avg +0.65R
+
+BY YEAR
+  2020    27 trades | wrong    6 ( 22%) | badly wrong    3 ( 11%) | right   21 | total  +108.1R | avg +4.00R
+  2021   111 trades | wrong   53 ( 48%) | badly wrong   22 ( 20%) | right   58 | total   +25.1R | avg +0.23R
+  2022   152 trades | wrong   87 ( 57%) | badly wrong   39 ( 26%) | right   65 | total    +8.0R | avg +0.05R
+  2023    84 trades | wrong   41 ( 49%) | badly wrong   14 ( 17%) | right   43 | total   +59.0R | avg +0.70R
+  2024   107 trades | wrong   60 ( 56%) | badly wrong   33 ( 31%) | right   47 | total   +33.6R | avg +0.31R
+  2025   107 trades | wrong   59 ( 55%) | badly wrong   28 ( 26%) | right   48 | total    +6.0R | avg +0.06R
+  2026   118 trades | wrong   46 ( 39%) | badly wrong   19 ( 16%) | right   72 | total   +58.2R | avg +0.49R
+
+Longest run of wrong trades in a row (both coins, by entry time): 11
+Mornings skipped as WAIT (long and short together): 21

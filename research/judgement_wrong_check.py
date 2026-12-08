@@ -17,7 +17,7 @@ import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arena, arena_chop as ch, support_rearm as sr  # noqa: E402
 T0 = pd.Timestamp("2020-10-01").timestamp(); DAY = 86400
-NAMES = {"M1": "20-day breakout", "M2": "Breakdown short / M2", "M3": "M3", "M4": "M4", "M5": "M5", "M6": "M6", "M7": "Crowd ratio / M7", "M8": "M8", "M9": "M9", "M10": "M10"}
+# signal names: research/board.py NAMES (M1 Momentum 28d ... M10 Breakdown short)
 
 
 def major_highs(h):
