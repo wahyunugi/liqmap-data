@@ -30,6 +30,11 @@ DIR = os.path.join(ROOT, "data", "alerts")
 STATE, LOG = os.path.join(DIR, "entry_state.json"), os.path.join(DIR, "entry_log.csv")
 COLS = ["t", "time_wib", "coin", "kind", "title", "sent", "body"]
 SEND_ENTRY = True
+# Shorts are sent only for signals that earned +0.30R or more per trade in BOTH periods (System v1 replay, BTC and ETH,
+# Oct 2020 to Nov 2026, conflicts as WAIT; checked 9 Dec 2026): Crowd ratio short +0.69R (15 trades) / +1.04R (29).
+# Not sent: Breakdown +0.13R / +0.81R, 20-day breakout +0.22R / +0.26R, Funding extremes +0.12R / +0.19R,
+# Momentum 28d +0.01R / +0.15R, Overreaction +0.05R / +0.01R. A weak short still blocks a long that morning (WAIT).
+SHORT_OK = {"Crowd ratio"}
 LATE = 3 * 3600
 STATS = os.path.join(ROOT, "research", "method_stats.json")
 CODE = {"Momentum 28d": "M1", "20-day breakout": "M2", "50-day average": "M3", "Overreaction": "M4", "RSI extremes": "M5",
@@ -65,6 +70,9 @@ def plan_morning(b, coin, stats):
     if len(sides) > 1 or (held - sides):
         return [], [], f"WAIT: signals {sorted(sides)} vs System v1 holding {sorted(held)}"
     side = sides.pop(); msgs, live = [], []
+    if side == "Short":   # Wahyu, 9 Dec 2026: longs first; a short only when it is a top short (see SHORT_OK)
+        cands = [r for r in cands if r["signal"] in SHORT_OK]; orders = [o for o in orders if o["signal"] in SHORT_OK]
+        if not cands and not orders: return [], [], "short signal, not a top short: not sent"
     if cands:
         top = max(cands, key=lambda r: r["score"]); others = [r["signal"] for r in cands if r is not top]
         e, st = top["price"], top["stop"]; d = -1 if side == "Short" else 1
