@@ -48,3 +48,11 @@ Not financial advice."
 1796691600,08 Dec 08:00,ETH,wait,"WAIT: signals ['Long', 'Short'] vs System v1 holding ['Short']",-,
 1796695200,08 Dec 09:00,ETH,track,"ETH: CANCEL sell order at 1,242.66",yes,"Not filled by 07:00 WIB. Cancel it; new orders come with the morning check.
 Not financial advice."
+1796778000,09 Dec 08:00,BTC,entry,"BTC: SET SELL ORDER at 40,797",yes,"Order: conditional sell (stop-market) at 40,797 (fills only if price drops to it). Valid until 07:00 WIB tomorrow.
+Stop: 45,257
+Take profit: 36,337
+Risk: 1.5% of your capital (position about 14% of capital).
+Why: Breakdown short, score 3 of 5.
+Past record: 2024-26: 22 trades, 91% won, +0.81R avg; 2021-23: 18 trades, 56% won, +0.10R avg.
+Not financial advice."
+1796778000,09 Dec 08:00,ETH,wait,"WAIT: signals ['Long', 'Short'] vs System v1 holding ['Short']",-,
