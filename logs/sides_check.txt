@@ -1,3 +1,3 @@
-BTCUSDT: 20128 menit | korelasi(l, return) = -0.22, korelasi(s, return) = +0.26 | porsi l di menit turun = 87%, porsi s di menit naik = 89%
-ETHUSDT: 18693 menit | korelasi(l, return) = -0.27, korelasi(s, return) = +0.23 | porsi l di menit turun = 90%, porsi s di menit naik = 88%
+BTCUSDT: 20157 menit | korelasi(l, return) = -0.22, korelasi(s, return) = +0.26 | porsi l di menit turun = 87%, porsi s di menit naik = 89%
+ETHUSDT: 18724 menit | korelasi(l, return) = -0.27, korelasi(s, return) = +0.23 | porsi l di menit turun = 90%, porsi s di menit naik = 88%
 Kesimpulan: jika korelasi l negatif dan s positif, maka l = likuidasi LONG dan s = likuidasi SHORT.
