@@ -1,16 +1,16 @@
 {
  "BTC": {
-  "last_t": 1796896800,
+  "last_t": 1796900400,
   "inep": false,
-  "below": 94,
+  "below": 95,
   "strong": true,
   "lean": -1,
   "fast_t": 1796558400
  },
  "ETH": {
-  "last_t": 1796896800,
+  "last_t": 1796900400,
   "inep": false,
-  "below": 107,
+  "below": 108,
   "strong": false,
   "lean": -1,
   "fast_t": 1796472000
