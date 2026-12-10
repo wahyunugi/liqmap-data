@@ -180,3 +180,5 @@ called_wib,coin,side,grade,entry,invalidation,take_profit,close_by_wib,basis
 2026-12-09 12:10,ETH,any,wait,,,,,"Long and short signals conflict at the morning check"
 2026-12-09 22:05,BTC,any,wait,,,,,"Long-first. Broke above the 46,045-48,750 range to 49,888; crowd 2.05 -> 1.52 while price rose, short liquidations $38M; long and short score 3 each (conflict); no tested long; Fed 02:00 WIB"
 2026-12-09 22:05,ETH,any,wait,,,,,"Long-first. 1,422 -> 1,474; crowd 1.98 -> 1.79; long and short score 3 each (conflict); no tested long"
+2026-12-10 07:05,BTC,any,wait,,,,,"Long-first. 50,340 (+23% from 40,797); crowd 1.45; Coinbase spot +$87M; short liquidations $85M 24h; long and short score 3 each (conflict); no tested long; CPI 20:30 WIB"
+2026-12-10 07:05,ETH,any,wait,,,,,"Long-first. 1,509; Bounce pullback long order at 1,380 conflicts with the Breakdown short order at 1,243 -> WAIT"
