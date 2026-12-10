@@ -1,0 +1,15 @@
+2020-23: all formed supports  88 trades, won  31%, avg +0.29R, total  +25.2R | crowd rule  35 trades, won  23%, avg -0.24R, total   -8.4R
+2024-26: all formed supports 108 trades, won  27%, avg -0.15R, total  -15.8R | crowd rule  59 trades, won  27%, avg -0.18R, total  -10.5R
+NOT PASSED
+  BTC 2020-23 crowd rule:   6 trades, won  17%, avg -0.50R, total   -3.0R
+  BTC 2024-26 crowd rule:   9 trades, won  44%, avg +0.14R, total   +1.3R
+  ETH 2020-23 crowd rule:   5 trades, won  20%, avg -0.40R, total   -2.0R
+  ETH 2024-26 crowd rule:  13 trades, won  15%, avg -0.26R, total   -3.4R
+
+Latest BTC and ETH lows (crowd rule):
+  ETH low 1,710.01 at 15 Nov 2026 08:00 WIB, crowd change 24h -0.26 -> no; entry 1,804.60 at 16 Nov 08:00, stop 1,692.91; -1.02R (stop)
+  ETH low 1,536.10 at 21 Nov 2026 11:00 WIB, crowd change 24h -0.68 -> RULE FIRES; entry 1,663.33 at 22 Nov 11:00, stop 1,520.74; -1.01R (stop)
+  BTC low 55,126.70 at 21 Nov 2026 13:00 WIB, crowd change 24h -0.75 -> RULE FIRES; entry 59,129.10 at 22 Nov 13:00, stop 54,575.43; -1.01R (stop)
+  ETH low 1,478.04 at 03 Dec 2026 19:00 WIB, crowd change 24h -0.46 -> RULE FIRES; entry 1,579.84 at 04 Dec 19:00, stop 1,463.26; -1.01R (stop)
+  BTC low 40,797.10 at 05 Dec 2026 20:00 WIB, crowd change 24h -0.27 -> RULE FIRES; entry 46,037.10 at 06 Dec 20:00, stop 40,389.13; open, now +0.77R
+  ETH low 1,242.66 at 05 Dec 2026 20:00 WIB, crowd change 24h -0.22 -> no; entry 1,417.34 at 06 Dec 20:00, stop 1,230.23; open, now +0.49R
