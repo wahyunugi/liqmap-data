@@ -58,3 +58,5 @@ Not financial advice."
 1796778000,09 Dec 08:00,ETH,wait,"WAIT: signals ['Long', 'Short'] vs System v1 holding ['Short']",-,
 1796864400,10 Dec 08:00,BTC,wait,"WAIT: signals ['Long', 'Short'] vs System v1 holding ['Long', 'Short']",-,
 1796864400,10 Dec 08:00,ETH,wait,WAIT: signals ['Long'] vs System v1 holding ['Short'],-,
+1796950800,11 Dec 08:00,BTC,wait,"WAIT: signals ['Short'] vs System v1 holding ['Long', 'Short']",-,
+1796950800,11 Dec 08:00,ETH,wait,WAIT: signals ['Long'] vs System v1 holding ['Short'],-,
