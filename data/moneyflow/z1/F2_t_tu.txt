@@ -20,7 +20,7 @@ FU714000005.Q	Central bank; total currency and deposits; asset	Line 19	F2.t Curr
 FU704000005.Q	Private depository institutions; total currency and deposits; asset	Line 20	F2.t Currency and deposits	Millions of dollars; transactions, not seasonally adjusted
 FU764000005.Q	U.S.-chartered depository institutions; total currency and deposits; asset	Line 21	F2.t Currency and deposits	Millions of dollars; transactions, not seasonally adjusted
 FU754000005.Q	Foreign banking offices in the U.S.; total currency and deposits; asset	Line 22	F2.t Currency and deposits	Millions of dollars; transactions, not seasonally adjusted
-FU743020003.Q	Banks in U.S.-affiliated areas; checkable deposits and currency and reserves at the Federal Reserve; asset	Line 23	F2.t Currency and deposits	Millions of dollars; transactions, not seasonally adjusted
+FU744010003.Q	Banks in U.S.-affiliated areas; interbank transactions due from U.S. depository institutions and reserves at the Federal Reserve; asset	Line 23	F2.t Currency and deposits	Millions of dollars; transactions, not seasonally adjusted
 FU474010005.Q	Credit unions; interbank transactions; asset	Line 24	F2.t Currency and deposits	Millions of dollars; transactions, not seasonally adjusted
 FU513020005.Q	Property-casualty insurance companies; checkable deposits and currency, including those held by U.S. residual market reinsurers; asset	Line 25	F2.t Currency and deposits	Millions of dollars; transactions, not seasonally adjusted
 FU543020005.Q	Life insurance companies; checkable deposits and currency; asset	Line 26	F2.t Currency and deposits	Millions of dollars; transactions, not seasonally adjusted

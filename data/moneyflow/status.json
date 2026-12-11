@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-10T14:50Z",
+ "run_utc": "2026-12-11T03:51Z",
  "prices": {
   "ok": 40,
   "failed": []
@@ -10,7 +10,7 @@
  },
  "crypto_caps": {
   "ok": true,
-  "last": "2026-12-10"
+  "last": "2026-12-11"
  },
  "treasury": {
   "ok": true,
@@ -25,7 +25,7 @@
    "F51_1_t_tu",
    "F521_t_tu"
   ],
-  "last_quarter": "2026:Q2"
+  "last_quarter": "2026:Q3"
  },
  "tic": {
   "ok": true,
