@@ -93,6 +93,8 @@ h1{font-size:1.2rem;font-weight:600;margin:0;letter-spacing:.01em}
 .cottab tr.sum:first-of-type th,.cottab tr.sum:first-of-type td{border-top:1px solid var(--muted)}
 .crowdgrid{display:block}
 .crowdnow{font:400 .9rem var(--font-ui);color:var(--fg);margin:0}
+.pchead{margin-top:14px;gap:10px}.pch{font:600 .95rem var(--font-ui);color:var(--fg);margin:0 8px 0 0}
+.pclegend{font:400 .82rem var(--font-ui);color:var(--muted);min-height:1.2em;margin:4px 0 6px}.pclegend b{color:var(--fg);font-weight:600}
 .cottab tr.now th,.cottab tr.now td{background:var(--raise)}
 .tag{font:600 .66rem var(--font-ui);text-transform:uppercase;letter-spacing:.06em;color:var(--bg);background:var(--fg);border-radius:3px;padding:1px 5px;margin-left:4px;vertical-align:1px}
 .crowdtab{overflow-x:auto}
@@ -298,6 +300,14 @@ h1{font-size:1.2rem;font-weight:600;margin:0;letter-spacing:.01em}
       <span class="asof">History of the account ratio against the price 30 days later</span>
     </div>
     <p class="crowdnow" id="crowdnow"></p>
+    <div class="cothead pchead">
+      <h3 class="pch">Price vs crowd</h3>
+      <div class="grp" role="group" aria-label="Time range" id="pcrange"><span class="lbl">Range</span><button class="btn" data-d="7">7D</button><button class="btn" data-d="30" aria-pressed="true">30D</button><button class="btn" data-d="90">90D</button><button class="btn" data-d="365">1Y</button><button class="btn" data-d="0">All</button></div>
+      <div class="grp" role="group" aria-label="View" id="pcview"><span class="lbl">View</span><button class="btn" data-v="overlay" aria-pressed="true">Overlay</button><button class="btn" data-v="stacked">Stacked</button></div>
+    </div>
+    <div class="pclegend" id="pclegend"></div>
+    <div class="cotchartbox tall" aria-label="Price and the Binance account long/short ratio over time"><div id="pcchart" style="position:absolute;inset:0"></div></div>
+    <p class="cotnote"><span class="sw" style="background:var(--fg)"></span>Price and <span class="sw" style="background:var(--c4)"></span>the account ratio (long accounts per short account), last value of each hour (ranges up to 90 days) or each 4 hours (1Y and All). <b>Overlay</b>: both lines are set to 100 at the left edge of what you see, so their moves can be compared on one scale; scroll or zoom and both start again from 100 at the new left edge. Hover to read the real price and ratio. <b>Stacked</b>: price on top, the ratio below in its own units. Coin follows the coin chosen at the top of the page. Times in WIB.</p>
     <div class="cottab crowdtab">
       <table>
         <thead>

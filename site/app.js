@@ -613,6 +613,65 @@ function renderCrowd() {
   document.getElementById("crowdhdr2").textContent = `${C.recent_from.slice(0, 4)}–now`;
 }
 for (const k of COINS) document.getElementById("coin-" + k).addEventListener("click", renderCrowd);
+// Price vs crowd (Wahyu, 11 Dec 2026): price and the account ratio, overlaid on one scale (both indexed to 100 at the
+// left edge of the view, lightweight-charts "IndexedTo100") or stacked in two panes. Data: hist/<coin>_crowd.json h1 / h4.
+const pcBox = document.getElementById("pcchart"), pcLegend = document.getElementById("pclegend");
+const pcState = { d: 30, v: "overlay" };
+try { Object.assign(pcState, JSON.parse(localStorage.getItem("liqmap-pc") || "{}")); } catch (e) {}
+let pcChart = null, pcP = null, pcA = null, pcLast = null;
+function pcSeries(C, d) {
+  const H = d > 0 && d <= 90 && C.h1 ? C.h1 : C.h4; if (!H) return null;
+  const P = [], A = [];
+  for (let i = 0; i < H.c.length; i++) {
+    const t = H.t0 + i * H.step + WIB;
+    P.push(H.c[i] != null ? { time: t, value: H.c[i] } : { time: t });
+    A.push(H.a[i] != null ? { time: t, value: H.a[i] } : { time: t });
+  }
+  return { P, A, end: H.t0 + (H.c.length - 1) * H.step + WIB };
+}
+function pcRender() {
+  const C = CROWD[state.coin]; if (!pcBox || !C || !(C.h1 || C.h4)) return;
+  const S = pcSeries(C, pcState.d); if (!S) return;
+  if (pcChart) { pcChart.remove(); pcChart = null; }
+  const overlay = pcState.v === "overlay", coin = state.coin.replace("USDT", "");
+  pcChart = LC.createChart(pcBox, {
+    autoSize: true,
+    layout: { background: { type: "solid", color: css("--panel") }, textColor: css("--muted"), fontFamily: css("--font-ui"), fontSize: 11,
+              panes: { separatorColor: css("--line"), enableResize: true } },
+    grid: { vertLines: { color: "rgba(255,255,255,0.035)" }, horzLines: { color: "rgba(255,255,255,0.035)" } },
+    crosshair: { mode: LC.CrosshairMode.Normal, vertLine: { color: "#6b7385", labelBackgroundColor: "#2b3240" }, horzLine: { color: "#6b7385", labelBackgroundColor: "#2b3240" } },
+    rightPriceScale: { borderColor: css("--line"), mode: overlay ? LC.PriceScaleMode.IndexedTo100 : LC.PriceScaleMode.Normal },
+    timeScale: { borderColor: css("--line"), timeVisible: true, rightOffset: 2 },
+    localization: { timeFormatter: t => fmtT(t) + " WIB" },
+  });
+  const curved = { lineType: LC.LineType.Curved, priceLineVisible: false, lastValueVisible: true, crosshairMarkerRadius: 3 };
+  pcP = pcChart.addSeries(LC.LineSeries, { ...curved, color: css("--fg"), lineWidth: 2, title: overlay ? coin : "",
+    priceFormat: { type: "price", precision: dec(state.coin), minMove: state.coin === "ETHUSDT" ? 0.01 : 0.1 } }, 0);
+  pcA = pcChart.addSeries(LC.LineSeries, { ...curved, color: css("--c4"), lineWidth: 2, title: overlay ? "crowd" : "",
+    priceFormat: { type: "custom", formatter: v => v.toFixed(2), minMove: 0.001 } }, overlay ? 0 : 1);
+  if (!overlay) { pcA.createPriceLine({ price: 1, color: "#3a4150", lineWidth: 1, lineStyle: 2, axisLabelVisible: false });
+    const panes = pcChart.panes(); if (panes[1]) { panes[0].setHeight(250); panes[1].setHeight(130); } }
+  pcP.setData(S.P); pcA.setData(S.A);
+  const lastOf = arr => { for (let i = arr.length - 1; i >= 0; i--) if (arr[i].value != null) return arr[i]; return null; };
+  pcLast = { p: lastOf(S.P), a: lastOf(S.A) };
+  const show = (t, p, a) => { pcLegend.innerHTML = t == null ? "" :
+    `${fmtT(t)} WIB · ${coin} <b>${p != null ? fmtP(p, state.coin) : "–"}</b> · crowd <b>${a != null ? a.toFixed(2) : "–"}</b>` +
+    (a != null ? ` (${Math.round(a / (1 + a) * 100)}% of accounts long)` : ""); };
+  pcChart.subscribeCrosshairMove(prm => {
+    if (!prm || prm.time == null) { show(pcLast.p && pcLast.p.time, pcLast.p && pcLast.p.value, pcLast.a && pcLast.a.value); return; }
+    const p = prm.seriesData.get(pcP), a = prm.seriesData.get(pcA);
+    show(prm.time, p && p.value, a && a.value);
+  });
+  show(pcLast.p && pcLast.p.time, pcLast.p && pcLast.p.value, pcLast.a && pcLast.a.value);
+  if (pcState.d > 0) pcChart.timeScale().setVisibleRange({ from: S.end - pcState.d * 86400, to: S.end });
+  else pcChart.timeScale().fitContent();
+  for (const b of document.querySelectorAll("#pcrange .btn")) b.setAttribute("aria-pressed", +b.dataset.d === pcState.d);
+  for (const b of document.querySelectorAll("#pcview .btn")) b.setAttribute("aria-pressed", b.dataset.v === pcState.v);
+}
+const pcSave = () => { try { localStorage.setItem("liqmap-pc", JSON.stringify(pcState)); } catch (e) {} };
+for (const b of document.querySelectorAll("#pcrange .btn")) b.onclick = () => { pcState.d = +b.dataset.d; pcSave(); pcRender(); };
+for (const b of document.querySelectorAll("#pcview .btn")) b.onclick = () => { pcState.v = b.dataset.v; pcSave(); pcRender(); };
+for (const k of COINS) document.getElementById("coin-" + k).addEventListener("click", pcRender);
 // Principles section: live Binance account ratio for both coins under principle 1
 // Past results by zone (research/turning_points.py, 8 coins, Dec 2021 to Nov 2026): [win share %, cases].
 // Rows: account ratio under 2, 2 to 3, above 3. Columns: top-trader ratio under 1.2, 1.2 to 1.9, above 1.9.
@@ -733,7 +792,7 @@ function renderRisk() {
     ea.hidden = false; }
 }
 Promise.all(COINS.map(c => fetch(`hist/${c}_crowd.json`, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { if (j) CROWD[c] = j; }).catch(() => {})))
-  .then(() => { renderCrowd(); renderRuleNow(); if (bars.length) setData(true); setTimeout(renderRisk, 50); });
+  .then(() => { renderCrowd(); pcRender(); renderRuleNow(); if (bars.length) setData(true); setTimeout(renderRisk, 50); });
 
 // ---------- CME institutions: CFTC weekly report (data/cftc/cme_tff.csv, collected by collector/cftc.py) ----------
 // Positions in coins, all CME contracts of the coin added together (big + micro). Net = long - short; spread positions
