@@ -1,0 +1,20 @@
+ALL: 144 squeezes | 1d median -0.2% | 3d +0.3% | 7d +0.4%, higher after 7d 52% | further rise within 7d median +6.7% | gave it all back within 7d 48%
+crowd FELL during the squeeze: 100 squeezes | 1d median -0.1% | 3d +0.0% | 7d +0.3%, higher after 7d 52% | further rise within 7d median +6.4% | gave it all back within 7d 45%
+crowd ROSE during the squeeze: 44 squeezes | 1d median -0.3% | 3d +0.7% | 7d +2.4%, higher after 7d 52% | further rise within 7d median +7.3% | gave it all back within 7d 55%
+BTC: 83 squeezes | 1d median +0.2% | 3d +0.3% | 7d +0.0%, higher after 7d 51% | further rise within 7d median +6.5% | gave it all back within 7d 47%
+ETH: 61 squeezes | 1d median -0.3% | 3d -0.6% | 7d +1.5%, higher after 7d 54% | further rise within 7d median +6.8% | gave it all back within 7d 49%
+(baseline highest price within 7 days of any hour: BTC +4.4%, ETH +5.3% median, checked 11 Dec 2026)
+baseline, every hour: higher after 7d 51%, median +0.1%
+coin                when      px   sq  crowd    r7  up7  back
+ ETH 2025-07-11 05:00:00 2973.18  7.0   0.14  16.6 17.8 False
+ ETH 2025-07-17 08:00:00 3337.84  6.3  -0.00   9.3 15.6 False
+ ETH 2025-08-21 05:00:00 4364.03  5.7  -0.53   3.6 13.6 False
+ ETH 2025-08-27 03:00:00 4582.68  5.4   0.04  -5.9  1.7  True
+ ETH 2025-11-01 02:00:00 3884.91  5.4  -0.71 -11.4  0.8  True
+ ETH 2026-01-15 00:00:00 3340.96  5.1  -0.20 -13.1  1.8  True
+ ETH 2026-02-08 18:00:00 2130.98  5.6  -0.04  -3.3  1.0  True
+ ETH 2026-03-24 03:00:00 2160.51  5.0  -0.46  -6.4  1.8  True
+ ETH 2026-04-08 05:00:00 2219.20  5.5   0.43   4.3  8.9 False
+ ETH 2026-06-08 05:00:00 1671.79  7.3  -0.10   3.0  3.6 False
+ ETH 2026-08-20 15:00:00 2281.92 18.8   0.15  10.9 11.7 False
+ ETH 2026-10-16 20:00:00 2457.51  5.0  -0.61  -1.8  2.8  True
