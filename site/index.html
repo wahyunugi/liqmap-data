@@ -52,6 +52,7 @@ h1{font-size:1.2rem;font-weight:600;margin:0;letter-spacing:.01em}
 .chartbox{position:relative;height:min(100vh,1380px);min-height:940px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 #chart{position:absolute;inset:0}
 .legend{position:absolute;left:10px;top:8px;z-index:5;pointer-events:none;font:400 .78rem var(--font-num);display:grid;gap:3px;max-width:calc(100% - 90px);text-shadow:0 0 3px #000,0 0 6px #000}
+.crowdon #legend{left:66px}
 .legend .sym{font:600 .92rem var(--font-ui);letter-spacing:.02em}
 .legend .row{display:flex;flex-wrap:wrap;gap:2px 12px}
 .legend .k{color:var(--muted)}
@@ -93,8 +94,6 @@ h1{font-size:1.2rem;font-weight:600;margin:0;letter-spacing:.01em}
 .cottab tr.sum:first-of-type th,.cottab tr.sum:first-of-type td{border-top:1px solid var(--muted)}
 .crowdgrid{display:block}
 .crowdnow{font:400 .9rem var(--font-ui);color:var(--fg);margin:0}
-.pchead{margin-top:14px;gap:10px}.pch{font:600 .95rem var(--font-ui);color:var(--fg);margin:0 8px 0 0}
-.pclegend{font:400 .82rem var(--font-ui);color:var(--muted);min-height:1.2em;margin:4px 0 6px}.pclegend b{color:var(--fg);font-weight:600}
 .cottab tr.now th,.cottab tr.now td{background:var(--raise)}
 .tag{font:600 .66rem var(--font-ui);text-transform:uppercase;letter-spacing:.06em;color:var(--bg);background:var(--fg);border-radius:3px;padding:1px 5px;margin-left:4px;vertical-align:1px}
 .crowdtab{overflow-x:auto}
@@ -134,6 +133,7 @@ h1{font-size:1.2rem;font-weight:600;margin:0;letter-spacing:.01em}
     <label class="chk"><input type="checkbox" id="optHeat" checked><span class="box"></span><span class="t">Heatmap</span></label>
     <label class="chk"><input type="checkbox" id="optMap" checked><span class="box"></span><span class="t">Liquidation map</span></label>
     <label class="chk" title="Fibonacci retracement levels of the biggest swing in the part of the chart you are looking at. Zoom or scroll to choose the swing."><input type="checkbox" id="optFib" checked><span class="box"></span><span class="t">Fibonacci</span></label>
+    <label class="chk" title="Draws the Binance account ratio (long accounts per short account, the purple line of the Long vs short pane) over the candles, on its own scale at the left. Drag that scale up or down to stretch or squeeze the line; double-click it to reset."><input type="checkbox" id="optCrowd" checked><span class="box"></span><span class="t">Crowd on price</span></label>
     <label class="thr" for="thr" title="Colour scale: yellow = this share of the brightest cell in view. Lower = brighter. 1.0 matches the CoinGlass reference screenshots.">Threshold <span class="scale"></span><input type="range" id="thr" min="0.1" max="1" step="0.05" value="0.6"><output id="thrv">0.60</output></label>
   </div>
 
@@ -300,14 +300,6 @@ h1{font-size:1.2rem;font-weight:600;margin:0;letter-spacing:.01em}
       <span class="asof">History of the account ratio against the price 30 days later</span>
     </div>
     <p class="crowdnow" id="crowdnow"></p>
-    <div class="cothead pchead">
-      <h3 class="pch">Price vs crowd</h3>
-      <div class="grp" role="group" aria-label="Time range" id="pcrange"><span class="lbl">Range</span><button class="btn" data-d="7">7D</button><button class="btn" data-d="30" aria-pressed="true">30D</button><button class="btn" data-d="90">90D</button><button class="btn" data-d="365">1Y</button><button class="btn" data-d="0">All</button></div>
-      <div class="grp" role="group" aria-label="View" id="pcview"><span class="lbl">View</span><button class="btn" data-v="overlay" aria-pressed="true">Overlay</button><button class="btn" data-v="stacked">Stacked</button></div>
-    </div>
-    <div class="pclegend" id="pclegend"></div>
-    <div class="cotchartbox tall" aria-label="Price and the Binance account long/short ratio over time"><div id="pcchart" style="position:absolute;inset:0"></div></div>
-    <p class="cotnote"><span class="sw" style="background:var(--fg)"></span>Price and <span class="sw" style="background:var(--c4)"></span>the account ratio (long accounts per short account), last value of each hour (ranges up to 90 days) or each 4 hours (1Y and All). <b>Overlay</b>: both lines are set to 100 at the left edge of what you see, so their moves can be compared on one scale; scroll or zoom and both start again from 100 at the new left edge. Hover to read the real price and ratio. <b>Stacked</b>: price on top, the ratio below in its own units. Coin follows the coin chosen at the top of the page. Times in WIB.</p>
     <div class="cottab crowdtab">
       <table>
         <thead>

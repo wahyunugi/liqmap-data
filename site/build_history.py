@@ -197,20 +197,6 @@ def crowd(df, sym):
         i = (tt - t0) // 300
         a[i] = None if pd.isna(v1) else round(float(v1), 3); b[i] = None if pd.isna(v2) else round(float(v2), 3)
     out["m5"] = dict(t0=t0, step=300, acc=a, top=b)
-    # Grafik "Price vs crowd" (Wahyu, 11 Des 2026): harga penutupan + rasio akun di akhir tiap jam / tiap 4 jam.
-    # h1 = 120 hari terakhir per jam, h4 = seluruh riwayat per 4 jam (agar file tetap kecil).
-    def grid(sub, step):
-        k = (sub.t.astype(np.int64) // step) * step
-        g2 = sub.assign(k=k).groupby("k").agg(c=("close", "last"), a=("acc_lsr", "last"))
-        if not len(g2): return None
-        t0g = int(g2.index[0]); n2 = (int(g2.index[-1]) - t0g) // step + 1
-        cc = [None] * n2; aa = [None] * n2
-        for kk, cv, av in zip(g2.index.astype(np.int64), g2.c, g2.a):
-            i = (kk - t0g) // step
-            cc[i] = None if pd.isna(cv) else round(float(cv), 2); aa[i] = None if pd.isna(av) else round(float(av), 3)
-        return dict(t0=t0g, step=step, c=cc, a=aa)
-    out["h1"] = grid(df[df.t >= df.t.max() - 120 * 86400], 3600)
-    out["h4"] = grid(df, 14400)
     with open(os.path.join(OUT, f"{sym}_crowd.json"), "w") as f:
         json.dump(out, f, separators=(",", ":"))
     return {k: out.get(k) for k in ("from", "to", "edges", "latest_day", "latest_lsr")}
