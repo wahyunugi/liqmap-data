@@ -474,6 +474,12 @@
     true
    ],
    [
+    "sBTCUSDG.6",
+    "BTCUSDG",
+    "USDG",
+    true
+   ],
+   [
     "sBTCUSDT.6",
     "BTCUSDT",
     "USDT",
@@ -823,6 +829,12 @@
     "sETHPLN.6",
     "ETHPLN",
     "PLN",
+    true
+   ],
+   [
+    "sETHUSDG.6",
+    "ETHUSDG",
+    "USDG",
     true
    ],
    [
