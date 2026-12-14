@@ -16,15 +16,15 @@
  "etf_BTC": {
   "detail": "733 hari, terakhir 2026-12-11 total -197.2 juta USD",
   "last_error": "2026-12-08T17:01Z",
-  "last_ok": "2026-12-14T08:06Z",
-  "last_run": "2026-12-14T08:06Z",
+  "last_ok": "2026-12-14T09:00Z",
+  "last_run": "2026-12-14T09:00Z",
   "ok": true
  },
  "etf_ETH": {
   "detail": "601 hari, terakhir 2026-12-11 total -3.0 juta USD",
   "last_error": "2026-12-08T17:01Z",
-  "last_ok": "2026-12-14T08:06Z",
-  "last_run": "2026-12-14T08:06Z",
+  "last_ok": "2026-12-14T09:00Z",
+  "last_run": "2026-12-14T09:00Z",
   "ok": true
  },
  "extras_exchange_reserves": {
@@ -46,28 +46,28 @@
   "ok": true
  },
  "hyperliquid": {
-  "detail": "2556 akun semesta (1215 holder, 1341 giliran) + 300 akun kecil, 357 s; BTC long 15547/short 14679 dari OI 43269; ETH long 312749/short 294713 dari OI 758790; 3 kejadian whale",
-  "last_ok": "2026-12-14T08:12Z",
-  "last_run": "2026-12-14T08:12Z",
+  "detail": "2556 akun semesta (1251 holder, 1305 giliran) + 300 akun kecil, 357 s; BTC long 15301/short 14833 dari OI 44467; ETH long 309023/short 297642 dari OI 758135; 4 kejadian whale",
+  "last_ok": "2026-12-14T09:06Z",
+  "last_run": "2026-12-14T09:06Z",
   "ok": true
  },
  "long_short_ratio": {
-  "detail": "kolom dari Coinalyze: ['l', 'r', 's', 't']; baris baru [2, 2]",
-  "last_ok": "2026-12-14T08:06Z",
-  "last_run": "2026-12-14T08:06Z",
+  "detail": "kolom dari Coinalyze: ['l', 'r', 's', 't']; baris baru [11, 11]",
+  "last_ok": "2026-12-14T09:00Z",
+  "last_run": "2026-12-14T09:00Z",
   "ok": true
  },
  "markets_cme": {
   "detail": "dihentikan 1 Des 2026: ketentuan CME melarang pengambilan otomatis; diganti CoinBoss",
   "last_error": "2026-12-01T15:07Z",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "last_ok": "2026-12-14T09:09Z",
+  "last_run": "2026-12-14T09:09Z",
   "ok": true
  },
  "markets_funding_1hour": {
-  "detail": "baris baru {}",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "baris baru {'BTCUSDT_binance': 1, 'BTCUSDT_bybit': 1, 'BTCUSDT_okx': 1, 'ETHUSDT_binance': 1, 'ETHUSDT_bybit': 1, 'ETHUSDT_okx': 1}",
+  "last_ok": "2026-12-14T09:09Z",
+  "last_run": "2026-12-14T09:09Z",
   "ok": true
  },
  "markets_funding_daily": {
@@ -77,9 +77,9 @@
   "ok": true
  },
  "markets_fut_5min": {
-  "detail": "baris baru {'BTCUSDT_bybit': 1, 'BTCUSDT_okx': 1, 'ETHUSDT_bybit': 1, 'ETHUSDT_okx': 1}",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "baris baru {'BTCUSDT_bybit': 11, 'BTCUSDT_okx': 11, 'ETHUSDT_bybit': 11, 'ETHUSDT_okx': 11}",
+  "last_ok": "2026-12-14T09:09Z",
+  "last_run": "2026-12-14T09:09Z",
   "ok": true
  },
  "markets_fut_daily": {
@@ -89,15 +89,15 @@
   "ok": true
  },
  "markets_fut_liq_5min": {
-  "detail": "baris baru {'BTCUSDT_bybit': 0, 'BTCUSDT_okx': 0, 'ETHUSDT_bybit': 1, 'ETHUSDT_okx': 1}",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "baris baru {'BTCUSDT_bybit': 7, 'BTCUSDT_okx': 6, 'ETHUSDT_bybit': 4, 'ETHUSDT_okx': 5}",
+  "last_ok": "2026-12-14T09:09Z",
+  "last_run": "2026-12-14T09:09Z",
   "ok": true
  },
  "markets_fut_oi_5min": {
-  "detail": "baris baru {'BTCUSDT_bybit': 1, 'BTCUSDT_okx': 1, 'ETHUSDT_bybit': 1, 'ETHUSDT_okx': 1}",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "baris baru {'BTCUSDT_bybit': 11, 'BTCUSDT_okx': 11, 'ETHUSDT_bybit': 11, 'ETHUSDT_okx': 11}",
+  "last_ok": "2026-12-14T09:09Z",
+  "last_run": "2026-12-14T09:09Z",
   "ok": true
  },
  "markets_fut_oi_daily": {
@@ -113,9 +113,9 @@
   "ok": false
  },
  "markets_spot_5min": {
-  "detail": "baris baru {'BTCUSDT_coinbase': 1, 'BTCUSDT_kraken': 1, 'BTCUSDT_gemini': 1, 'BTCUSDT_binance': 1, 'BTCUSDT_bybit': 1, 'BTCUSDT_bithumb': 1, 'ETHUSDT_coinbase': 1, 'ETHUSDT_kraken': 1, 'ETHUSDT_gemini': 1, 'ETHUSDT_binance': 1, 'ETHUSDT_bybit': 1, 'ETHUSDT_bithumb': 1}",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "baris baru {'BTCUSDT_coinbase': 11, 'BTCUSDT_kraken': 11, 'BTCUSDT_gemini': 11, 'BTCUSDT_binance': 11, 'BTCUSDT_bybit': 11, 'BTCUSDT_bithumb': 11, 'ETHUSDT_coinbase': 11, 'ETHUSDT_kraken': 11, 'ETHUSDT_gemini': 10, 'ETHUSDT_binance': 11, 'ETHUSDT_bybit': 11, 'ETHUSDT_bithumb': 11}",
+  "last_ok": "2026-12-14T09:09Z",
+  "last_run": "2026-12-14T09:09Z",
   "ok": true
  },
  "markets_spot_daily": {
@@ -125,95 +125,95 @@
   "ok": true
  },
  "premium_1h_BTCUSDT": {
-  "detail": "1h BTCUSDT: +0 baris, terakhir 2026-12-14 07:00 UTC premium 0.0034% | Binance via https://data-api.binance.vision",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "1h BTCUSDT: +1 baris, terakhir 2026-12-14 08:00 UTC premium -0.0009% | Binance via https://data-api.binance.vision",
+  "last_ok": "2026-12-14T09:08Z",
+  "last_run": "2026-12-14T09:08Z",
   "ok": true
  },
  "premium_1h_ETHUSDT": {
-  "detail": "1h ETHUSDT: +0 baris, terakhir 2026-12-14 07:00 UTC premium 0.0095% | Binance via https://data-api.binance.vision",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "1h ETHUSDT: +1 baris, terakhir 2026-12-14 08:00 UTC premium 0.0127% | Binance via https://data-api.binance.vision",
+  "last_ok": "2026-12-14T09:08Z",
+  "last_run": "2026-12-14T09:08Z",
   "ok": true
  },
  "premium_5min_BTCUSDT": {
-  "detail": "5min BTCUSDT: +2 baris, terakhir 2026-12-14 08:05 UTC premium -0.0127% | Binance via https://data-api.binance.vision",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "5min BTCUSDT: +11 baris, terakhir 2026-12-14 09:00 UTC premium -0.0020% | Binance via https://data-api.binance.vision",
+  "last_ok": "2026-12-14T09:08Z",
+  "last_run": "2026-12-14T09:08Z",
   "ok": true
  },
  "premium_5min_ETHUSDT": {
-  "detail": "5min ETHUSDT: +2 baris, terakhir 2026-12-14 08:05 UTC premium -0.0140% | Binance via https://data-api.binance.vision",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "5min ETHUSDT: +11 baris, terakhir 2026-12-14 09:00 UTC premium 0.0026% | Binance via https://data-api.binance.vision",
+  "last_ok": "2026-12-14T09:08Z",
+  "last_run": "2026-12-14T09:08Z",
   "ok": true
  },
  "probe_okx": {
-  "detail": "HTTP 200: b'{\"code\":\"0\",\"data\":[{\"instId\":\"BTC-USDT\",\"tradeId\":\"1106393959\",\"px\":\"47333.7\",\"sz\":\"0.00001\",\"side\":\"buy\",\"ts\":\"1797236'",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "HTTP 200: b'{\"code\":\"0\",\"data\":[{\"instId\":\"BTC-USDT\",\"tradeId\":\"1106416917\",\"px\":\"46914.6\",\"sz\":\"0.00001\",\"side\":\"buy\",\"ts\":\"1797239'",
+  "last_ok": "2026-12-14T09:09Z",
+  "last_run": "2026-12-14T09:09Z",
   "ok": true
  },
  "probe_upbit": {
-  "detail": "HTTP 200: b'[{\"market\":\"KRW-BTC\",\"trade_date_utc\":\"2026-12-14\",\"trade_time_utc\":\"08:14:18\",\"timestamp\":1797236058877,\"trade_price\":6'",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "HTTP 200: b'[{\"market\":\"KRW-BTC\",\"trade_date_utc\":\"2026-12-14\",\"trade_time_utc\":\"09:09:02\",\"timestamp\":1797239342137,\"trade_price\":6'",
+  "last_ok": "2026-12-14T09:09Z",
+  "last_run": "2026-12-14T09:09Z",
   "ok": true
  },
  "spot_binance_BTCUSDT": {
-  "detail": "+2 candle 5 menit via https://data-api.binance.vision",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "+11 candle 5 menit via https://data-api.binance.vision",
+  "last_ok": "2026-12-14T09:08Z",
+  "last_run": "2026-12-14T09:08Z",
   "ok": true
  },
  "spot_binance_ETHUSDT": {
-  "detail": "+2 candle 5 menit via https://data-api.binance.vision",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "+11 candle 5 menit via https://data-api.binance.vision",
+  "last_ok": "2026-12-14T09:09Z",
+  "last_run": "2026-12-14T09:09Z",
   "ok": true
  },
  "spot_coinbase_BTCUSDT": {
-  "detail": "+2 candle 5 menit, 10 halaman transaksi",
+  "detail": "+11 candle 5 menit, 51 halaman transaksi",
   "last_error": "2026-11-23T04:07Z",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "last_ok": "2026-12-14T09:08Z",
+  "last_run": "2026-12-14T09:08Z",
   "ok": true
  },
  "spot_coinbase_ETHUSDT": {
-  "detail": "+2 candle 5 menit, 2 halaman transaksi",
+  "detail": "+11 candle 5 menit, 7 halaman transaksi",
   "last_error": "2026-11-23T04:08Z",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "last_ok": "2026-12-14T09:09Z",
+  "last_run": "2026-12-14T09:09Z",
   "ok": true
  },
  "spot_okx_BTCUSDT": {
-  "detail": "+2 candle 5 menit",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "+11 candle 5 menit",
+  "last_ok": "2026-12-14T09:08Z",
+  "last_run": "2026-12-14T09:08Z",
   "ok": true
  },
  "spot_okx_ETHUSDT": {
-  "detail": "+2 candle 5 menit",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "+11 candle 5 menit",
+  "last_ok": "2026-12-14T09:09Z",
+  "last_run": "2026-12-14T09:09Z",
   "ok": true
  },
  "spot_upbit_BTCUSDT": {
-  "detail": "+2 candle 5 menit, 4 halaman transaksi",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "+11 candle 5 menit, 18 halaman transaksi",
+  "last_ok": "2026-12-14T09:09Z",
+  "last_run": "2026-12-14T09:09Z",
   "ok": true
  },
  "spot_upbit_ETHUSDT": {
-  "detail": "+2 candle 5 menit, 2 halaman transaksi",
-  "last_ok": "2026-12-14T08:14Z",
-  "last_run": "2026-12-14T08:14Z",
+  "detail": "+11 candle 5 menit, 5 halaman transaksi",
+  "last_ok": "2026-12-14T09:09Z",
+  "last_run": "2026-12-14T09:09Z",
   "ok": true
  },
  "stablecoins": {
   "detail": "3303 hari, 2017-11-29 s/d 2026-12-14, total $281.1B",
-  "last_ok": "2026-12-14T08:06Z",
-  "last_run": "2026-12-14T08:06Z",
+  "last_ok": "2026-12-14T09:00Z",
+  "last_run": "2026-12-14T09:00Z",
   "ok": true
  }
 }
