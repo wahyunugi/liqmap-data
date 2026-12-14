@@ -192,3 +192,5 @@ called_wib,coin,side,grade,entry,invalidation,take_profit,close_by_wib,basis
 2026-12-12 23:55,ETH,any,wait,,,,,"Long-first. 1,471; crowd 1.99 -> 1.91; no tested long sent"
 2026-12-14 11:40,BTC,any,wait,,,,,"Long-first. 47,342 (-1.5% since Sat 23:00), weekend range 47,101-48,723; crowd 2.13; both sides closing; Binance spot -$69M; long score 2 short 3; no tested long"
 2026-12-14 11:40,ETH,any,wait,,,,,"Long-first. 1,471 flat; morning check long and short signals conflict"
+2026-12-14 14:10,BTC,any,wait,,,,,"Long-first. 47,443 (+0.2% in 2 h), very quiet (volume 0.69x); no tested long"
+2026-12-14 14:10,ETH,any,wait,,,,,"Long-first. 1,478 (+0.5%); morning signals conflict"
