@@ -1,0 +1,5 @@
+2020-23 HELD-SHORT    62 longs, won  52%, avg +0.47R, total  +29.0R
+2020-23 CLEAN        197 longs, won  49%, avg +0.74R, total +145.8R
+2024-26 HELD-SHORT    37 longs, won  46%, avg +0.33R, total  +12.3R
+2024-26 CLEAN        157 longs, won  43%, avg +0.14R, total  +21.3R
+VERDICT: HARMFUL (remove for longs)

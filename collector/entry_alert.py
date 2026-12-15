@@ -67,9 +67,18 @@ def plan_morning(b, coin, stats):
     held = {o["side"] for o in b["open"] if o["coin"] == coin}
     sides = {r["side"] for r in cands} | {o["side"] for o in orders}
     if not sides: return [], [], "no tested signal"
-    if len(sides) > 1 or (held - sides):
-        return [], [], f"WAIT: signals {sorted(sides)} vs System v1 holding {sorted(held)}"
-    side = sides.pop(); msgs, live = [], []
+    # Longs first (research/hold_block_check.py, 15 Dec 2026): a long is blocked ONLY by a NEW short entry the same
+    # morning (tested: those longs -9.5R). A short System v1 already holds, a short signal that only extends a held short,
+    # or a pending short order far below do NOT block it (longs taken while a short was held: +0.47R / +0.33R per trade).
+    lc = [r for r in cands if r["side"] == "Long"]; lo = [o for o in orders if o["side"] == "Long"]
+    short_new = [r["signal"] for r in cands if r["side"] == "Short" and r.get("taken")]
+    if lc or lo:
+        if short_new: return [], [], f"WAIT: long signal and a new short entry today ({', '.join(short_new)})"
+        cands, orders, side = lc, lo, "Long"
+    else:
+        if held - sides: return [], [], f"WAIT: signals {sorted(sides)} vs System v1 holding {sorted(held)}"
+        side = "Short"
+    msgs, live = [], []
     if side == "Short":   # Wahyu, 9 Dec 2026: longs first; a short only when it is a top short (see SHORT_OK)
         cands = [r for r in cands if r["signal"] in SHORT_OK]; orders = [o for o in orders if o["signal"] in SHORT_OK]
         if not cands and not orders: return [], [], "short signal, not a top short: not sent"
@@ -104,8 +113,7 @@ def plan_morning(b, coin, stats):
 # ---------- 2. support long ----------
 def plan_support(rows, coin, price, b, sent_keys):
     out = []
-    short_held = any(o["coin"] == coin and o["side"] == "Short" for o in b["open"])
-    short_today = any(r["coin"] == coin and r["side"] == "Short" and r.get("why") is None and (r.get("taken") or r.get("extends"))
+    short_today = any(r["coin"] == coin and r["side"] == "Short" and r.get("why") is None and r.get("taken")
                       for r in b["today"])
     for r in rows:
         if r.get("formed") is None or r.get("outcome_so_far") != "none" or r.get("flags") != 0: continue
@@ -114,7 +122,7 @@ def plan_support(rows, coin, price, b, sent_keys):
         if key in sent_keys: continue
         e, st, tp = float(r["long_entry"]), float(r["long_stop"]), float(r["long_target"])
         if not (st < price < tp): continue
-        if short_held or short_today:
+        if short_today:
             out.append(("wait", key, None)); continue
         strong = r["acc_form"] < 2.5
         now_buy = price <= e

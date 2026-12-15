@@ -84,8 +84,9 @@ Two kinds only:
    disagree, or point against a trade System v1 still holds, send nothing.
    (The hourly crowd short of Principle 47 passed its test but is not sent: Wahyu, 6 Dec 2026, thin edge.)
    LONGS FIRST (Wahyu, 9 Dec 2026): every tested long is sent; a short only when it is a top short, i.e. a signal that
-   earned +0.30R or more per trade in both periods (now only the Crowd ratio short). A weak short still blocks a long
-   that morning (WAIT). Same rule in the Decision box of a market update.
+   earned +0.30R or more per trade in both periods (now only the Crowd ratio short). A long is blocked only by a NEW short
+   entry the same morning (WAIT); a short already held, a short that only extends a held one, or a pending short order
+   does not block it (research/hold_block_check.py, 15 Dec 2026). Same rule in the Decision box of a market update.
 Message style: title = coin and action ("BTC: SHORT now", "ETH: SET BUY ORDER at 1,277"); body = entry, stop, take
 profit or exit, risk and position size as % of capital, one line why, one line past record, "Not financial advice."
 The past record is the method as the system takes it (score 3+, choppy filter), from research/method_stats.json.
