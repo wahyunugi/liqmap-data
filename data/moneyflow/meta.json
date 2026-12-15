@@ -2,321 +2,321 @@
  "BIL": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "BTC-USD": {
   "currency": "USD",
   "exchange_tz": "UTC",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
   "last_is_partial": true,
-  "rows": 1841
+  "rows": 1842
  },
  "CL=F": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
   "last_is_partial": true,
-  "rows": 1267
+  "rows": 1268
  },
  "CNY=X": {
   "currency": "CNY",
   "exchange_tz": "Europe/London",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
   "last_is_partial": true,
-  "rows": 1314
+  "rows": 1315
  },
  "CPER": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "DX-Y.NYB": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
   "last_is_partial": true,
-  "rows": 1268
+  "rows": 1269
  },
  "EEM": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "EIDO": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "ETH-USD": {
   "currency": "USD",
   "exchange_tz": "UTC",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
   "last_is_partial": true,
-  "rows": 1841
+  "rows": 1842
  },
  "EURUSD=X": {
   "currency": "USD",
   "exchange_tz": "Europe/London",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
   "last_is_partial": true,
-  "rows": 1310
+  "rows": 1311
  },
  "EWJ": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "FEZ": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "FXE": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "FXI": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "FXY": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "GC=F": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
   "last_is_partial": true,
-  "rows": 1268
+  "rows": 1269
  },
  "GLD": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "HG=F": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
   "last_is_partial": true,
-  "rows": 1268
+  "rows": 1269
  },
  "HKD=X": {
   "currency": "HKD",
   "exchange_tz": "Europe/London",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
   "last_is_partial": true,
-  "rows": 1314
+  "rows": 1315
  },
  "HYG": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "IDR=X": {
   "currency": "IDR",
   "exchange_tz": "Europe/London",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
   "last_is_partial": true,
-  "rows": 1314
+  "rows": 1315
  },
  "INDA": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "INR=X": {
   "currency": "INR",
   "exchange_tz": "Europe/London",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
   "last_is_partial": true,
-  "rows": 1314
+  "rows": 1315
  },
  "JPY=X": {
   "currency": "JPY",
   "exchange_tz": "Europe/London",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
   "last_is_partial": true,
-  "rows": 1310
+  "rows": 1311
  },
  "LQD": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "QQQ": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "SI=F": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
   "last_is_partial": true,
-  "rows": 1267
+  "rows": 1268
  },
  "SLV": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "SPY": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "TLT": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "USO": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "UUP": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "VNQ": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "^GSPC": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "^HSI": {
   "currency": "HKD",
   "exchange_tz": "Asia/Hong_Kong",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
-  "last_is_partial": false,
-  "rows": 1239
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
+  "last_is_partial": true,
+  "rows": 1240
  },
  "^JKSE": {
   "currency": "IDR",
   "exchange_tz": "Asia/Jakarta",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
-  "last_is_partial": false,
-  "rows": 1210
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
+  "last_is_partial": true,
+  "rows": 1211
  },
  "^N225": {
   "currency": "JPY",
   "exchange_tz": "Asia/Tokyo",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
   "last_is_partial": false,
-  "rows": 1231
+  "rows": 1232
  },
  "^NDX": {
   "currency": "USD",
   "exchange_tz": "America/New_York",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1266
  },
  "^NSEI": {
   "currency": "INR",
   "exchange_tz": "Asia/Kolkata",
-  "fetched_utc": "2026-12-14T14:54Z",
-  "last_date": "2026-12-14",
-  "last_is_partial": false,
-  "rows": 1245
+  "fetched_utc": "2026-12-15T07:57Z",
+  "last_date": "2026-12-15",
+  "last_is_partial": true,
+  "rows": 1246
  },
  "^STOXX50E": {
-  "currency": "EUR",
+  "currency": null,
   "exchange_tz": "Europe/Zurich",
-  "fetched_utc": "2026-12-14T14:54Z",
+  "fetched_utc": "2026-12-15T07:57Z",
   "last_date": "2026-12-14",
-  "last_is_partial": true,
+  "last_is_partial": false,
   "rows": 1268
  }
 }
