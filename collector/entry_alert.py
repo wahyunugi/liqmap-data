@@ -246,7 +246,8 @@ def run(now=None, topic=None):
                 it.update(t=day_close, filled=day_close if it["kind"] == "market" else None,
                           expire_t=day_close + 86400 if it.get("expire") else None)
                 state["live"].append(it)
-            if note.startswith("WAIT"): out.append(dict(t=day_close, time_wib=wib(day_close), coin=coin, kind="wait", title=note, sent="-", body=""))
+            if note and not msgs:   # every morning decision is logged, also "nothing sent" (record keeping, 16 Dec 2026)
+                out.append(dict(t=day_close, time_wib=wib(day_close), coin=coin, kind="wait" if note.startswith("WAIT") else "none", title=note, sent="-", body=""))
         for act, key, x in plan_support(sz.live(P["sym"], 3), coin, price, b, set(state["support"])):
             if act == "send":
                 title, body, prio, it = x; emit(t_last + 3600, coin, "support", title, body, prio)
