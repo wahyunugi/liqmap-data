@@ -1,0 +1,17 @@
+all retests                   2020-23:  52 trades, target hit 37%, avg +0.00R, total +0.0R
+all retests                   2024-26:  43 trades, target hit 42%, avg +0.09R, total +4.0R
+   -> not passed
+crowd thinner at the retest   2020-23:  10 trades, target hit 40%, avg +0.18R, total +1.8R
+crowd thinner at the retest   2024-26:  13 trades, target hit 54%, avg +0.42R, total +5.4R
+   -> not passed
+BTC: 12 retests, hit 42%, avg +0.09R; with filter 2, hit 100%, avg +1.66R
+ETH: 11 retests, hit 55%, avg +0.43R; with filter 4, hit 75%, avg +0.98R
+coin       when     low   entry   hit  thin
+ ETH 2023-09-10 1575.00 1598.62 False  True
+ ETH 2024-05-01 2791.61 2833.48  True False
+ ETH 2024-08-01 3085.57 3131.85 False False
+ ETH 2024-11-03 2380.63 2416.34  True  True
+ ETH 2025-03-10 1979.99 2009.69  True  True
+ ETH 2025-11-14 3055.00 3100.82  True  True
+ ETH 2026-06-26 1503.60 1526.15  True False
+ ETH 2026-10-08 2492.30 2529.68 False False
