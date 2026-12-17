@@ -42,6 +42,9 @@ Trading here is for income, not fun, so every update must end in a decision he c
   numbers on record (website principles, research/ scripts, System v1).
 - **Untested** = an idea not checked against history. Allowed in the Decision box only when no tested order exists for
   that coin, always labelled "untested", and with at most half the normal risk (max 1% of capital).
+- A WAIT is never the whole answer (Wahyu, 17 Dec 2026: 50 days with almost no trade). When no tested long exists, the
+  Decision box also gives one ACTION FOR THOSE WHO WANT TO ACT: an untested order with entry, stop, target and risk at
+  most 1% (0.5% when the money logic leans against it), with the odds we know and why it is untested. Wahyu decides.
 - Claude's own judgement that is not tested never overrides a tested signal.
 
 ### Conflicts
