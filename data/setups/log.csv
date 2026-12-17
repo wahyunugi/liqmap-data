@@ -202,3 +202,5 @@ called_wib,coin,side,grade,entry,invalidation,take_profit,close_by_wib,basis
 2026-12-16 14:55,ETH,any,wait,,,,,"Long-first. 1,392 flat; crowd 2.23 -> 2.02; shorts closing; long score 2 short 3"
 2026-12-16 22:35,BTC,any,wait,,,,,"Long-first. 43,429 (-2.1% since 14:00), low 43,229; crowd 2.63 -> 2.87 (near the 3.00 crowd-ratio short level); Binance OI coins +5.4% 24h; HL big accounts 41.8% long; Coinbase spot -$158M; long score 2 short 4; no tested signal sent"
 2026-12-16 22:35,ETH,any,wait,,,,,"Long-first. 1,338 (-3.9%); crowd 2.03 -> 2.32; long score 2 short 3"
+2026-12-17 09:00,BTC,any,wait,,,,,"Long-first. 44,352; overnight broke the 43,229 floor to 42,489 then +4.9%; crowd 2.87 -> 3.08 (very crowded) at 08:00, morning check gave only non-top shorts; risk panel 15% up first (n=53); long score 2 short 4"
+2026-12-17 09:00,ETH,any,wait,,,,,"Long-first. 1,369; low 1,304; crowd 2.33 -> 2.50; long score 2 short 4"
