@@ -68,3 +68,5 @@ Not financial advice."
 1797296400,15 Dec 08:00,BTC,wait,"WAIT: signals ['Short'] vs System v1 holding ['Long', 'Short']",-,
 1797469200,17 Dec 08:00,BTC,none,"short signal, not a top short: not sent",-,
 1797469200,17 Dec 08:00,ETH,none,"short signal, not a top short: not sent",-,
+1797555600,18 Dec 08:00,BTC,none,"short signal, not a top short: not sent",-,
+1797555600,18 Dec 08:00,ETH,none,no tested signal,-,
