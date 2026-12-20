@@ -1,7 +1,7 @@
 {
  "day": {
-  "BTC": 1797642000,
-  "ETH": 1797642000
+  "BTC": 1797728400,
+  "ETH": 1797728400
  },
  "support": [],
  "live": [
@@ -102,6 +102,35 @@
    "checked": 1796792400,
    "done": true,
    "retired": "long-first 9 Dec"
+  },
+  {
+   "coin": "ETH",
+   "d": 1,
+   "kind": "market",
+   "signal": "Crowd ratio",
+   "entry": 1562.77,
+   "stop": 1376.84,
+   "tp": null,
+   "days": 7,
+   "t": 1797728400,
+   "filled": 1797728400,
+   "expire_t": null,
+   "checked": 1797728400
+  },
+  {
+   "coin": "ETH",
+   "d": 1,
+   "kind": "limit",
+   "signal": "Bounce pullback",
+   "entry": 1416.33,
+   "stop": 1230.23,
+   "tp": 1788.51,
+   "days": 30,
+   "expire": true,
+   "t": 1797728400,
+   "filled": null,
+   "expire_t": 1797814800,
+   "checked": 1797728400
   }
  ]
 }

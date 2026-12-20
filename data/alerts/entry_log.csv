@@ -72,3 +72,18 @@ Not financial advice."
 1797555600,18 Dec 08:00,ETH,none,no tested signal,-,
 1797642000,19 Dec 08:00,BTC,none,"short signal, not a top short: not sent",-,
 1797642000,19 Dec 08:00,ETH,none,no tested signal,-,
+1797728400,20 Dec 08:00,BTC,none,"short signal, not a top short: not sent",-,
+1797728400,20 Dec 08:00,ETH,entry,ETH: LONG now,yes,"Entry: now, about 1,562.77 (price at the 08:00 WIB check)
+Stop: 1,376.84 (-11.9%)
+Exit: after 7 days
+Risk: 1.5% of your capital (position about 13% of capital).
+Why: Crowd ratio, score 3 of 5.
+Past record: 2024-26: 48 trades, 33% won, +0.68R avg; 2021-23: 50 trades, 40% won, +0.35R avg.
+Not financial advice."
+1797728400,20 Dec 08:00,ETH,entry,"ETH: SET BUY ORDER at 1,416.33",yes,"Order: limit buy at 1,416.33 (fills only if price dips to it). Valid until 07:00 WIB tomorrow.
+Stop: 1,230.23
+Take profit: 1,788.51
+Risk: 1.5% of your capital (position about 11% of capital).
+Why: Bounce pullback, score 3 of 5.
+Past record: 2024-26: 5 trades, 60% won, +0.11R avg; 2021-23: 8 trades, 62% won, +0.78R avg.
+Not financial advice."
