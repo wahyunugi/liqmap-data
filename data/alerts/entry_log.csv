@@ -102,3 +102,17 @@ Risk: 1.5% of your capital (position about 11% of capital).
 Why: Bounce pullback, score 3 of 5.
 Past record: 2024-26: 5 trades, 60% won, +0.11R avg; 2021-23: 8 trades, 62% won, +0.78R avg.
 Not financial advice."
+1797901200,22 Dec 08:00,BTC,entry,BTC: SHORT now,yes,"Entry: now, about 45,006 (price at the 08:00 WIB check)
+Stop: 49,885 (+10.8%)
+Exit: after 7 days
+Risk: 2.0% of your capital (position about 18% of capital).
+Why: Crowd ratio, score 4 of 5.
+Past record: 2024-26: 31 trades, 52% won, +1.05R avg; 2021-23: 15 trades, 47% won, +0.69R avg.
+Not financial advice."
+1797901200,22 Dec 08:00,ETH,entry,"ETH: SET BUY ORDER at 1,416.33",yes,"Order: limit buy at 1,416.33 (fills only if price dips to it). Valid until 07:00 WIB tomorrow.
+Stop: 1,230.23
+Take profit: 1,788.51
+Risk: 1.5% of your capital (position about 11% of capital).
+Why: Bounce pullback, score 3 of 5.
+Past record: 2024-26: 5 trades, 60% won, +0.11R avg; 2021-23: 8 trades, 62% won, +0.78R avg.
+Not financial advice."
