@@ -1,7 +1,7 @@
 {
  "day": {
-  "BTC": 1797901200,
-  "ETH": 1797901200
+  "BTC": 1797987600,
+  "ETH": 1797987600
  },
  "support": [],
  "live": [
@@ -115,7 +115,7 @@
    "t": 1797728400,
    "filled": 1797728400,
    "expire_t": null,
-   "checked": 1797984000
+   "checked": 1797987600
   },
   {
    "coin": "ETH",
@@ -146,7 +146,7 @@
    "t": 1797814800,
    "filled": 1797814800,
    "expire_t": null,
-   "checked": 1797984000
+   "checked": 1797987600
   },
   {
    "coin": "ETH",
@@ -177,7 +177,7 @@
    "t": 1797901200,
    "filled": 1797901200,
    "expire_t": null,
-   "checked": 1797984000
+   "checked": 1797987600
   },
   {
    "coin": "ETH",
@@ -192,7 +192,39 @@
    "t": 1797901200,
    "filled": null,
    "expire_t": 1797987600,
-   "checked": 1797984000
+   "checked": 1797984000,
+   "done": true,
+   "renewed": true
+  },
+  {
+   "coin": "BTC",
+   "d": 1,
+   "kind": "limit",
+   "signal": "Bounce pullback",
+   "entry": 45950.75,
+   "stop": 40389.13,
+   "tp": 57073.99,
+   "days": 30,
+   "expire": true,
+   "t": 1797987600,
+   "filled": null,
+   "expire_t": 1798074000,
+   "checked": 1797987600
+  },
+  {
+   "coin": "ETH",
+   "d": 1,
+   "kind": "limit",
+   "signal": "Bounce pullback",
+   "entry": 1416.33,
+   "stop": 1230.23,
+   "tp": 1788.51,
+   "days": 30,
+   "expire": true,
+   "t": 1797987600,
+   "filled": null,
+   "expire_t": 1798074000,
+   "checked": 1797987600
   }
  ]
 }
