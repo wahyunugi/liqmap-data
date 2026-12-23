@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-23T06:32Z",
+ "run_utc": "2026-12-23T17:34Z",
  "prices": {
   "ok": 40,
   "failed": []
@@ -9,8 +9,8 @@
   "failed": []
  },
  "crypto_caps": {
-  "ok": true,
-  "last": "2026-12-23"
+  "ok": false,
+  "error": "<HTTPError 429: 'Too Many Requests'>"
  },
  "treasury": {
   "ok": true,
