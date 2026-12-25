@@ -138,3 +138,5 @@ Not financial advice."
 Not financial advice."
 1798128000,24 Dec 23:00,BTC,track,"BTC short: STOP HIT at 49,885",yes,"Close the trade if your stop did not fill. Result about -1R (the planned loss).
 Not financial advice."
+1798160400,25 Dec 08:00,BTC,none,"short signal, not a top short: not sent",-,
+1798160400,25 Dec 08:00,ETH,wait,"WAIT: signals ['Short'] vs System v1 holding ['Long', 'Short']",-,
