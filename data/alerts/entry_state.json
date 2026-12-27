@@ -1,7 +1,7 @@
 {
  "day": {
-  "BTC": 1798246800,
-  "ETH": 1798246800
+  "BTC": 1798333200,
+  "ETH": 1798333200
  },
  "support": [],
  "live": [
@@ -115,7 +115,8 @@
    "t": 1797728400,
    "filled": 1797728400,
    "expire_t": null,
-   "checked": 1798329600
+   "checked": 1798333200,
+   "done": true
   },
   {
    "coin": "ETH",
@@ -146,7 +147,7 @@
    "t": 1797814800,
    "filled": 1797814800,
    "expire_t": null,
-   "checked": 1798329600
+   "checked": 1798333200
   },
   {
    "coin": "ETH",
@@ -228,6 +229,64 @@
    "expire_t": 1798074000,
    "checked": 1798077600,
    "done": true
+  },
+  {
+   "coin": "BTC",
+   "d": 1,
+   "kind": "market",
+   "signal": "Crowd ratio",
+   "entry": 49216.9,
+   "stop": 43881.1,
+   "tp": null,
+   "days": 7,
+   "t": 1798333200,
+   "filled": 1798333200,
+   "expire_t": null,
+   "checked": 1798333200
+  },
+  {
+   "coin": "BTC",
+   "d": 1,
+   "kind": "limit",
+   "signal": "Bounce pullback",
+   "entry": 45950.75,
+   "stop": 40389.13,
+   "tp": 57073.99,
+   "days": 30,
+   "expire": true,
+   "t": 1798333200,
+   "filled": null,
+   "expire_t": 1798419600,
+   "checked": 1798333200
+  },
+  {
+   "coin": "ETH",
+   "d": 1,
+   "kind": "market",
+   "signal": "Crowd ratio",
+   "entry": 1576.46,
+   "stop": 1400.14,
+   "tp": null,
+   "days": 7,
+   "t": 1798333200,
+   "filled": 1798333200,
+   "expire_t": null,
+   "checked": 1798333200
+  },
+  {
+   "coin": "ETH",
+   "d": 1,
+   "kind": "limit",
+   "signal": "Bounce pullback",
+   "entry": 1434.33,
+   "stop": 1230.23,
+   "tp": 1842.51,
+   "days": 30,
+   "expire": true,
+   "t": 1798333200,
+   "filled": null,
+   "expire_t": 1798419600,
+   "checked": 1798333200
   }
  ]
 }

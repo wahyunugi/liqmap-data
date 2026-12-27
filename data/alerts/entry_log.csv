@@ -142,3 +142,33 @@ Not financial advice."
 1798160400,25 Dec 08:00,ETH,wait,"WAIT: signals ['Short'] vs System v1 holding ['Long', 'Short']",-,
 1798246800,26 Dec 08:00,BTC,none,no tested signal,-,
 1798246800,26 Dec 08:00,ETH,wait,"WAIT: signals ['Short'] vs System v1 holding ['Long', 'Short']",-,
+1798333200,27 Dec 08:00,BTC,entry,BTC: LONG now,yes,"Entry: now, about 49,217 (price at the 08:00 WIB check)
+Stop: 43,881 (-10.8%)
+Exit: after 7 days
+Risk: 1.5% of your capital (position about 14% of capital).
+Why: Crowd ratio, score 3 of 5.
+Past record: 2024-26: 48 trades, 33% won, +0.68R avg; 2021-23: 50 trades, 40% won, +0.35R avg.
+Not financial advice."
+1798333200,27 Dec 08:00,BTC,entry,"BTC: SET BUY ORDER at 45,951",yes,"Order: limit buy at 45,951 (fills only if price dips to it). Valid until 07:00 WIB tomorrow.
+Stop: 40,389
+Take profit: 57,074
+Risk: 1.5% of your capital (position about 12% of capital).
+Why: Bounce pullback, score 3 of 5.
+Past record: 2024-26: 5 trades, 60% won, +0.11R avg; 2021-23: 8 trades, 62% won, +0.78R avg.
+Not financial advice."
+1798333200,27 Dec 08:00,ETH,entry,ETH: LONG now,yes,"Entry: now, about 1,576.46 (price at the 08:00 WIB check)
+Stop: 1,400.14 (-11.2%)
+Exit: after 7 days
+Risk: 1.5% of your capital (position about 13% of capital).
+Why: Crowd ratio, score 3 of 5.
+Past record: 2024-26: 48 trades, 33% won, +0.68R avg; 2021-23: 50 trades, 40% won, +0.35R avg.
+Not financial advice."
+1798333200,27 Dec 08:00,ETH,entry,"ETH: SET BUY ORDER at 1,434.33",yes,"Order: limit buy at 1,434.33 (fills only if price dips to it). Valid until 07:00 WIB tomorrow.
+Stop: 1,230.23
+Take profit: 1,842.51
+Risk: 1.5% of your capital (position about 11% of capital).
+Why: Bounce pullback, score 3 of 5.
+Past record: 2024-26: 5 trades, 60% won, +0.11R avg; 2021-23: 8 trades, 62% won, +0.78R avg.
+Not financial advice."
+1798333200,27 Dec 08:00,ETH,track,ETH long: EXIT now (time is up),yes,"7 days are over. Price about 1,576.46, result about +0.1R.
+Not financial advice."
