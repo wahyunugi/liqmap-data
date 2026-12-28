@@ -1,7 +1,7 @@
 {
  "day": {
-  "BTC": 1798333200,
-  "ETH": 1798333200
+  "BTC": 1798419600,
+  "ETH": 1798419600
  },
  "support": [],
  "live": [
@@ -147,7 +147,8 @@
    "t": 1797814800,
    "filled": 1797814800,
    "expire_t": null,
-   "checked": 1798416000
+   "checked": 1798419600,
+   "done": true
   },
   {
    "coin": "ETH",
@@ -242,7 +243,7 @@
    "t": 1798333200,
    "filled": 1798333200,
    "expire_t": null,
-   "checked": 1798416000
+   "checked": 1798419600
   },
   {
    "coin": "BTC",
@@ -257,7 +258,9 @@
    "t": 1798333200,
    "filled": null,
    "expire_t": 1798419600,
-   "checked": 1798416000
+   "checked": 1798416000,
+   "done": true,
+   "renewed": true
   },
   {
    "coin": "ETH",
@@ -271,7 +274,7 @@
    "t": 1798333200,
    "filled": 1798333200,
    "expire_t": null,
-   "checked": 1798416000
+   "checked": 1798419600
   },
   {
    "coin": "ETH",
@@ -286,7 +289,67 @@
    "t": 1798333200,
    "filled": null,
    "expire_t": 1798419600,
-   "checked": 1798416000
+   "checked": 1798416000,
+   "done": true,
+   "renewed": true
+  },
+  {
+   "coin": "BTC",
+   "d": 1,
+   "kind": "market",
+   "signal": "Crowd ratio",
+   "entry": 49188.5,
+   "stop": 43932.49,
+   "tp": null,
+   "days": 7,
+   "t": 1798419600,
+   "filled": 1798419600,
+   "expire_t": null,
+   "checked": 1798419600
+  },
+  {
+   "coin": "BTC",
+   "d": 1,
+   "kind": "limit",
+   "signal": "Bounce pullback",
+   "entry": 45950.75,
+   "stop": 40389.13,
+   "tp": 57073.99,
+   "days": 30,
+   "expire": true,
+   "t": 1798419600,
+   "filled": null,
+   "expire_t": 1798506000,
+   "checked": 1798419600
+  },
+  {
+   "coin": "ETH",
+   "d": 1,
+   "kind": "market",
+   "signal": "Crowd ratio",
+   "entry": 1575.56,
+   "stop": 1402.05,
+   "tp": null,
+   "days": 7,
+   "t": 1798419600,
+   "filled": 1798419600,
+   "expire_t": null,
+   "checked": 1798419600
+  },
+  {
+   "coin": "ETH",
+   "d": 1,
+   "kind": "limit",
+   "signal": "Bounce pullback",
+   "entry": 1434.33,
+   "stop": 1230.23,
+   "tp": 1842.51,
+   "days": 30,
+   "expire": true,
+   "t": 1798419600,
+   "filled": null,
+   "expire_t": 1798506000,
+   "checked": 1798419600
   }
  ]
 }
