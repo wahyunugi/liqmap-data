@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-30T18:01Z",
+ "run_utc": "2026-12-31T07:20Z",
  "prices": {
   "ok": 40,
   "failed": []
@@ -10,7 +10,7 @@
  },
  "crypto_caps": {
   "ok": true,
-  "last": "2026-12-30"
+  "last": "2026-12-31"
  },
  "treasury": {
   "ok": true,
@@ -34,8 +34,8 @@
  },
  "cftc": {
   "ok": true,
-  "rows": 12876,
-  "last": "2026-12-21",
+  "rows": 12888,
+  "last": "2026-12-28",
   "missing_codes": [],
   "markets": [
    "043602 | 10-YEAR U.S. TREASURY NOTES - CHICAGO BOARD OF TRADE | '(CONTRACTS OF $100,000 FACE VALUE)'",
